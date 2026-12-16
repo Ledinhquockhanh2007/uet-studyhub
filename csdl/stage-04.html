@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSDL Chặng 4: Thiết kế ER &amp; EER (Ch.2) ↔ Workbench | UET StudyHub</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="StudyHub" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="../assets/icon-192.png" />
+</head>
+<body class="theme-csdl">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="brand-link" href="../index.html">
+          <span class="brand-mark">DB</span>
+          <span>CSDL · Chặng 4/6</span>
+        </a>
+        <div class="breadcrumb">
+          <span>›</span><a href="index.html">Lộ trình CSDL</a>
+          <span>›</span><span>Chặng 4</span>
+        </div>
+      </div>
+      <nav class="top-nav">
+        <span class="progress-pill" data-progress-prefix="csdl4-u" data-progress-total="4">
+          Chặng 4: <strong data-progress-text>0/4 (0%)</strong>
+        </span>
+        <a class="nav-pill" href="stage-03.html">← Chặng 3</a>
+        <a class="nav-pill" href="stage-05.html">Chặng 5 →</a>
+        <button class="btn-icon" data-theme-toggle type="button" aria-label="Đổi giao diện Sáng/Tối">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="lesson-shell">
+    <aside class="sidebar">
+      <div class="sidebar-title">Mục lục Chặng 4 (Ch.2 ER &amp; EER)</div>
+      <ul class="toc-list">
+        <li class="toc-item active">
+          <input type="checkbox" class="toc-check" data-done-id="csdl4-u1" aria-label="Xong Unit 1" />
+          <a href="#u1">1. Thực thể, 7 loại Thuộc tính &amp; Thực thể yếu</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="csdl4-u2" aria-label="Xong Unit 2" />
+          <a href="#u2">2. Ký hiệu Chen ↔ Crow's foot ↔ (min,max) &amp; Bậc 3</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="csdl4-u3" aria-label="Xong Unit 3" />
+          <a href="#u3">3. Mô hình EER (d/o, total/partial, Lưới &amp; Category)</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="csdl4-u4" aria-label="Xong Unit 4" />
+          <a href="#u4">4. Đáp án ER CONGTY, TRƯỜNG, THƯ VIỆN &amp; Bẫy</a>
+        </li>
+      </ul>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-title">Tài liệu gốc Chặng 4</div>
+      <div style="display:flex; flex-direction:column; gap:0.4rem;">
+        <a class="btn btn-sm" href="#local-doc" data-local-doc="Database/Nhap mon CSDL.pdf">📕 Nhập môn (tr.20–44)</a>
+        <a class="btn btn-sm" href="#local-doc" data-local-doc="Database/Bài giảng thực hành MySQL Server (V).pdf">🧪 Bài TH 10 (Workbench)</a>
+      </div>
+    </aside>
+
+    <main class="lesson-main">
+      <section class="hero">
+        <div class="hero-eyebrow">Chặng 4/6 · Chương 2 (2.1–2.4) ↔ Bài TH 10 (MySQL Workbench)</div>
+        <h1>Thiết Kế Mô Hình ER &amp; EER Chuẩn Đề Thi</h1>
+        <p>Phần này nắm trọn quy trình phân tích bài toán thực tế thành sơ đồ ER/EER: phân biệt ký hiệu <code>Chen</code> vs <code>(min, max)</code> vs <code>Crow's foot</code>, thực thể yếu, bậc 3 và chuyên biệt hóa EER.</p>
+      </section>
+
+      <section id="u1" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 1 · Thực thể &amp; Thuộc tính</div>
+            <h2>7 Loại Thuộc Tính, Thực Thể Mạnh vs Thực Thể Yếu</h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="csdl4-u1">○ Đánh dấu đã xong</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="callout callout-def" style="margin:0;">
+            <div class="callout-title">Phân loại thuộc tính (ký hiệu Chen)</div>
+            <ul style="margin:0; padding-left:1.1rem; font-size:0.9rem;">
+              <li><strong>Đơn (Simple) vs Phức hợp (Composite):</strong> Phức hợp tách nhỏ được (VD: <code>HọTên</code> gồm <code>Họ</code>, <code>Tênđệm</code>, <code>Tên</code>).</li>
+              <li><strong>Đơn trị vs Đa trị (Multi-valued, 2 nét oval):</strong> Một thực thể có thể có nhiều giá trị (VD: <code>Địađiểm</code> của đơn vị, <code>Bằngcấp</code>).</li>
+              <li><strong>Lưu trữ vs Suy diễn (Derived, nét đứt):</strong> Tính ra được từ thuộc tính khác (VD: <code>Tuổi</code> tính từ <code>Ngàysinh</code>, <code>SốNV</code>).</li>
+              <li><strong>Phức (Complex):</strong> Lồng ghép đa trị + phức hợp (VD: nhiều <code>LịchsửCôngtác(Côngty, Chứcvụ, Năm)</code>).</li>
+              <li><strong>Thuộc tính khóa:</strong> Gạch chân; khóa phức hợp phải đảm bảo tối thiểu.</li>
+            </ul>
+          </div>
+          <div class="callout callout-intuition" style="margin:0;">
+            <div class="callout-title">Thực thể yếu (Weak Entity — Hình chữ nhật 2 viền)</div>
+            <ul style="margin:0; padding-left:1.1rem; font-size:0.9rem;">
+              <li>Không có đủ thuộc tính để tự tạo khóa chính riêng (VD: <code>PHỤTHUỘC</code>).</li>
+              <li>Phải gắn với <strong>Thực thể chủ (Owner)</strong> qua <strong>Liên kết xác định (2 viền thoi)</strong>.</li>
+              <li>Tham gia vào liên kết xác định luôn là <strong>toàn phần (2 nét nối)</strong>.</li>
+              <li>Có <strong>Khóa bộ phận (Partial key — gạch chân nét đứt)</strong> như <code>TênPT</code>: ghép với PK của chủ mới thành duy nhất!</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="u2" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 2 · Ràng buộc liên kết &amp; Bẫy đổi chiều đọc</div>
+            <h2>Quy Đổi 3 Ký Hiệu <code>Chen &harr; (min, max) &harr; Crow's Foot</code></h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="csdl4-u2">○ Đánh dấu đã xong</button>
+        </div>
+
+        <div class="callout callout-trap">
+          <div class="callout-title">CẢNH BÁO BẪY LỚN NHẤT CHƯƠNG 2 (Vẽ ngược bên là mất sạch điểm!)</div>
+          <ul style="margin:0; padding-left:1.15rem; font-size:0.92rem;">
+            <li><strong>Cặp <code>(min, max)</code> đặt cạnh thực thể E</strong> cho biết <em>MỖI thể hiện của E tham gia tối thiểu <code>min</code> và tối đa <code>max</code> lần vào liên kết</em>.<br/>
+            Ví dụ: 1 nhân viên làm cho đúng 1 đơn vị, 1 đơn vị có nhiều nhân viên → cạnh <code>NHÂNVIÊN</code> ghi <code>(1, 1)</code>, cạnh <code>ĐƠNVỊ</code> ghi <code>(1, N)</code>.</li>
+            <li><strong>Nhãn tỉ số <code>1 : N</code> kiểu Chen cổ điển đặt NGƯỢC BÊN với <code>(min, max)</code>!</strong> Cạnh <code>NHÂNVIÊN</code> ghi chữ <strong><code>N</code></strong>, cạnh <code>ĐƠNVỊ</code> ghi chữ <strong><code>1</code></strong> (nhìn từ đầu kia sang).</li>
+            <li><strong>Crow's foot (Chân quạ):</strong> Ký hiệu chân quạ / 1 vạch nằm ở đầu phía E cho biết <em>có bao nhiêu E</em> ứng với 1 thực thể ở đầu kia (cùng phía với Chen 1/N, ngược bên với `(min, max)`!).</li>
+          </ul>
+        </div>
+
+        <ul>
+          <li><strong>Di chuyển thuộc tính của liên kết:</strong> Liên kết <code>1:1</code> → đẩy về một trong hai thực thể cũng được; Liên kết <code>1:N</code> → chỉ đẩy sang được phía <strong><code>N</code></strong>; Liên kết <code>M:N</code> → <strong>BẮT BUỘC giữ ở liên kết</strong> (VD: <code>Sốgiờ</code> của <code>LÀM_VIỆC(M:N)</code> không thể đặt ở NV hay DA!).</li>
+          <li><strong>Liên kết bậc 3 → 3 liên kết nhị phân (Slide 3):</strong> Tạo 1 thực thể mới ở giữa và 3 liên kết <code>1:N</code> (thực thể mới ở phía nhiều, tham gia toàn phần). <em>[Bổ sung Elmasri 3.9]:</em> Chỉ giữ bậc 3 khi thông tin gắn đồng thời bộ 3 <code>(Giảng viên, Môn học, Học kỳ)</code> mà 3 cặp đôi tách rời không biểu diễn tương đương được!</li>
+        </ul>
+      </section>
+
+      <section id="u3" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 3 · Mô hình thực thể liên kết mở rộng (2.4)</div>
+            <h2>Lớp Cha/Con (IS-A), Ràng Buộc <code>d/o</code>, Toàn Phần &amp; Category</h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="csdl4-u3">○ Đánh dấu đã xong</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Khái niệm EER</th>
+                <th>Ý nghĩa &amp; Ký hiệu</th>
+                <th>Ví dụ chuẩn giáo trình</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Chuyên biệt hóa (Specialization)</strong></td>
+                <td>Từ 1 lớp cha chung đi xuống phân rã thành các lớp con (Top-down). Lớp con kế thừa toàn bộ thuộc tính &amp; liên kết của cha + có thuộc tính/liên kết riêng.</td>
+                <td><code>NHÂNVIÊN</code> → <code>THƯKÝ</code> (<code>Tốcđộgõ</code>), <code>KỸTHUẬTVIÊN</code> (<code>Bậc</code>), <code>KỸSƯ</code> (<code>Chuyênngành</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>Tổng quát hóa (Generalization)</strong></td>
+                <td>Từ nhiều kiểu thực thể có điểm chung gộp ngược lên thành 1 lớp cha (Bottom-up).</td>
+                <td><code>XEHƠI</code> &amp; <code>XETẢI</code> → gộp thành <code>PHƯƠNGTIỆN</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Rời rạc <code>(d)</code> vs Chồng lấn <code>(o)</code></strong></td>
+                <td><code>d</code> (Disjoint): 1 thực thể thuộc <strong>tối đa 1</strong> lớp con.<br/><code>o</code> (Overlap): thuộc <strong>nhiều</strong> lớp con cùng lúc.</td>
+                <td>Xe vừa là <code>XEHƠI</code> vừa là <code>XETẢI</code> → <code>(o)</code>; Nhân viên chỉ hoặc <code>Biênchế</code> hoặc <code>Hợpđồng</code> → <code>(d)</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Toàn phần (2 nét) vs Bộ phận (1 nét)</strong></td>
+                <td>Toàn phần (Total): Mọi thực thể ở cha <strong>bắt buộc</strong> thuộc ít nhất 1 lớp con. Bộ phận (Partial): có thể chỉ là cha mà không thuộc lớp con nào.</td>
+                <td><code>NHÂNVIÊN</code> tổng quát từ nhân viên văn phòng không làm kỹ sư/thư ký → 1 nét (Partial).</td>
+              </tr>
+              <tr>
+                <td><strong>Lớp con chung (Shared Subclass) vs Category <code>(&cup;)</code></strong></td>
+                <td><strong>Lớp con chung (đa kế thừa):</strong> Thực thể con LÀ TẤT CẢ các cha (phép giao <code>&cap;</code>).<br/><strong>Category (Union type <code>&cup;</code>):</strong> Lớp con là hợp của các cha khác nhau (một phần tử chỉ thuộc 1 trong các cha!).</td>
+                <td>Lớp con chung: <code>TRỢGIẢNG_SV_CAOHỌC</code> là cả <code>NV</code> lẫn <code>SV</code>.<br/>Category: <code>CHỦSỞHỮU</code> = <code>CÁNHÂN &cup; NGÂNHÀNG &cup; CÔNGTY</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="u4" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 4 · Thực hành ER/EER &amp; Đáp án Bài tập Ch.2</div>
+            <h2>Đáp án CONGTY, TRƯỜNG (BT1) &amp; THƯ VIỆN (BT2)</h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="csdl4-u4">○ Đánh dấu đã xong</button>
+        </div>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="csdl-ex-c4-er" aria-label="Xong BT ER Ch.2" />
+              <strong>Thiết kế ER chuẩn cho CONGTY, BT1 TRƯỜNG &amp; BT2 THƯ VIỆN (kèm EER)</strong>
+              <span class="badge badge-danger">Core Chặng 4</span>
+            </div>
+          </div>
+          <div class="ex-body">Tóm tắt thực thể, thuộc tính khóa, liên kết, lực lượng tham gia (Chen &amp; min-max) và phần mở rộng EER để chuyển thẳng sang Chặng 5 ánh xạ.</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-c4-er" data-label-closed="✅ Xem đặc tả đáp án chuẩn (TRƯỜNG &amp; THƯ VIỆN)" data-label-open="Ẩn đáp án">✅ Xem đặc tả đáp án chuẩn (TRƯỜNG &amp; THƯ VIỆN)</button>
+          </div>
+          <div id="sol-c4-er" class="reveal-content">
+            <p><strong>1. CSDL TRƯỜNG (BT1 Ch.2):</strong></p>
+            <ul>
+              <li><strong>Thực thể:</strong> <code>SINHVIÊN(<u>MãSV</u>, HọTên, NgàySinh, GiớiTính, ĐịaChỉ...)</code>; <code>KHOA(<u>MãKhoa</u>, TênKhoa, VănPhòng, SĐT)</code>; <code>MÔNHỌC(<u>MãMH</u>, TênMH, MôTả, SốTC, CấpĐộ)</code>; <code>NHÓMHỌC(<u>MãNhóm</u>, HọcKỳ, Năm)</code> [hoặc thực thể yếu phụ thuộc <code>MÔNHỌC</code> nếu <code>SốNhóm</code> đánh lại từ 1 theo từng môn!]; <code>ĐIỂM</code> (thuộc tính của liên kết M:N <code>ĐĂNG_KÝ</code>).</li>
+              <li><strong>Liên kết chính:</strong> <code>KHOA_CHÍNH(1:N)</code> &amp; <code>KHOA_PHỤ(1:N)</code> giữa KHOA và SINHVIÊN; <code>THUỘC_KHOA(1:N)</code> giữa KHOA và MÔNHỌC; <code>TỔ_CHỨC(1:N)</code> giữa MÔNHỌC và NHÓMHỌC; <code>THAM_GIA(M:N)</code> giữa SINHVIÊN và NHÓMHỌC (mang thuộc tính <code>ĐiểmSố</code>, <code>ĐiểmChữ</code>).</li>
+              <li><strong>Mở rộng EER (T7):</strong> Chuyên biệt hóa <code>NGƯỜI</code> (d, total) → <code>SINHVIÊN</code> (chuyên biệt tiếp thành <code>SV_ĐẠIHỌC</code> / <code>SV_CAOHỌC</code>) &amp; <code>GIẢNGVIÊN</code> (hoặc Category <code>NGƯỜI_THAM_GIA</code>).</li>
+            </ul>
+            <p><strong>2. CSDL THƯ VIỆN (BT2 Ch.2):</strong></p>
+            <ul>
+              <li><strong>Thực thể:</strong> <code>SÁCH(<u>MãSách</u>, TênSách, {TácGiả} [đa trị])</code>; <code>NHÀ_XUẤT_BẢN(<u>TênNXB</u>, ĐịaChỉ, SĐT)</code>; <code>NHÁNH_THƯ_VIỆN(<u>MãNhánh</u>, TênNhánh, ĐịaChỉ)</code>; <code>NGƯỜI_MƯỢN(<u>SốThẻ</u>, Tên, ĐịaChỉ, SĐT)</code>.</li>
+              <li><strong>Liên kết:</strong> <code>XUẤT_BẢN(1:N)</code> (NXB 1 — N SÁCH); <code>BẢN_SAO(M:N)</code> giữa SÁCH và NHÁNH (thuộc tính <code>SốLượng</code>); <code>MƯỢN_SÁCH(bậc 3)</code> giữa SÁCH, NHÁNH, NGƯỜI_MƯỢN (thuộc tính <code>NgàyMượn</code>, <code>NgàyTrả</code> — nếu đổi thành 1 thực thể yếu/mạnh <code>PHIẾU_MƯỢN</code> thì tách thành 3 liên kết 1:N!).</li>
+            </ul>
+          </div>
+        </article>
+
+        <div style="display:flex; justify-content:space-between; gap:0.75rem; flex-wrap:wrap; margin-top:1.5rem;">
+          <a class="btn" href="stage-03.html">← Chặng 3: ĐSQH &amp; SQL</a>
+          <a class="btn btn-primary" href="stage-05.html">Sang Chặng 5: Ánh xạ ER/EER → Quan hệ →</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script src="csdl-engine.js"></script>
+</body>
+</html>

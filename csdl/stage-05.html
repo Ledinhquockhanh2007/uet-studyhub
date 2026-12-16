@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSDL Chặng 5: Ánh xạ ER/EER → Quan hệ (3.4 + Bù 3.5) | UET StudyHub</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="StudyHub" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="../assets/icon-192.png" />
+</head>
+<body class="theme-csdl">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="brand-link" href="../index.html">
+          <span class="brand-mark">DB</span>
+          <span>CSDL · Chặng 5/6</span>
+        </a>
+        <div class="breadcrumb">
+          <span>›</span><a href="index.html">Lộ trình CSDL</a>
+          <span>›</span><span>Chặng 5</span>
+        </div>
+      </div>
+      <nav class="top-nav">
+        <span class="progress-pill" data-progress-prefix="csdl5-u" data-progress-total="3">
+          Chặng 5: <strong data-progress-text>0/3 (0%)</strong>
+        </span>
+        <a class="nav-pill" href="stage-04.html">← Chặng 4</a>
+        <a class="nav-pill" href="stage-06.html">Chặng 6 →</a>
+        <button class="btn-icon" data-theme-toggle type="button" aria-label="Đổi giao diện Sáng/Tối">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="lesson-shell">
+    <aside class="sidebar">
+      <div class="sidebar-title">Mục lục Chặng 5 (3.4 + Bù 3.5)</div>
+      <ul class="toc-list">
+        <li class="toc-item active">
+          <input type="checkbox" class="toc-check" data-done-id="csdl5-u1" aria-label="Xong Unit 1" />
+          <a href="#u1">1. Quy trình 7 bước ánh xạ ER → Quan hệ (3.4)</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="csdl5-u2" aria-label="Xong Unit 2" />
+          <a href="#u2">2. [BÙ 3.5] Ánh xạ EER → Quan hệ (8A–8D) &amp; Category</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="csdl5-u3" aria-label="Xong Unit 3" />
+          <a href="#u3">3. Bộ Tra Cứu Ánh Xạ &amp; Đáp án CONGTY, THƯ VIỆN</a>
+        </li>
+      </ul>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-title">Tài liệu gốc Chặng 5</div>
+      <div style="display:flex; flex-direction:column; gap:0.4rem;">
+        <a class="btn btn-sm" href="#local-doc" data-local-doc="Database/Nhap mon CSDL.pdf">📕 Nhập môn (3.4)</a>
+        <a class="btn btn-sm" href="#local-doc" data-local-doc="Database/CSDL 7th 2015 (E).pdf">📘 Elmasri Ch.9 (Bù 3.5)</a>
+      </div>
+    </aside>
+
+    <main class="lesson-main">
+      <section class="hero">
+        <div class="hero-eyebrow">Chặng 5/6 · Cầu nối từ Sơ đồ ER/EER sang Lược đồ Quan hệ &amp; DDL MySQL 8</div>
+        <h1>7 Bước Ánh Xạ ER &amp; Bù Trọn Mục 3.5 EER → Quan Hệ (8A–8D)</h1>
+        <p>Giáo trình <em>Nhập môn CSDL</em> bị thiếu mục ánh xạ EER (3.5), nên Chặng 5 ghép trực tiếp 7 bước ER + đủ 4 chiến lược EER (8A–8D) và Category từ Slide 4 &amp; Elmasri Ch.9.</p>
+      </section>
+
+      <section id="u1" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 1 · 7 Bước Ánh Xạ ER (Mục 3.4)</div>
+            <h2>Thuộc lòng 7 Bước Vàng — Không Bao Giờ Đặt Nhầm Khóa Ngoài</h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="csdl5-u1">○ Đánh dấu đã xong</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bước</th>
+                <th>Thành phần trong ER</th>
+                <th>Quy tắc chuyển sang Lược đồ Quan hệ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Bước 1</strong></td>
+                <td>Thực thể mạnh E</td>
+                <td>Tạo bảng <code>E</code> chứa mọi thuộc tính đơn (thuộc tính phức hợp tách thành các cột thành phần!). Chọn 1 khóa làm PK.</td>
+              </tr>
+              <tr>
+                <td><strong>Bước 2</strong></td>
+                <td>Thực thể yếu W (chủ E)</td>
+                <td>Tạo bảng <code>W</code> gồm mọi thuộc tính đơn của W + <strong>FK là PK của chủ E</strong>. <strong>PK(W) = PK(E) + Khóa bộ phận(W)</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Bước 3</strong></td>
+                <td>Liên kết nhị phân <code>1:1</code></td>
+                <td><strong>Cách 1 (Khóa ngoài - tốt nhất):</strong> Đặt FK ở phía tham gia <strong>toàn phần (total)</strong> + thuộc tính liên kết.<br/><strong>Cách 2 (Gộp 1 bảng):</strong> Nếu cả 2 phía đều total.<br/><strong>Cách 3 (Bảng nối):</strong> Ít dùng.</td>
+              </tr>
+              <tr>
+                <td><strong>Bước 4</strong></td>
+                <td>Liên kết nhị phân <code>1:N</code></td>
+                <td><strong>Đưa PK của phía 1 sang làm FK ở phía N</strong> (cùng thuộc tính của liên kết nếu có). <em>Bẫy: Không tách thành bảng thứ 3!</em></td>
+              </tr>
+              <tr>
+                <td><strong>Bước 5</strong></td>
+                <td>Liên kết nhị phân <code>M:N</code></td>
+                <td><strong>Tạo bảng quan hệ mới</strong> gồm 2 FK trỏ về 2 bảng + thuộc tính liên kết. <strong>PK = (PK_1, PK_2)</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Bước 6</strong></td>
+                <td>Thuộc tính đa trị A của E</td>
+                <td>Tạo bảng mới <code>E_A(PK_E, A)</code>; trong đó <strong>cả 2 cột ghép lại làm PK</strong>!</td>
+              </tr>
+              <tr>
+                <td><strong>Bước 7</strong></td>
+                <td>Liên kết bậc <code>n &ge; 3</code></td>
+                <td>Tạo bảng mới <code>R</code> gồm n FK về n bảng + thuộc tính liên kết. PK thường là tổ hợp cả n FK (<strong>ngoại lệ:</strong> nếu 1 nhánh có lực lượng là <code>1</code> thì bỏ FK đó ra khỏi PK!).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="u2" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 2 · [BÙ MỤC 3.5] Từ Slide 4 &amp; Elmasri Ch.9</div>
+            <h2>4 Phương án Ánh xạ EER (8A–8D), Shared Subclass &amp; Category</h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="csdl5-u2">○ Đánh dấu đã xong</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Phương án</th>
+                <th>Cấu trúc bảng sinh ra</th>
+                <th>Khi nào ĐƯỢC DÙNG? (Bảng quyết định)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>8A (Đa quan hệ: Cha + k Con)</strong></td>
+                <td>Bảng <code>L(PK, chung)</code> + mỗi lớp con <code>S<sub>i</sub>(PK, riêng<sub>i</sub>)</code> với <code>PK</code> là PK kiêm FK → <code>L</code>.</td>
+                <td><strong>Đa năng nhất:</strong> Dùng được cho MỌI trường hợp (<code>d</code>/<code>o</code>, <code>total</code>/<code>partial</code>). Không sinh giá trị <code>NULL</code> nhưng truy vấn phải <code>JOIN</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>8B (Chỉ có k bảng Con)</strong></td>
+                <td>Không có bảng cha! Mỗi lớp con <code>S<sub>i</sub>(PK, chung, riêng<sub>i</sub>)</code>.</td>
+                <td><strong>CHỈ hợp lệ khi Rời rạc (<code>d</code>) VÀ Toàn phần (<code>total</code>)!</strong> Nếu không <code>total</code> sẽ bị rớt thực thể; nếu <code>overlap</code> bị lặp dữ liệu chung.</td>
+              </tr>
+              <tr>
+                <td><strong>8C (1 bảng gộp + 1 cột Type)</strong></td>
+                <td>1 bảng duy nhất <code>L(PK, chung, Type, riêng_1..k)</code>.</td>
+                <td><strong>Chỉ dùng khi Rời rạc (<code>d</code>)</strong> và ít thuộc tính riêng. Có nhiều ô <code>NULL</code> cho nhánh khác loại.</td>
+              </tr>
+              <tr>
+                <td><strong>8D (1 bảng gộp + k cờ Boolean)</strong></td>
+                <td>1 bảng duy nhất <code>L(PK, chung, Flag<sub>1</sub>, ..., Flag<sub>k</sub>, riêng_1..k)</code>.</td>
+                <td><strong>Dùng cho Chồng lấn (<code>o</code>)</strong> (cũng chạy được với <code>d</code>). Ví dụ 1 mặt hàng vừa là <code>LaSPCongNghiep</code> vừa là <code>LaLinhKien</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-intuition">
+          <div class="callout-title">Ánh xạ Lớp con chung &amp; Category (CHUSOHUU)</div>
+          <ul style="margin:0; padding-left:1.1rem; font-size:0.9rem;">
+            <li><strong>Lớp con chung (Shared Subclass):</strong> Mọi cha đều có <strong>cùng 1 PK</strong> (vì đều bắt nguồn từ chung 1 lớp tổ tiên như <code>NGƯỜI</code>) → chỉ tạo bảng cho lớp con chung với đúng PK đó làm FK trỏ về các cha cần thiết.</li>
+            <li><strong>Category (Union type <code>&cup;</code>):</strong> Các lớp cha <code>CÁNHÂN(<u>CMND</u>)</code>, <code>NGÂNHÀNG(<u>TênNH</u>)</code>, <code>CÔNGTY(<u>TênCT</u>)</code> có <strong>PK khác nhau hoàn toàn</strong>! Giải pháp chuẩn: tạo <strong>Khóa thay thế (Surrogate Key)</strong> tại bảng <code>CHỦSỞHỮU(<u>MãCSH</u>)</code>, rồi đẩy <code>MãCSH</code> làm FK vào các bảng cha (cột này <code>NULL</code> ở những cha không sở hữu gì).</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="u3" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 3 · Công cụ tra cứu &amp; Lời giải CONGTY / THƯ VIỆN</div>
+            <h2>Bộ Tra Cứu Ánh Xạ Tương Tác &amp; Đáp án Chuẩn</h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="csdl5-u3">○ Đánh dấu đã xong</button>
+        </div>
+
+        <div class="sim-card" id="eerMapperTool">
+          <div class="sim-header">
+            <div class="sim-title">🧭 Bộ Tra Cứu Nhanh Quy Tắc ER/EER → Quan hệ &amp; DDL MySQL 8</div>
+          </div>
+          <div id="eerMapperChips" class="preset-row"></div>
+          <div id="eerMapperView"></div>
+        </div>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="csdl-ex-c5" aria-label="Xong ánh xạ Chặng 5" />
+              <strong>BT Ánh xạ hoàn chỉnh: CONGTY (gộp 7 bước) &amp; THƯ VIỆN (Ch.3 BT1)</strong>
+              <span class="badge badge-ok">Rất hay thi</span>
+            </div>
+          </div>
+          <div class="ex-body">Biến đổi sơ đồ ER <code>CONGTY</code> và <code>THƯ VIỆN</code> thành danh sách lược đồ quan hệ chuẩn có gạch chân PK và mũi tên FK.</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-c5" data-label-closed="✅ Xem lược đồ kết quả 2 hệ thống" data-label-open="Ẩn đáp án">✅ Xem lược đồ kết quả 2 hệ thống</button>
+          </div>
+          <div id="sol-c5" class="reveal-content">
+<pre>-- 1) Lược đồ CONGTY (sau 7 bước ER):
+NHANVIEN(<u>MaNV</u>, HoDem, Ten, NgaySinh, GioiTinh, DiaChi, Luong, MaNGS→NHANVIEN, MaDV→DONVI)
+DONVI(<u>MaDV</u>, TenDV, MaNQL→NHANVIEN, NgayBatDau)
+DONVI_DIADIEM(<u>MaDV→DONVI, DiaDiem</u>)                  -- Bước 6: thuộc tính đa trị!
+DUAN(<u>MaDA</u>, TenDA, DiaDiemDA, MaDV→DONVI)
+NHANVIEN_DUAN(<u>MaNV→NHANVIEN, MaDA→DUAN</u>, SoGio)     -- Bước 5: M:N
+PHUTHUOC(<u>MaNV→NHANVIEN, TenPT</u>, GioiTinh, NgaySinh, QuanHe) -- Bước 2: thực thể yếu
+
+-- 2) Lược đồ THƯ VIỆN:
+NHA_XUAT_BAN(<u>TenNXB</u>, DiaChi, SDT)
+SACH(<u>MaSach</u>, TenSach, TenNXB→NHA_XUAT_BAN)
+SACH_TACGIA(<u>MaSach→SACH, TenTacGia</u>)                 -- Thuộc tính đa trị
+NHANH_THUVIEN(<u>MaNhanh</u>, TenNhanh, DiaChi)
+BANSAO_SACH(<u>MaSach→SACH, MaNhanh→NHANH_THUVIEN</u>, SoLuong)
+NGUOIMUON(<u>SoThe</u>, Ten, DiaChi, SDT)
+SACH_MUON(<u>MaSach→SACH, MaNhanh→NHANH_THUVIEN, SoThe→NGUOIMUON</u>, NgayMuon, NgayTra)</pre>
+          </div>
+        </article>
+
+        <div style="display:flex; justify-content:space-between; gap:0.75rem; flex-wrap:wrap; margin-top:1.5rem;">
+          <a class="btn" href="stage-04.html">← Chặng 4: Thiết kế ER &amp; EER</a>
+          <a class="btn btn-primary" href="stage-06.html">Sang Chặng 6: Phụ thuộc hàm &amp; Chuẩn hóa (1NF–BCNF) →</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script src="csdl-engine.js"></script>
+</body>
+</html>

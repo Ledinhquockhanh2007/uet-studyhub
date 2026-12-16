@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSDL Chặng 3: Đại số Quan hệ ↔ MySQL 8 (LAB03–08) | UET StudyHub</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="StudyHub" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="../assets/icon-192.png" />
+</head>
+<body class="theme-csdl">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="brand-link" href="../index.html">
+          <span class="brand-mark">DB</span>
+          <span>CSDL · Chặng 3/6</span>
+        </a>
+        <div class="breadcrumb">
+          <span>›</span><a href="index.html">Lộ trình CSDL</a>
+          <span>›</span><span>Chặng 3</span>
+        </div>
+      </div>
+      <nav class="top-nav">
+        <span class="progress-pill" data-progress-prefix="csdl3-u" data-progress-total="4">
+          Chặng 3: <strong data-progress-text>0/4 (0%)</strong>
+        </span>
+        <a class="nav-pill" href="stage-02.html">← Chặng 2</a>
+        <a class="nav-pill" href="stage-04.html">Chặng 4 →</a>
+        <button class="btn-icon" data-theme-toggle type="button" aria-label="Đổi giao diện Sáng/Tối">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="lesson-shell">
+    <aside class="sidebar">
+      <div class="sidebar-title">Mục lục Chặng 3 (Trọng tâm SQL &amp; ĐSQH)</div>
+      <ul class="toc-list">
+        <li class="toc-item active">
+          <input type="checkbox" class="toc-check" data-done-id="csdl3-u1" aria-label="Xong Unit 1" />
+          <a href="#u1">1. Các phép toán ĐSQH cơ bản (σ, π, ρ, ∪, ∩, −, ×)</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="csdl3-u2" aria-label="Xong Unit 2" />
+          <a href="#u2">2. Join, Outer Join, Gom nhóm ℱ &amp; Phép chia ÷</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="csdl3-u3" aria-label="Xong Unit 3" />
+          <a href="#u3">3. Bảng Dịch ĐSQH ↔ MySQL 8 &amp; Lỗi LAB06</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="csdl3-u4" aria-label="Xong Unit 4" />
+          <a href="#u4">4. Đáp án BT Ch.3 (CONGTY, THƯ VIỆN) &amp; LAB03–08</a>
+        </li>
+      </ul>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-title">Tài liệu gốc Chặng 3</div>
+      <div style="display:flex; flex-direction:column; gap:0.35rem;">
+        <a class="btn btn-sm" href="#local-doc" data-local-doc="Database/Nhap mon CSDL.pdf">📕 Nhập môn (tr.59–82)</a>
+        <a class="btn btn-sm" href="#local-doc" data-local-doc="Database/LAB03.pdf">LAB03</a>
+        <a class="btn btn-sm" href="#local-doc" data-local-doc="Database/LAB04.pdf">LAB04</a>
+        <a class="btn btn-sm" href="#local-doc" data-local-doc="Database/LAB05.pdf">LAB05</a>
+        <a class="btn btn-sm" href="#local-doc" data-local-doc="Database/LAB06_MYSQL.pdf">LAB06</a>
+        <a class="btn btn-sm" href="#local-doc" data-local-doc="Database/LAB07.pdf">LAB07</a>
+        <a class="btn btn-sm" href="#local-doc" data-local-doc="Database/LAB08.pdf">LAB08</a>
+      </div>
+    </aside>
+
+    <main class="lesson-main">
+      <section class="hero">
+        <div class="hero-eyebrow">Chặng 3/6 · Trọng tâm ăn điểm số 1 (Chiếm 6 bài Lab: LAB03–08)</div>
+        <h1>Đại Số Quan Hệ ↔ SQL MySQL 8.0+ (Chọn, Kết Nối, Gom Nhóm &amp; Phép Chia)</h1>
+        <p>Thay vì viết SQL mò mẫm, bạn học đúng 1 mạch <strong>ĐSQH (trên giấy) ↔ SQL (trên máy)</strong>: Từ lọc đơn bảng (<code>LAB03–05</code>) → kết nối <code>JOIN</code> (<code>LAB07</code>) → gom nhóm <code>GROUP BY</code> (<code>LAB06</code>) → truy vấn lồng &amp; phép chia <code>NOT EXISTS</code> (<code>LAB08</code>).</p>
+      </section>
+
+      <section id="u1" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 1 · Nhóm phép toán một ngôi &amp; tập hợp</div>
+            <h2>Phép Chọn <code>&sigma;</code>, Phép Chiếu <code>&pi;</code>, Đổi tên <code>&rho;</code> &amp; <code>&cup;, &cap;, &minus;, &times;</code></h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="csdl3-u1">○ Đánh dấu đã xong</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Phép toán</th>
+                <th>Ký hiệu &amp; Ví dụ</th>
+                <th>Tính chất &amp; Bẫy trắc nghiệm</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Chọn (Select)</strong></td>
+                <td><code>&sigma;<sub>điều_kiện</sub>(R)</code></td>
+                <td>Lọc <strong>dòng</strong> (chiều ngang). <strong>Có tính giao hoán:</strong> <code>&sigma;<sub>p</sub>(&sigma;<sub>q</sub>(R)) = &sigma;<sub>q</sub>(&sigma;<sub>p</sub>(R)) = &sigma;<sub>p&and;q</sub>(R)</code>. Số cột giữ nguyên.</td>
+              </tr>
+              <tr>
+                <td><strong>Chiếu (Project)</strong></td>
+                <td><code>&pi;<sub>A, B</sub>(R)</code></td>
+                <td>Chọn <strong>cột</strong> (chiều dọc) và <strong>tự động loại bỏ dòng trùng</strong> (khác với <code>SELECT</code> thường trong SQL!). <strong>Không có tính giao hoán!</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Đổi tên (Rename)</strong></td>
+                <td><code>&rho;<sub>S(B1..Bn)</sub>(R)</code></td>
+                <td>Đổi tên quan hệ/thuộc tính (bắt buộc phải dùng trước khi <code>SELF JOIN</code> hoặc <code>Natural Join</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>Tập hợp <code>&cup;, &cap;, &minus;</code></strong></td>
+                <td><code>R &cup; S, R &cap; S, R &minus; S</code></td>
+                <td>Điều kiện bắt buộc: <strong>Tương thích hợp</strong> (cùng số cột <code>n</code> và từng cặp cột cùng miền giá trị).</td>
+              </tr>
+              <tr>
+                <td><strong>Tích Đề-các <code>&times;</code></strong></td>
+                <td><code>R &times; S</code></td>
+                <td>Ghép mọi cặp dòng: có <code>deg(R)+deg(S)</code> cột và <code>|R|&times;|S|</code> dòng.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-formula">
+          <div class="callout-title">Tập đầy đủ các phép ĐSQH (Hay hỏi lý thuyết!)</div>
+          <p style="margin:0;">Chỉ cần <strong>5 phép cơ bản</strong> <code>{&sigma;, &pi;, &cup;, &minus;, &times;}</code> là biểu diễn được MỌI phép còn lại:
+          <code>R &cap; S = R &minus; (R &minus; S)</code> · <code>R &bowtie;<sub>c</sub> S = &sigma;<sub>c</sub>(R &times; S)</code> · Phép chia <code>R &divide; S</code> cũng quy về <code>&pi;, &times;, &minus;</code>!</p>
+        </div>
+      </section>
+
+      <section id="u2" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 2 · Kết nối, Gom nhóm &amp; Phép chia "với mọi"</div>
+            <h2><code>&bowtie;</code> Join, Outer Join, Hàm gộp <code>&#8497;</code> &amp; Phép chia <code>&divide;</code></h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="csdl3-u2">○ Đánh dấu đã xong</button>
+        </div>
+
+        <ul>
+          <li><strong><code>&theta;-join</code> &amp; <code>Equi-join</code>:</strong> Ghép dòng theo điều kiện; <code>n</code> bảng cần ít nhất <code>n - 1</code> điều kiện kết nối. Dòng có giá trị nối bằng <code>NULL</code> <strong>không bao giờ</strong> khớp trong Inner/Natural Join.</li>
+          <li><strong>Natural Join (<code>R * S</code>):</strong> Tự nối theo các cột <strong>trùng tên</strong> và giữ lại 1 bản sao cột đó. <em>Bẫy:</em> Nếu 2 bảng vô tình có 2 cột cùng tên khác nghĩa (như <code>Ten</code> của NV và <code>Ten</code> của Phòng) mà quên <code>&rho;</code> đổi tên → ra kết quả rỗng/sai!</li>
+          <li><strong>Outer Join (<code>&#x27d5;</code> Trái, <code>&#x27d6;</code> Phải, <code>&#x27d7;</code> Đầy đủ):</strong> Giữ lại cả dòng mồ côi không khớp và điền <code>NULL</code> vào phần thiếu.</li>
+          <li><strong>Gom nhóm &amp; Thống kê (<code><sub>&lt;cột_nhóm&gt;</sub> &#8497; <sub>&lt;hàm_tổng_hợp&gt;</sub> (R)</code>):</strong> Trả về 1 quan hệ mới gồm cột nhóm + kết quả <code>COUNT, SUM, AVG, MIN, MAX</code>. Nếu không có cột nhóm thì toàn bảng gộp thành <strong>đúng 1 dòng</strong>.</li>
+          <li><strong>Phép chia <code>R(Z) &divide; S(X)</code> (với <code>Y = Z &minus; X</code>):</strong> Tìm mọi giá trị <code>y &isin; Y</code> sao cho ghép với <strong>TẤT CẢ</strong> mọi <code>x &isin; S</code> đều xuất hiện trong <code>R</code>.<br/>
+          Công thức quy đổi: <code>T<sub>1</sub> &larr; &pi;<sub>Y</sub>(R)</code>; <code>T<sub>2</sub> &larr; &pi;<sub>Y</sub>((T<sub>1</sub> &times; S) &minus; R)</code> (những <code>y</code> bị thiếu ít nhất 1 <code>x</code>); Kết quả = <code>T<sub>1</sub> &minus; T<sub>2</sub></code>.</li>
+        </ul>
+      </section>
+
+      <section id="u3" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 3 · Bảng dịch song song + Chuẩn hóa MySQL 8</div>
+            <h2>Bảng Dịch Tương Tác ĐSQH &harr; SQL &amp; Đính Chính LAB06</h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="csdl3-u3">○ Đánh dấu đã xong</button>
+        </div>
+
+        <div class="sim-card" id="raSqlTranslator">
+          <div class="sim-header">
+            <div class="sim-title">🔄 Bảng Dịch ĐSQH &harr; MySQL 8.0+ (Chọn dạng truy vấn)</div>
+          </div>
+          <div id="raSqlChips" class="preset-row"></div>
+          <div id="raSqlView"></div>
+        </div>
+
+        <div class="callout callout-trap">
+          <div class="callout-title">4 Bẫy SQL trong Slide/LAB cũ cần sửa theo MySQL 8.0+</div>
+          <ol style="margin:0; padding-left:1.2rem; font-size:0.9rem;">
+            <li><strong>Thứ tự thực thi logic 1 câu SQL (khác thứ tự gõ!):</strong> <code>FROM/JOIN</code> → <code>WHERE</code> → <code>GROUP BY</code> → <code>HAVING</code> → <code>SELECT</code> → <code>DISTINCT</code> → <code>ORDER BY</code> → <code>LIMIT</code>. Do đó <strong>KHÔNG được dùng alias ở <code>SELECT</code> trong <code>WHERE</code></strong>!</li>
+            <li><strong>Lỗi kinh điển ngay trong ví dụ <code>LAB06_MYSQL.pdf</code>:</strong> Tài liệu Lab viết <code>SUM(priceEach) AS total</code> để tính tổng tiền đơn hàng — <strong>SAI ngữ nghĩa</strong>, phải là <code>SUM(priceEach * quantityOrdered)</code>!</li>
+            <li><strong><code>GROUP BY</code> trong MySQL 8:</strong> Không còn tự sắp xếp tăng dần; muốn xếp thứ tự bắt buộc viết <code>ORDER BY</code>. Bật sẵn <code>ONLY_FULL_GROUP_BY</code>.</li>
+            <li><strong><code>FULL OUTER JOIN</code> &amp; Tập hợp:</strong> MySQL vẫn chưa có từ khóa <code>FULL OUTER JOIN</code> → dùng <code>LEFT JOIN ... UNION RIGHT JOIN ...</code>. Còn <code>INTERSECT / EXCEPT</code> mới có từ bản <strong>MySQL 8.0.31</strong>.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="u4" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 4 · Toàn bộ Bài tập ĐSQH Ch.3 + LAB03–08</div>
+            <h2>Kho Bài Tập Trọng Tâm &amp; Lời Giải Đối Chiếu</h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="csdl3-u4">○ Đánh dấu đã xong</button>
+        </div>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="csdl-ex-c3-ct" aria-label="Xong BT3 CONGTY" />
+              <strong>BT3 Ch.3 (tr. 81–82) · 7 câu ĐSQH kinh điển trên CSDL CONGTY (a–g)</strong>
+              <span class="badge badge-danger">Rất hay ra thi!</span>
+            </div>
+          </div>
+          <div class="ex-body">Từ 6 bảng <code>NHANVIEN, DONVI, DUAN, PHUTHUOC, NHANVIEN_DUAN, DONVI_DIADIEM</code>: làm từ câu lọc đơn vị Nghiên cứu (a), dự án tại Hà Nội (b), <strong>phép chia làm tất cả dự án phòng 5 (c)</strong>, câu hoặc (d), <code>&ge; 2</code> người phụ thuộc (e), không có phụ thuộc (f), quản lý có ít nhất 1 phụ thuộc (g).</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-c3-ct" data-label-closed="✅ Xem trọn bộ lời giải ĐSQH (a–g) + SQL câu c" data-label-open="Ẩn lời giải">✅ Xem trọn bộ lời giải ĐSQH (a–g) + SQL câu c</button>
+          </div>
+          <div id="sol-c3-ct" class="reveal-content">
+<pre>-- a) NV thuộc đơn vị Nghiên cứu:
+DV_NC ← σ_{TênĐV='Nghiên cứu'}(ĐƠNVỊ)
+KQ_a  ← π_{Họđệm, Tên, Địachỉ}(NHÂNVIÊN ⋈_{MãSốĐV = MãsốĐV} DV_NC)
+
+-- b) Dự án tại Hà Nội + thông tin NQL đơn vị kiểm soát:
+DA_HN ← σ_{ĐịađiểmDA='Hà nội'}(DỰÁN)
+KQ_b  ← π_{MãsốDA, MãsốĐV, Tên, Địachỉ, Ngàysinh}((DA_HN ⋈ ĐƠNVỊ) ⋈_{MãsốNQL = Mã sốNV} NHÂNVIÊN)
+
+-- c) NV làm TẤT CẢ các dự án do đơn vị 5 kiểm soát (PHÉP CHIA ÷):
+DA5   ← π_{MãsốDA}(σ_{MãsốĐV=5}(DỰÁN))
+NV_DA ← π_{MãsốNV, MãsốDA}(NHÂNVIÊN_DỰÁN)
+KQ_NV ← NV_DA ÷ DA5
+KQ_c  ← π_{Họđệm, Tên}(KQ_NV ⋈ NHÂNVIÊN)
+
+-- d) Mã dự án có NV HOẶC NQL tên 'Nam':
+DA1 ← π_{MãsốDA}(NHÂNVIÊN_DỰÁN ⋈ σ_{Tên='Nam'}(NHÂNVIÊN))
+DA2 ← π_{MãsốDA}(DỰÁN ⋈ ĐƠNVỊ ⋈_{MãsốNQL=Mã sốNV} σ_{Tên='Nam'}(NHÂNVIÊN))
+KQ_d ← DA1 ∪ DA2
+
+-- e) NV có >= 2 người phụ thuộc:
+DEM  ← <sub>MãsốNV</sub> ℱ <sub>SL=COUNT(TênPT)</sub> (PHỤTHUỘC)
+KQ_e ← π_{Tên}(NHÂNVIÊN ⋈ σ_{SL>=2}(DEM))
+
+-- f) NV KHÔNG có người phụ thuộc:
+KQ_f ← π_{MãsốNV, Tên}(NHÂNVIÊN) − π_{MãsốNV, Tên}(NHÂNVIÊN ⋈ PHỤTHUỘC)
+-- (hoặc dùng π_{MãsốNV}(NHÂNVIÊN) − π_{MãsốNV}(PHỤTHUỘC) rồi JOIN lại lấy Tên)
+
+-- g) Người quản lý có ít nhất 1 người phụ thuộc:
+NQL   ← π_{MãsốNQL}(ĐƠNVỊ)
+CO_PT ← π_{MãsốNV}(PHỤTHUỘC)
+KQ_g  ← π_{Tên}(NHÂNVIÊN ⋈_{Mã sốNV = MãsốNQL} (NQL ∩ CO_PT))</pre>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="csdl-ex-c3-tv" aria-label="Xong BT2 THUVIEN" />
+              <strong>BT2 Ch.3 (tr. 81) · 7 câu ĐSQH trên CSDL THƯ VIỆN (SACH, BANSAO, SACH_MUON...)</strong>
+              <span class="badge badge-info">Quan trọng</span>
+            </div>
+          </div>
+          <div class="ex-body">Đếm bản sao 'The Lost Tribe' ở 'Shapstown' (1) và từng nhánh (2); người mượn chưa mượn sách nào (3); sách trả hôm nay ở Shapstown (4); tổng sách mượn từng nhánh (5); người mượn &gt; 5 cuốn (6); sách Stephen King ở 'Central' (7).</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-c3-tv" data-label-closed="✅ Xem đáp án ĐSQH THƯ VIỆN (1–7)" data-label-open="Ẩn lời giải">✅ Xem đáp án ĐSQH THƯ VIỆN (1–7)</button>
+          </div>
+          <div id="sol-c3-tv" class="reveal-content">
+<pre>1) π_{Sốlượng}(σ_{Tênsách='The Lost Tribe' ∧ Tênnhánh='Shapstown'}(SACH ⋈ BANSAO_SACH ⋈ NHANH_THUVIEN))
+2) <sub>Tênnhánh</sub> ℱ <sub>SUM(Sốlượng)</sub> (σ_{Tênsách='The Lost Tribe'}(SACH) ⋈ BANSAO_SACH ⋈ NHANH_THUVIEN)
+3) π_{Tên}(NGUOIMUON ⋈ (π_{Sốthẻ}(NGUOIMUON) − π_{Sốthẻ}(SACH_MUON)))
+4) π_{Tênsách, Tên, Địachỉ}(SACH ⋈ σ_{Tênnhánh='Shapstown' ∧ Ngàytrả=TODAY}(SACH_MUON ⋈ NHANH_THUVIEN) ⋈ NGUOIMUON)
+5) <sub>Tênnhánh</sub> ℱ <sub>COUNT(Mãsách)</sub> (NHANH_THUVIEN ⟕ SACH_MUON)
+6) π_{Tên, Địachỉ, SL}(NGUOIMUON ⋈ σ_{SL>5}(<sub>Sốthẻ</sub> ℱ <sub>SL=COUNT(Mãsách)</sub>(SACH_MUON)))
+7) π_{Tênsách, Sốlượng}(σ_{TênTácgiả='Stephen King'}(TACGIA_SACH) ⋈ SACH ⋈ BANSAO_SACH ⋈ σ_{Tênnhánh='Central'}(NHANH_THUVIEN))</pre>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="csdl-ex-lab38" aria-label="Xong LAB03-08" />
+              <strong>Trọn bộ SQL mẫu LAB03 → LAB08 (Mỗi Lab chọn lọc các câu dễ vấp nhất)</strong>
+              <span class="badge badge-ok">Thực hành MySQL 8</span>
+            </div>
+          </div>
+          <div class="ex-body">Gồm lọc <code>IS NULL</code> (LAB03), <code>IN/BETWEEN/LIKE/LIMIT</code> (LAB04–05), <code>GROUP BY/HAVING</code> sửa lỗi LAB06, <code>LEFT JOIN IS NULL</code> tìm món chưa ai đặt ở LAB07, và <code>Subquery</code> tháng gần nhất / đối chiếu <code>JOIN</code> ở LAB08.</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-lab38" data-label-closed="✅ Xem SQL mẫu chuẩn MySQL 8 (LAB03–08)" data-label-open="Ẩn đáp án">✅ Xem SQL mẫu chuẩn MySQL 8 (LAB03–08)</button>
+          </div>
+          <div id="sol-lab38" class="reveal-content">
+<pre>-- LAB03: NV chưa có người quản lý &amp; KH đã có giao dịch (loại trùng DISTINCT)
+SELECT * FROM employees WHERE reportsTo IS NULL;
+SELECT DISTINCT customerNumber FROM payments;
+
+-- LAB04: BETWEEN vs AND; LIKE chứa 'CARS'
+SELECT * FROM customers WHERE city IN ('Nantes', 'Lyon');
+SELECT * FROM orders WHERE shippedDate BETWEEN '2003-01-10' AND '2003-03-10';
+SELECT * FROM productlines WHERE productLine LIKE '%CARS%';
+
+-- LAB05: 5 đơn giao sớm hơn hạn &amp; đơn tháng 5/2005 chưa rõ ngày giao
+SELECT LEFT(productDescription, 50) AS `Title of products` FROM products;
+SELECT * FROM orders WHERE shippedDate &lt; requiredDate LIMIT 5;
+SELECT * FROM orders WHERE YEAR(orderDate)=2005 AND MONTH(orderDate)=5 AND shippedDate IS NULL;
+
+-- LAB06 (Đính chính priceEach * quantityOrdered): Top 10 đơn giá trị cao nhất
+SELECT orderNumber, SUM(quantityOrdered * priceEach) AS totalValue
+FROM orderdetails GROUP BY orderNumber ORDER BY totalValue DESC LIMIT 10;
+
+-- LAB07 Câu 2: Sản phẩm CHƯA TỪNG được đặt hàng (Anti-join bằng LEFT JOIN)
+SELECT p.productCode, p.productName FROM products p
+LEFT JOIN orderdetails od ON p.productCode = od.productCode
+WHERE od.productCode IS NULL;
+
+-- LAB08 Câu 2: Đơn hàng thuộc tháng mới nhất (Subquery không tương quan)
+SELECT * FROM orders
+WHERE DATE_FORMAT(orderDate, '%Y-%m') = (SELECT DATE_FORMAT(MAX(orderDate), '%Y-%m') FROM orders);</pre>
+          </div>
+        </article>
+
+        <div style="display:flex; justify-content:space-between; gap:0.75rem; flex-wrap:wrap; margin-top:1.5rem;">
+          <a class="btn" href="stage-02.html">← Chặng 2: Mô hình Quan hệ</a>
+          <a class="btn btn-primary" href="stage-04.html">Sang Chặng 4: Thiết kế ER &amp; EER →</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script src="csdl-engine.js"></script>
+</body>
+</html>

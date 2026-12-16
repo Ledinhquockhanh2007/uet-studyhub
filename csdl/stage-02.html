@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSDL Chặng 2: Mô hình Quan hệ &amp; Ràng buộc ↔ LAB02 + LAB09 | UET StudyHub</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="StudyHub" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="../assets/icon-192.png" />
+</head>
+<body class="theme-csdl">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="brand-link" href="../index.html">
+          <span class="brand-mark">DB</span>
+          <span>CSDL · Chặng 2/6</span>
+        </a>
+        <div class="breadcrumb">
+          <span>›</span><a href="index.html">Lộ trình CSDL</a>
+          <span>›</span><span>Chặng 2</span>
+        </div>
+      </div>
+      <nav class="top-nav">
+        <span class="progress-pill" data-progress-prefix="csdl2-u" data-progress-total="3">
+          Chặng 2: <strong data-progress-text>0/3 (0%)</strong>
+        </span>
+        <a class="nav-pill" href="stage-01.html">← Chặng 1</a>
+        <a class="nav-pill" href="stage-03.html">Chặng 3 →</a>
+        <button class="btn-icon" data-theme-toggle type="button" aria-label="Đổi giao diện Sáng/Tối">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="lesson-shell">
+    <aside class="sidebar">
+      <div class="sidebar-title">Mục lục Chặng 2 (Ch.3 ↔ LAB02 + LAB09)</div>
+      <ul class="toc-list">
+        <li class="toc-item active">
+          <input type="checkbox" class="toc-check" data-done-id="csdl2-u1" aria-label="Xong Unit 1" />
+          <a href="#u1">1. Quan hệ, Bậc, Lực lượng &amp; Hệ thống Khóa</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="csdl2-u2" aria-label="Xong Unit 2" />
+          <a href="#u2">2. 4 Ràng buộc + Mô phỏng Vi phạm &amp; ON DELETE</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="csdl2-u3" aria-label="Xong Unit 3" />
+          <a href="#u3">3. Thực hành LAB02 (DDL), LAB09 (DML) &amp; Đáp án</a>
+        </li>
+      </ul>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-title">Tài liệu gốc Chặng 2</div>
+      <div style="display:flex; flex-direction:column; gap:0.4rem;">
+        <a class="btn btn-sm" href="#local-doc" data-local-doc="Database/Nhap mon CSDL.pdf">📕 Nhập môn CSDL (3.1–3.3.1)</a>
+        <a class="btn btn-sm" href="#local-doc" data-local-doc="Database/LAB02.pdf">🧪 LAB02.pdf (DDL)</a>
+        <a class="btn btn-sm" href="#local-doc" data-local-doc="Database/LAB09.pdf">🧪 LAB09.pdf (DML &amp; FK)</a>
+      </div>
+    </aside>
+
+    <main class="lesson-main">
+      <section class="hero">
+        <div class="hero-eyebrow">Chặng 2/6 · Chương 3 (3.1–3.3.1) ↔ LAB02 &amp; LAB09 (MySQL 8.0+)</div>
+        <h1>Mô Hình Quan Hệ, Toàn Vẹn Tham Chiếu &amp; DDL/DML Thực Chiến</h1>
+        <p>Đưa lý thuyết Mô hình Quan hệ ghép thẳng với lệnh tạo bảng (<code>LAB02</code>) và thêm/sửa/xóa vi phạm khóa ngoài (<code>LAB09</code>). Sửa toàn bộ điểm lỗi thời của MySQL 5.5 sang chuẩn MySQL 8.</p>
+      </section>
+
+      <section id="u1" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 1 · Từ vựng chuẩn của Mô hình Quan hệ</div>
+            <h2>Quan hệ, Bậc, Lực lượng &amp; Phân biệt 5 Loại Khóa</h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="csdl2-u1">○ Đánh dấu đã xong</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="callout callout-def" style="margin:0;">
+            <div class="callout-title">Toán học phía sau 1 bảng SQL</div>
+            <ul style="margin:0; padding-left:1.1rem; font-size:0.9rem;">
+              <li><strong>Miền (Domain) D:</strong> Tập các giá trị nguyên tố hợp lệ.</li>
+              <li><strong>Lược đồ quan hệ R(A<sub>1</sub>, ..., A<sub>n</sub>):</strong> Tên quan hệ và danh sách <code>n</code> thuộc tính. <strong>Bậc (Degree)</strong> = số cột <code>n</code>.</li>
+              <li><strong>Quan hệ r(R):</strong> Tập con của tích Đề-các <code>D<sub>1</sub> &times; ... &times; D<sub>n</sub></code>. <strong>Lực lượng (Cardinality)</strong> = số dòng (bộ).</li>
+              <li><strong>4 tính chất bắt buộc của quan hệ:</strong> (1) Thứ tự các bộ không quan trọng; (2) Thứ tự các thuộc tính không quan trọng (vì gọi theo tên cột); (3) Giá trị mỗi ô phải <strong>nguyên tố (1NF)</strong>; (4) Cho phép giá trị <code>NULL</code> (chưa biết / không áp dụng / không có).</li>
+            </ul>
+          </div>
+          <div class="callout callout-intuition" style="margin:0;">
+            <div class="callout-title">Tháp 5 loại Khóa (Hay bẫy trắc nghiệm nhất!)</div>
+            <ul style="margin:0; padding-left:1.1rem; font-size:0.9rem;">
+              <li><strong>Siêu khóa (Superkey):</strong> Tập thuộc tính phân biệt duy nhất 2 bộ bất kỳ (có thể thừa cột!).</li>
+              <li><strong>Khóa / Khóa dự tuyển (Candidate Key):</strong> Siêu khóa <strong>tối thiểu</strong> — bỏ bớt bất kỳ 1 cột nào là mất tính duy nhất. <em>(Mọi khóa đều là siêu khóa, ngược lại KHÔNG đúng!)</em></li>
+              <li><strong>Khóa chính (Primary Key - PK):</strong> 1 khóa dự tuyển được chọn làm đại diện (gạch chân, cấm <code>NULL</code>).</li>
+              <li><strong>Khóa phụ / Khóa thay thế (Alternate Key):</strong> Các khóa dự tuyển còn lại (cài bằng <code>UNIQUE</code>).</li>
+              <li><strong>Khóa ngoài (Foreign Key - FK):</strong> Tập cột ở bảng R<sub>1</sub> tham chiếu tới PK (hoặc <code>UNIQUE</code>) của R<sub>2</sub> — có thể trỏ vào chính R<sub>1</sub> (<strong>tự tham chiếu</strong>, VD <code>MaNGS → MaNV</code>).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="u2" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 2 · 4 Ràng buộc &amp; Mô phỏng Tương tác</div>
+            <h2>Toàn Vẹn Thực Thể, Tham Chiếu &amp; Hành Động <code>ON DELETE / UPDATE</code></h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="csdl2-u2">○ Đánh dấu đã xong</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Loại ràng buộc</th>
+                <th>Ý nghĩa</th>
+                <th>Phép cập nhật nào dễ làm vi phạm?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Ràng buộc miền</strong></td>
+                <td>Giá trị thuộc tính phải đúng kiểu và miền giá trị.</td>
+                <td><code>INSERT</code>, <code>UPDATE</code></td>
+              </tr>
+              <tr>
+                <td><strong>2. Ràng buộc khóa</strong></td>
+                <td>Không có 2 bộ trùng giá trị khóa dự tuyển.</td>
+                <td><code>INSERT</code>, <code>UPDATE</code></td>
+              </tr>
+              <tr>
+                <td><strong>3. Toàn vẹn thực thể (Entity Integrity)</strong></td>
+                <td>Không thành phần nào của <strong>Khóa chính (PK)</strong> được mang giá trị <code>NULL</code>.</td>
+                <td><code>INSERT</code>, <code>UPDATE</code> trên PK</td>
+              </tr>
+              <tr>
+                <td><strong>4. Toàn vẹn tham chiếu (Referential Integrity)</strong></td>
+                <td>Giá trị <strong>Khóa ngoài (FK)</strong> hoặc phải trùng với một PK đã tồn tại ở bảng tham chiếu, hoặc là <code>NULL</code> (nếu FK được phép null).</td>
+                <td><code>INSERT/UPDATE</code> bảng con (nhập FK ma); <code>DELETE/UPDATE PK</code> ở bảng cha (gây mồ côi bảng con!)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sim-card" id="constraintSim">
+          <div class="sim-header">
+            <div class="sim-title">⚡ Mô phỏng Thao tác Vi phạm &amp; ON DELETE (Bấm để xem bảng biến đổi)</div>
+            <button type="button" class="btn btn-sm" data-cs-action="reset">↺ Đặt lại</button>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:0.75rem;">
+            <button type="button" class="btn btn-sm" data-cs-action="pk-dup">INSERT NV (101 trùng PK)</button>
+            <button type="button" class="btn btn-sm" data-cs-action="pk-null">INSERT NV (PK = NULL)</button>
+            <button type="button" class="btn btn-sm" data-cs-action="fk-bad">INSERT NV (FK maDV=99)</button>
+            <button type="button" class="btn btn-sm" data-cs-action="del-restrict">DELETE DONVI(5) [RESTRICT]</button>
+            <button type="button" class="btn btn-sm btn-primary" data-cs-action="del-cascade">DELETE DONVI(5) [CASCADE]</button>
+            <button type="button" class="btn btn-sm" data-cs-action="del-setnull">DELETE DONVI(5) [SET NULL]</button>
+          </div>
+          <div id="csSimStatus"></div>
+          <div id="csSimTables"></div>
+        </div>
+      </section>
+
+      <section id="u3" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 3 · Thực hành LAB02 + LAB09 chuẩn MySQL 8</div>
+            <h2>Code DDL/DML Chuẩn, Bẫy Hay Sai &amp; Đáp Án Bài Tập</h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="csdl2-u3">○ Đánh dấu đã xong</button>
+        </div>
+
+        <div class="callout callout-trap">
+          <div class="callout-title">Đính chính lỗi thời trong LAB02 cũ sang chuẩn MySQL 8.0+</div>
+          <ul style="margin:0; padding-left:1.15rem; font-size:0.9rem;">
+            <li><strong><code>CHECK</code> constraint:</strong> LAB02 viết theo MySQL 5.5 nói <code>CHECK</code> bị bỏ qua → <strong>SAI từ MySQL 8.0.16+</strong>, <code>CHECK</code> đã được thực thi nghiêm ngặt!</li>
+            <li><strong><code>ENGINE=InnoDB</code> &amp; <code>INT</code>:</strong> Không dùng <code>TYPE=InnoDB</code> hay <code>INT(11)</code> lỗi thời; viết gọn <code>INT</code> + <code>CHARACTER SET utf8mb4</code>.</li>
+            <li><strong>Lỗi 1452 / 1451 hay gặp khi làm LAB:</strong> Nhập dữ liệu bảng con trước bảng cha sẽ dính Error 1452; xóa dòng bảng cha đang được bảng con trỏ tới dính Error 1451 (trừ khi khai báo <code>ON DELETE CASCADE</code>).</li>
+          </ul>
+        </div>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="csdl-ex-c2" aria-label="Xong LAB02 và LAB09" />
+              <strong>Bài tập LAB02 (My_Classicmodels 4 bảng + FK) &amp; LAB09 (DML + Update ProductLine)</strong>
+              <span class="badge badge-ok">Bắt buộc</span>
+            </div>
+          </div>
+          <div class="ex-body">Tạo 4 bảng <code>productlines</code>, <code>products</code>, <code>orders</code>, <code>orderdetails</code> (khóa chính ghép mức bảng!), thêm FK có <code>ON UPDATE CASCADE</code>; tạo <code>temp_orderdetails</code> từ tháng mới nhất; đổi <code>'Cars'</code> → <code>'Automobiles'</code>.</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-c2" data-label-closed="✅ Xem code SQL chuẩn MySQL 8" data-label-open="Ẩn đáp án">✅ Xem code SQL chuẩn MySQL 8</button>
+          </div>
+          <div id="sol-c2" class="reveal-content">
+<pre>-- LAB02: Khai báo khóa ghép (orderNumber, productCode) ở mức bảng + ON UPDATE CASCADE
+CREATE DATABASE IF NOT EXISTS My_Classicmodels CHARACTER SET utf8mb4;
+USE My_Classicmodels;
+
+CREATE TABLE productlines (
+  productLine VARCHAR(50) PRIMARY KEY,
+  textDescription VARCHAR(4000)
+) ENGINE=InnoDB;
+
+CREATE TABLE products (
+  productCode VARCHAR(15) PRIMARY KEY,
+  productName VARCHAR(70) NOT NULL,
+  productLine VARCHAR(50) NOT NULL,
+  buyPrice DECIMAL(10,2) NOT NULL CHECK (buyPrice >= 0)
+) ENGINE=InnoDB;
+
+CREATE TABLE orders (
+  orderNumber INT AUTO_INCREMENT PRIMARY KEY,
+  orderDate DATE NOT NULL,
+  status VARCHAR(15) NOT NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE orderdetails (
+  orderNumber INT NOT NULL,
+  productCode VARCHAR(15) NOT NULL,
+  quantityOrdered INT NOT NULL,
+  priceEach DECIMAL(10,2) NOT NULL,
+  PRIMARY KEY (orderNumber, productCode)
+) ENGINE=InnoDB;
+
+ALTER TABLE products ADD CONSTRAINT fk_prod_line
+  FOREIGN KEY (productLine) REFERENCES productlines(productLine) ON UPDATE CASCADE;
+ALTER TABLE orderdetails ADD CONSTRAINT fk_od_order
+  FOREIGN KEY (orderNumber) REFERENCES orders(orderNumber) ON UPDATE CASCADE;
+ALTER TABLE orderdetails ADD CONSTRAINT fk_od_prod
+  FOREIGN KEY (productCode) REFERENCES products(productCode) ON UPDATE CASCADE;
+
+-- LAB09: Chèn tháng mới nhất vào temp_orderdetails &amp; cập nhật 'Cars' -> 'Automobiles'
+CREATE TABLE temp_orderdetails LIKE orderdetails;
+INSERT INTO temp_orderdetails
+SELECT od.* FROM orderdetails od
+JOIN orders o ON od.orderNumber = o.orderNumber
+WHERE YEAR(o.orderDate) = (SELECT YEAR(MAX(orderDate)) FROM orders)
+  AND MONTH(o.orderDate) = (SELECT MONTH(MAX(orderDate)) FROM orders);
+
+-- Nếu FK trên products đặt ON UPDATE CASCADE thì đổi ở bảng cha tự lan sang bảng con:
+UPDATE productlines SET productLine = 'Automobiles' WHERE productLine = 'Cars';</pre>
+          </div>
+        </article>
+
+        <div style="display:flex; justify-content:space-between; gap:0.75rem; flex-wrap:wrap; margin-top:1.5rem;">
+          <a class="btn" href="stage-01.html">← Chặng 1: Nền tảng</a>
+          <a class="btn btn-primary" href="stage-03.html">Sang Chặng 3: Đại số Quan hệ ↔ SQL (LAB03–08) →</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script src="csdl-engine.js"></script>
+</body>
+</html>

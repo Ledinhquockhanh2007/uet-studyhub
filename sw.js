@@ -1,4 +1,4 @@
-const CACHE_NAME = "uet-studyhub-v1";
+const CACHE_NAME = "uet-studyhub-v2";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -10,6 +10,13 @@ const PRECACHE_URLS = [
   "./assets/icon-192.png",
   "./assets/icon-512.png",
   "./csdl/index.html",
+  "./csdl/csdl-engine.js",
+  "./csdl/stage-01.html",
+  "./csdl/stage-02.html",
+  "./csdl/stage-03.html",
+  "./csdl/stage-04.html",
+  "./csdl/stage-05.html",
+  "./csdl/stage-06.html",
   "./dsa/index.html",
   "./dsa/week-10.html",
   "./dsa/week-10.js",

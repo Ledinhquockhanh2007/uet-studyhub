@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSDL Chặng 6: Phụ thuộc hàm &amp; Chuẩn hóa 1NF–BCNF | UET StudyHub</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="StudyHub" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="../assets/icon-192.png" />
+</head>
+<body class="theme-csdl">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="brand-link" href="../index.html">
+          <span class="brand-mark">DB</span>
+          <span>CSDL · Chặng 6/6</span>
+        </a>
+        <div class="breadcrumb">
+          <span>›</span><a href="index.html">Lộ trình CSDL</a>
+          <span>›</span><span>Chặng 6</span>
+        </div>
+      </div>
+      <nav class="top-nav">
+        <span class="progress-pill" data-progress-prefix="csdl6-u" data-progress-total="4">
+          Chặng 6: <strong data-progress-text>0/4 (0%)</strong>
+        </span>
+        <a class="nav-pill" href="stage-05.html">← Chặng 5</a>
+        <a class="nav-pill" href="index.html">6 Chặng</a>
+        <button class="btn-icon" data-theme-toggle type="button" aria-label="Đổi giao diện Sáng/Tối">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="lesson-shell">
+    <aside class="sidebar">
+      <div class="sidebar-title">Mục lục Chặng 6 (Ch.4: 4.1–4.4.2)</div>
+      <ul class="toc-list">
+        <li class="toc-item active">
+          <input type="checkbox" class="toc-check" data-done-id="csdl6-u1" aria-label="Xong Unit 1" />
+          <a href="#u1">1. Dị thường cập nhật, FD &amp; Hệ luật Armstrong (Sửa lỗi IR3)</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="csdl6-u2" aria-label="Xong Unit 2" />
+          <a href="#u2">2. Bao đóng X⁺, Tìm Mọi Khóa &amp; Phủ Tối Thiểu 3 Bước</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="csdl6-u3" aria-label="Xong Unit 3" />
+          <a href="#u3">3. Chuẩn hóa 1NF → 2NF → 3NF → BCNF &amp; Phân rã</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="csdl6-u4" aria-label="Xong Unit 4" />
+          <a href="#u4">4. Xưởng Chuẩn Hóa Thật + Đáp án BT cuối Ch.4</a>
+        </li>
+      </ul>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-title">Tài liệu gốc Chặng 6</div>
+      <div style="display:flex; flex-direction:column; gap:0.4rem;">
+        <a class="btn btn-sm" href="#local-doc" data-local-doc="Database/Nhap mon CSDL.pdf">📕 Nhập môn (tr.83–126)</a>
+        <a class="btn btn-sm" href="#local-doc" data-local-doc="Database/CSDL 7th 2015 (E).pdf">📘 Elmasri Ch.14–15</a>
+      </div>
+    </aside>
+
+    <main class="lesson-main">
+      <section class="hero">
+        <div class="hero-eyebrow">Chặng 6/6 · Chương 4 (Dừng trước IV.3 4NF &amp; IV.4 5NF ở trang 114)</div>
+        <h1>Phụ Thuộc Hàm, Phủ Tối Thiểu &amp; Chuẩn Hóa 1NF → BCNF</h1>
+        <p>Đây là phần ăn điểm phân loại 9–10 trong đề tự luận lẫn trắc nghiệm: tính bao đóng, tìm đủ mọi khóa dự tuyển, rút gọn phủ tối thiểu đúng 3 bước, và tách 3NF / BCNF không mất thông tin.</p>
+      </section>
+
+      <section id="u1" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 1 · Vì sao phải chuẩn hóa &amp; 6 luật Armstrong</div>
+            <h2>3 Dị Thường Cập Nhật, Phụ Thuộc Hàm &amp; Đính Chính Luật IR3</h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="csdl6-u1">○ Đánh dấu đã xong</button>
+        </div>
+
+        <ul>
+          <li><strong>3 Dị thường khi nhồi chung 2 thực thể (như gộp <code>NV + ĐƠNVỊ</code> vào 1 bảng):</strong> (1) <em>Chèn:</em> Không thêm được phòng ban mới nếu chưa có nhân viên; (2) <em>Xóa:</em> Xóa nhân viên cuối cùng làm bay mất luôn thông tin phòng; (3) <em>Sửa:</em> Đổi tên trưởng phòng phải sửa hàng loạt dòng dễ lệch dữ liệu.</li>
+          <li><strong>Bộ giả (Spurious Tuples):</strong> Khi tách 1 bảng bừa bãi mà cột nối không phải siêu khóa của ít nhất một nửa → nối lại (<code>JOIN</code>) sinh ra các dòng "ảo" sai sự thật!</li>
+          <li><strong>Bản chất của FD (<code>X &rarr; Y</code>):</strong> Là tính chất <strong>ngữ nghĩa của lược đồ</strong> (<em>tất cả các trạng thái hợp lệ</em>: hễ hai dòng bằng nhau trên X thì phải bằng nhau trên Y). <strong>Dữ liệu thực tế KHÔNG BAO GIỜ chứng minh được FD đúng</strong> (chỉ có thể tìm phản ví dụ 2 dòng giống X khác Y để <strong>bác bỏ</strong> FD sai!).</li>
+        </ul>
+
+        <div class="callout callout-formula">
+          <div class="callout-title">6 Luật suy diễn Armstrong (Đính chính lỗi in sách ở IR3!)</div>
+          <ul style="margin:0; padding-left:1.15rem; font-size:0.9rem;">
+            <li><strong>IR1 (Phản xạ):</strong> Nếu <code>Y &sube; X</code> thì <code>X &rarr; Y</code> (FD tầm thường).</li>
+            <li><strong>IR2 (Gia tăng / Tăng trưởng):</strong> <code>{X &rarr; Y} &#8872; XZ &rarr; YZ</code>.</li>
+            <li><strong>IR3 (Bắc cầu):</strong> <code>{X &rarr; Y, Y &rarr; Z} &#8872; X &rarr; Z</code>. <em>(Chú ý: Giáo trình in nhầm thành X&rarr;Y ở trang 90 — sửa lại thành <code>X&rarr;Z</code>!)</em></li>
+            <li><strong>IR4 (Tách):</strong> <code>{X &rarr; YZ} &#8872; X &rarr; Y</code>. · <strong>IR5 (Hợp):</strong> <code>{X &rarr; Y, X &rarr; Z} &#8872; X &rarr; YZ</code>. · <strong>IR6 (Giả bắc cầu):</strong> <code>{X &rarr; Y, WY &rarr; Z} &#8872; WX &rarr; Z</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="u2" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 2 · 3 Thuật toán cốt lõi phải làm trơn trên giấy</div>
+            <h2>Bao Đóng <code>X<sup>+</sup></code>, Tìm Mọi Khóa &amp; Phủ Tối Thiểu 3 Bước</h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="csdl6-u2">○ Đánh dấu đã xong</button>
+        </div>
+
+        <div class="grid-3">
+          <div class="callout callout-def" style="margin:0;">
+            <div class="callout-title">1. Bao đóng X⁺</div>
+            <p style="font-size:0.88rem;">Khởi tạo <code>X⁺ = X</code>. Lặp: hễ gặp <code>Y &rarr; Z &isin; F</code> mà <code>Y &sube; X⁺</code> thì nhét <code>Z</code> vào <code>X⁺</code> cho tới khi không thêm được gì nữa.</p>
+          </div>
+          <div class="callout callout-intuition" style="margin:0;">
+            <div class="callout-title">2. Tìm MỌI Khóa (Mẹo L/R/M)</div>
+            <p style="font-size:0.88rem;">Chia thuộc tính làm 3 nhóm: <strong>L</strong> (không nằm vế phải FD nào → <em>bắt buộc có trong mọi khóa!</em>), <strong>R</strong> (chỉ nằm vế phải → bỏ), <strong>M</strong> (nằm cả 2 bên). Thử <code>L⁺</code>: nếu đủ <code>U</code> thì xong (khóa duy nhất!); nếu thiếu thì ghép dần <code>L</code> với từng tổ hợp nhỏ dần của <code>M</code>, nhớ bỏ các tập chứa khóa đã tìm được để giữ tối thiểu!</p>
+          </div>
+          <div class="callout callout-formula" style="margin:0;">
+            <div class="callout-title">3. Phủ tối thiểu (3 Bước)</div>
+            <p style="font-size:0.88rem;"><strong>B1:</strong> Tách vế phải thành 1 thuộc tính.<br/><strong>B2:</strong> Với mỗi <code>X&rarr;A</code>, thử bỏ từng thuộc tính <code>B &isin; X</code>; nếu <code>(X&minus;B)⁺</code> vẫn chứa <code>A</code> thì bỏ <code>B</code>.<br/><strong>B3:</strong> Lần lượt xóa thử từng FD; nếu phần còn lại vẫn tính ra vế phải của nó thì xóa vĩnh viễn FD đó!</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="u3" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 3 · Bảng phân loại dạng chuẩn (Khóa chính 4.3 vs Tổng quát 4.4.1)</div>
+            <h2>Chuẩn 1NF &rarr; 2NF &rarr; 3NF &rarr; BCNF &amp; Thuật Toán Tách</h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="csdl6-u3">○ Đánh dấu đã xong</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dạng chuẩn</th>
+                <th>Điều kiện đạt (Định nghĩa tổng quát 4.4.1 — chuẩn thi!)</th>
+                <th>Lỗi bị chặn</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1NF</strong></td>
+                <td>Mọi giá trị trong ô là <strong>nguyên tố</strong> (không đa trị, không lồng bảng).</td>
+                <td>Thuộc tính đa trị / phức hợp</td>
+              </tr>
+              <tr>
+                <td><strong>2NF</strong></td>
+                <td>Đạt 1NF và mọi <strong>thuộc tính không khóa</strong> (không nằm trong <em>bất kỳ khóa dự tuyển nào</em>) đều <strong>phụ thuộc đầy đủ</strong> vào mọi khóa (không phụ thuộc một phần vào bộ phận của khóa).</td>
+                <td>Phụ thuộc hàm bộ phận (chỉ xảy ra khi có khóa &ge; 2 thuộc tính!)</td>
+              </tr>
+              <tr>
+                <td><strong>3NF</strong></td>
+                <td>Đạt 2NF và mọi FD không tầm thường <code>X &rarr; A</code> đều có: <strong>(a) <code>X</code> là siêu khóa</strong> HOẶC <strong>(b) <code>A</code> là thuộc tính khóa (prime)</strong>.</td>
+                <td>Phụ thuộc bắc cầu vào thuộc tính không khóa</td>
+              </tr>
+              <tr>
+                <td><strong>BCNF</strong></td>
+                <td>Mọi FD không tầm thường <code>X &rarr; A</code> đều bắt buộc <strong><code>X</code> là siêu khóa</strong> (cắt bỏ điều kiện (b) của 3NF!).</td>
+                <td>Vế trái không phải siêu khóa (ngay cả khi A là thuộc tính khóa!)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2">
+          <div class="callout callout-trap" style="margin:0;">
+            <div class="callout-title">Cẩn thận sự khác biệt giữa 3NF tổng hợp &amp; BCNF</div>
+            <ul style="margin:0; padding-left:1.1rem; font-size:0.88rem;">
+              <li><strong>Kiểm tra Kết nối không mất thông tin (Lossless) của tách đôi <code>R1, R2</code>:</strong> Bắt buộc giao <code>(R1 &cap; R2)</code> phải là siêu khóa của <code>R1</code> HOẶC của <code>R2</code> (tức <code>R1&cap;R2 &rarr; R1&minus;R2</code> hoặc <code>R2&minus;R1</code>).</li>
+              <li><strong>Tách 3NF (Tổng hợp từ Phủ tối thiểu):</strong> Luôn đạt <strong>CẢ HAI</strong>: Không mất thông tin (nếu nhớ thêm 1 bảng chứa khóa!) + Bảo toàn phụ thuộc hàm.</li>
+              <li><strong>Tách BCNF:</strong> Luôn đạt Không mất thông tin, nhưng <strong>CÓ THỂ MẤT BẢO TOÀN PHỤ THUỘC HÀM</strong> (ví dụ kinh điển <code>R(A,B,C), F={AB&rarr;C, C&rarr;B}</code>!).</li>
+            </ul>
+          </div>
+          <div class="callout callout-def" style="margin:0;">
+            <div class="callout-title">Phạm vi dừng của Giáo trình</div>
+            <p style="font-size:0.88rem; margin:0;">Đã hoàn thành trọn vẹn đến hết <strong>mục IV.2 Chương 4 (trang 114)</strong> — chính thức <strong>DỪNG trước IV.3 (4NF - Đa trị) &amp; IV.4 (5NF - Kết nối)</strong> theo đúng phạm vi học phần UET.IS2099!</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="u4" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 4 · Xưởng FD/Chuẩn hóa thật + Đáp án BT cuối Ch.4</div>
+            <h2>Xưởng Chuẩn Hóa Tự Động &amp; Lời Giải BT Ch.4</h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="csdl6-u4">○ Đánh dấu đã xong</button>
+        </div>
+
+        <div id="fdWorkbench" class="tree-workbench">
+          <div class="sim-header">
+            <div class="sim-title">⚙️ Xưởng Bao Đóng, Tìm Khóa, Phủ Tối Thiểu &amp; Tách 3NF/BCNF</div>
+          </div>
+          <div class="preset-row" id="fdPresets"></div>
+          <div class="grid-2" style="margin-bottom:0.65rem;">
+            <div>
+              <label for="fdSchemaInput" style="font-size:0.8rem; font-weight:700; display:block; margin-bottom:0.25rem;">Lược đồ R(...):</label>
+              <input id="fdSchemaInput" class="tree-input" type="text" value="A B C D E F G H I J" style="width:100%;" />
+            </div>
+            <div>
+              <label for="fdClosureInput" style="font-size:0.8rem; font-weight:700; display:block; margin-bottom:0.25rem;">Tập X cần tính X⁺ (để trống = vế trái FD đầu):</label>
+              <input id="fdClosureInput" class="tree-input" type="text" value="A B" style="width:100%;" />
+            </div>
+          </div>
+          <div class="tree-toolbar">
+            <input id="fdListInput" class="tree-input" type="text" value="AB->C, A->DE, B->F, F->GH, D->IJ" aria-label="Tập phụ thuộc hàm F" />
+            <button type="button" id="fdRunBtn" class="btn btn-primary btn-sm">Phân tích ngay</button>
+          </div>
+          <div id="fdOutput" style="margin-top:0.85rem;"></div>
+        </div>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="csdl-ex-c6" aria-label="Xong BT Ch.4" />
+              <strong>Đáp án chuẩn BT cuối Chương 4 (Bài 1 a–i, Bài 2a, Bài 3, Bài 4 tr. 123–125)</strong>
+              <span class="badge badge-danger">Core Chặng 6</span>
+            </div>
+          </div>
+          <div class="ex-body">Kiểm tra đúng/sai 9 quy tắc suy diễn (Bài 1), tìm khóa &amp; tách 2NF/3NF cho R(A..J) (Bài 2a), tìm mọi khóa của R(A..E) (Bài 3), và bác bỏ FD sai từ bảng dữ liệu 6 dòng (Bài 4).</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-c6" data-label-closed="✅ Xem trọn bộ lời giải (Đã kiểm định Node)" data-label-open="Ẩn lời giải">✅ Xem trọn bộ lời giải (Đã kiểm định Node)</button>
+          </div>
+          <div id="sol-c6" class="reveal-content">
+            <ul>
+              <li><strong>Bài 1 (Suy diễn Armstrong):</strong><br/>
+                • <strong>ĐÚNG:</strong> <code>a</code> (WX⁺ chứa Y), <code>b</code> (bắc cầu + phản xạ), <code>c</code> (X⁺ chứa Y,W &rarr; Z), <code>f</code> (hợp), <code>h</code> (bắc cầu + hợp).<br/>
+                • <strong>SAI:</strong> <code>d</code> (XW⁺ = XW, thiếu Y nên không ra Z!), <code>e</code> (cùng vế phải không suy ra X&rarr;Y), <code>g</code> (Z⁺ = XZ, không tới Y), <code>i</code> (X⁺ = X, thiếu Y nên không tới Z).</li>
+              <li><strong>Bài 2a — <code>R(A..J)</code>, <code>F1 = {AB&rarr;C, A&rarr;DE, B&rarr;F, F&rarr;GH, D&rarr;IJ}</code>:</strong><br/>
+                • <code>A, B</code> không nằm vế phải &rArr; <strong>Khóa duy nhất là <code>AB</code></strong>.<br/>
+                • Vi phạm 2NF (phụ thuộc bộ phận vào <code>AB</code>): <code>A&rarr;DE</code>, <code>B&rarr;F</code> (và bắc cầu sang <code>GH, IJ</code>).<br/>
+                • <strong>Tách 2NF:</strong> <code>R1(A,B,C)</code>, <code>R2(A,D,E,I,J)</code>, <code>R3(B,F,G,H)</code>.<br/>
+                • <strong>Tách tiếp thành 3NF (cũng là BCNF):</strong> <code>R1(<u>A,B</u>,C)</code>, <code>R2a(<u>A</u>,D,E)</code>, <code>R2b(<u>D</u>,I,J)</code>, <code>R3a(<u>B</u>,F)</code>, <code>R3b(<u>F</u>,G,H)</code>.</li>
+              <li><strong>Bài 3 — <code>R(A..E)</code>, <code>{AB&rarr;C, CD&rarr;E, DE&rarr;B}</code>:</strong><br/>
+                • <code>(AB)⁺ = {A,B,C} &ne; R</code> &rArr; <strong>AB KHÔNG phải khóa dự tuyển!</strong><br/>
+                • Vì <code>A, D</code> không nằm vế phải nên nằm trong mọi khóa; thử ghép với nhóm M = <code>{B,C,E}</code>: ta có <strong>3 khóa dự tuyển là <code>ABD</code>, <code>ACD</code>, <code>ADE</code></strong>!</li>
+              <li><strong>Bài 4 (Bảng 6 dòng A, B, C):</strong><br/>
+                • <strong><code>A &rarr; B</code>: SAI</strong> (dòng #1 có <code>(10, b1)</code>, dòng #2 có <code>(10, b2)</code>).<br/>
+                • <strong><code>C &rarr; B</code>: SAI</strong> (dòng #1 có <code>(c1, b1)</code>, dòng #3 có <code>(c1, b4)</code>).<br/>
+                • <strong><code>B &rarr; A</code>: SAI</strong> (dòng #1 <code>(b1, 10)</code> vs dòng #5 <code>(b1, 13)</code>; #4 <code>(b3, 12)</code> vs #6 <code>(b3, 14)</code>).<br/>
+                • <strong><code>C &rarr; A</code>: SAI</strong> (dòng #1 <code>(c1, 10)</code> vs dòng #3 <code>(c1, 11)</code>).<br/>
+                • <strong>Chỉ <code>B &rarr; C</code> là không bị bác bỏ trên mẫu dữ liệu này</strong> (<code>b1&rarr;c1, b2&rarr;c2, b3&rarr;c4, b4&rarr;c1</code>) — nhưng lưu ý: không kết luận chắc chắn 100% chỉ từ dữ liệu mẫu!</li>
+            </ul>
+          </div>
+        </article>
+
+        <div style="display:flex; justify-content:space-between; gap:0.75rem; flex-wrap:wrap; margin-top:1.5rem;">
+          <a class="btn" href="stage-05.html">← Chặng 5: Ánh xạ ER/EER</a>
+          <a class="btn btn-primary" href="index.html">✓ Hoàn thành lộ trình 6 Chặng CSDL</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script src="csdl-engine.js"></script>
+</body>
+</html>
