@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kho Thẻ Bẫy XSTK (Spot-the-Fallacy) | UET StudyHub</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="StudyHub" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="../assets/icon-192.png" />
+</head>
+<body class="theme-xstk">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="brand-link" href="../index.html">
+          <span class="brand-mark">XSTK</span>
+          <span>Kho Thẻ Bẫy &amp; Spot-the-Fallacy</span>
+        </a>
+        <div class="breadcrumb">
+          <span>›</span><a href="../index.html">Trang chủ</a>
+          <span>›</span><a href="index.html">XSTK</a>
+          <span>›</span><span>Thẻ Bẫy</span>
+        </div>
+      </div>
+      <nav class="top-nav">
+        <a class="nav-pill" href="../schedule.html">📅 Lịch thi</a>
+        <a class="nav-pill" href="index.html">Mục lục 15 Tuần</a>
+        <a class="nav-pill" href="week-01.html">Tuần 01</a>
+        <a class="nav-pill" href="handbook.html">Sổ tay Công thức</a>
+        <a class="nav-pill active" href="traps.html">Kho Thẻ Bẫy</a>
+        <button class="btn-icon" data-theme-toggle type="button" aria-label="Đổi giao diện Sáng/Tối">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-eyebrow">Interleaved Active Recall · Bắt lỗi trước khi đọc đáp án</div>
+      <h1>Kho Thẻ Bẫy XSTK — Bắt Bệnh Lập Luận Sai</h1>
+      <p>Mỗi thẻ là một phát biểu sai kinh điển hay xuất hiện trong đề thi tự luận và bài tập tuần. Hãy tự gọi tên lỗi sai trong 10 giây rồi mới bấm lật thẻ, sau đó chấm trạng thái để lọc lại các bẫy hay quên.</p>
+    </section>
+
+    <div class="card" style="margin-bottom: 1.25rem;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:0.75rem; flex-wrap:wrap;">
+        <div style="display:flex; gap:0.45rem; flex-wrap:wrap;" id="trapFilters">
+          <button type="button" class="tab-btn active" data-filter="all">Tất cả (8)</button>
+          <button type="button" class="tab-btn" data-filter="causal">Bẫy Nhân quả &amp; DGP</button>
+          <button type="button" class="tab-btn" data-filter="var">Loại biến &amp; pandas</button>
+          <button type="button" class="tab-btn" data-filter="agg">Gộp nhóm &amp; Đo lặp</button>
+          <button type="button" class="tab-btn" data-filter="review">Chỉ xem thẻ Cần ôn lại</button>
+        </div>
+        <div style="display:flex; gap:0.5rem; align-items:center;">
+          <span class="badge badge-ok" id="trapMasteredStat">Đã nhớ: 0/8</span>
+          <button type="button" class="btn btn-sm" id="shuffleTrapsBtn">🔀 Xáo trộn thứ tự</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-grid" id="trapDeckContainer"></div>
+  </main>
+
+  <script src="../assets/app.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var TRAPS = [
+        {
+          id: "w01-t1",
+          cat: "agg",
+          tag: "Tuần 01 · Số đếm thô",
+          claim: "“Hệ thống A có 45 ca lỗi, hệ thống B có 18 ca lỗi nên hệ thống A kém ổn định hơn B.”",
+          fix: "Sai vì bỏ qua mẫu số! Nếu A chạy 3.000 thiết bị (tỷ lệ lỗi 1.5%) còn B chỉ chạy 300 thiết bị (tỷ lệ lỗi 6%), thì B mới có rủi ro trên mỗi thiết bị cao gấp 4 lần A."
+        },
+        {
+          id: "w01-t2",
+          cat: "agg",
+          tag: "Tuần 01 · Simpson's reversal",
+          claim: "“Vì phương án M có tỷ lệ thành công cao hơn N ở cả nhóm dễ lẫn nhóm khó, nên gộp toàn bộ lại chắc chắn M cũng cao hơn N.”",
+          fix: "Sai do quên trọng số mẫu số! Nếu M nhận tỷ trọng ca khó áp đảo còn N nhận tỷ trọng ca dễ áp đảo, trung bình có trọng số khi gộp có thể đảo chiều khiến N cao hơn M."
+        },
+        {
+          id: "w01-t3",
+          cat: "agg",
+          tag: "Tuần 01 · Đo lặp",
+          claim: "“File CSV có df.shape = (100000, 5), suy ra ta có 100.000 đối tượng độc lập để suy luận.”",
+          fix: "Sai vì chưa kiểm tra mức chi tiết hàng (granularity). Nếu 100 thiết bị mỗi cái đo lặp 1.000 lần, ta có n_obs = 100.000 phép đo nhưng chỉ có n_devices = 100 cụm độc lập."
+        },
+        {
+          id: "w01-t4",
+          cat: "causal",
+          tag: "Tuần 01 · Cỡ mẫu & Nhân quả",
+          claim: "“Thu thập dữ liệu quan sát lên tới 200.000 người theo đúng quy trình tự chọn cũ thì kết luận nhân quả sẽ đáng tin cậy.”",
+          fix: "Sai bản chất: tăng cỡ mẫu theo cùng quy trình quan sát/tự nguyện không loại bỏ được biến nhiễu nền hay thiên lệch tự lựa chọn; muốn kiểm tra nhân quả phải thay đổi thiết kế tạo dữ liệu."
+        },
+        {
+          id: "w01-t5",
+          cat: "causal",
+          tag: "Tuần 01 · Nhân quả ngược",
+          claim: "“Nhóm sinh viên đi học lớp bổ trợ tối có điểm trung bình thấp hơn nhóm không đi, chứng tỏ lớp bổ trợ làm giảm kết quả học tập.”",
+          fix: "Dính bẫy nhân quả ngược (reverse causation): học lực yếu trước đó thúc đẩy sinh viên đi học bổ trợ, chứ không phải lớp bổ trợ gây ra điểm thấp."
+        },
+        {
+          id: "w01-t6",
+          cat: "var",
+          tag: "Tuần 01 · dtype vs loại biến",
+          claim: "“pandas báo cột muc_do_uu_tien có dtype = int64 (giá trị 1, 2, 3, 4), nên đây là biến số rời rạc.”",
+          fix: "Sai: dtype chỉ phản ánh kiểu lưu trữ trong bộ nhớ. Các số 1–4 ở đây là mã mức thứ tự nên về thống kê là biến phân loại thứ bậc (ordinal)."
+        },
+        {
+          id: "w01-t7",
+          cat: "var",
+          tag: "Tuần 01 · Đổi mã vs Chia khoảng",
+          claim: "“Gán Adelie = 1, Chinstrap = 2, Gentoo = 3 thì cột species biến thành biến số rời rạc; còn chia chiều dài thành ngắn/vừa/dài vẫn giữ nguyên thông tin.”",
+          fix: "Ngược cả hai vế! Đổi nhãn sang số 1, 2, 3 KHÔNG đổi loại biến (vẫn là danh nghĩa). Ngược lại, chia khoảng biến số liên tục biến nó thành phân loại thứ bậc và làm mất độ chênh lệch chính xác."
+        },
+        {
+          id: "w01-t8",
+          cat: "agg",
+          tag: "Tuần 01 · Lặp thuộc tính",
+          claim: "“Bảng country × year thấy cột region = Asia lặp lại nhiều dòng, chứng tỏ dữ liệu bị duplicate cần xóa bớt.”",
+          fix: "Sai: cột region là thuộc tính ở cấp quốc gia nên đương nhiên lặp qua các năm của cùng quốc gia và qua các quốc gia cùng châu lục; xóa đi sẽ làm hỏng bảng mức chi tiết quốc gia–năm."
+        }
+      ];
+
+      var activeFilter = "all";
+      var order = TRAPS.slice();
+      var container = document.getElementById("trapDeckContainer");
+      var statEl = document.getElementById("trapMasteredStat");
+
+      function updateStat() {
+        var mastered = 0;
+        for (var i = 0; i < TRAPS.length; i++) {
+          if (StudyHub.store.getTrapStatus(TRAPS[i].id) === "mastered") mastered++;
+        }
+        statEl.textContent = "Đã nhớ: " + mastered + "/" + TRAPS.length;
+      }
+
+      function renderDeck() {
+        var visible = order.filter(function (t) {
+          if (activeFilter === "all") return true;
+          if (activeFilter === "review") return StudyHub.store.getTrapStatus(t.id) === "review";
+          return t.cat === activeFilter;
+        });
+
+        if (!visible.length) {
+          container.innerHTML = '<div class="card"><p style="margin:0;">Không có thẻ nào trong mục lọc này.</p></div>';
+          updateStat();
+          return;
+        }
+
+        container.innerHTML = visible.map(function (t) {
+          var status = StudyHub.store.getTrapStatus(t.id);
+          var statusBadge = status === "mastered"
+            ? '<span class="badge badge-ok">✓ Đã nhớ</span>'
+            : (status === "review" ? '<span class="badge badge-warn">↻ Cần ôn lại</span>' : '<span class="badge">Chưa tự chấm</span>');
+
+          return (
+            '<div class="flip-card" data-trap-id="' + t.id + '">' +
+              '<div style="display:flex; justify-content:space-between; gap:0.5rem; align-items:center; flex-wrap:wrap;">' +
+                '<span class="badge badge-accent">' + t.tag + "</span>" +
+                statusBadge +
+              "</div>" +
+              '<div class="flip-claim">' + t.claim + "</div>" +
+              '<button type="button" class="btn btn-sm" data-flip-btn>Lật xem lỗi sai &amp; cách sửa</button>' +
+              '<div class="flip-answer">' +
+                '<p style="margin:0 0 0.7rem;">' + t.fix + "</p>" +
+                '<div style="display:flex; gap:0.45rem; flex-wrap:wrap;">' +
+                  '<button type="button" class="btn btn-sm" data-rate-id="' + t.id + '" data-rate="mastered">✓ Đã nhớ</button>' +
+                  '<button type="button" class="btn btn-sm" data-rate-id="' + t.id + '" data-rate="review">↻ Cần ôn lại</button>' +
+                "</div>" +
+              "</div>" +
+            "</div>"
+          );
+        }).join("");
+
+        updateStat();
+      }
+
+      document.getElementById("trapFilters").addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-filter]");
+        if (!btn) return;
+        activeFilter = btn.getAttribute("data-filter");
+        var all = this.querySelectorAll("[data-filter]");
+        for (var i = 0; i < all.length; i++) all[i].classList.toggle("active", all[i] === btn);
+        renderDeck();
+      });
+
+      document.getElementById("shuffleTrapsBtn").addEventListener("click", function () {
+        for (var i = order.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = order[i];
+          order[i] = order[j];
+          order[j] = tmp;
+        }
+        renderDeck();
+      });
+
+      container.addEventListener("click", function (e) {
+        var rateBtn = e.target.closest("[data-rate-id]");
+        if (rateBtn) {
+          StudyHub.store.setTrapStatus(rateBtn.getAttribute("data-rate-id"), rateBtn.getAttribute("data-rate"));
+          renderDeck();
+        }
+      });
+
+      document.addEventListener("DOMContentLoaded", renderDeck);
+    })();
+  </script>
+</body>
+</html>

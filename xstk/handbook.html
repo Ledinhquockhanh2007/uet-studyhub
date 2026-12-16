@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sổ tay Công thức &amp; Lập luận XSTK | UET StudyHub</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="StudyHub" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="../assets/icon-192.png" />
+</head>
+<body class="theme-xstk">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="brand-link" href="../index.html">
+          <span class="brand-mark">XSTK</span>
+          <span>Sổ tay Công thức &amp; Lập luận</span>
+        </a>
+        <div class="breadcrumb">
+          <span>›</span><a href="../index.html">Trang chủ</a>
+          <span>›</span><a href="index.html">XSTK</a>
+          <span>›</span><span>Sổ tay</span>
+        </div>
+      </div>
+      <nav class="top-nav">
+        <a class="nav-pill" href="../schedule.html">📅 Lịch thi</a>
+        <a class="nav-pill" href="index.html">Mục lục 15 Tuần</a>
+        <a class="nav-pill" href="week-01.html">Tuần 01</a>
+        <a class="nav-pill active" href="handbook.html">Sổ tay Công thức</a>
+        <a class="nav-pill" href="traps.html">Kho Thẻ Bẫy</a>
+        <button class="btn" type="button" onclick="window.print()">🖨️ In tờ phao</button>
+        <button class="btn-icon" data-theme-toggle type="button" aria-label="Đổi giao diện Sáng/Tối">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-eyebrow">Master Cheat Sheet · Tích lũy theo từng tuần</div>
+      <h1>Sổ Tay Công Thức, Điều Kiện Dùng &amp; Mẫu Lập Luận Tự Luận XSTK</h1>
+      <p>Tổng hợp cô đọng toàn bộ công thức, quy tắc nhận diện và khung câu diễn giải ăn trọn điểm theo 4 cụm thi cuối kỳ. Hiện đã điền đầy đủ <strong>Tuần 01</strong>; các tuần 02–15 sẽ tự động bồi đắp khi bạn học tới.</p>
+    </section>
+
+    <section class="unit-section">
+      <div class="unit-header">
+        <div>
+          <div class="unit-kicker">Cụm 1 (20% Cuối kỳ) · Đã hoàn thiện Tuần 01</div>
+          <h2>Tuần 01 — Các câu hỏi, Loại biến, Trọng số &amp; Đọc hiểu pandas</h2>
+        </div>
+        <a class="btn btn-sm btn-primary" href="week-01.html">Mở bài học Tuần 01 →</a>
+      </div>
+
+      <h3>1. Chuỗi tạo dữ liệu &amp; 4 Loại khẳng định</h3>
+      <div class="math-block">Câu hỏi → Đơn vị &amp; Biến → Quá trình tạo dữ liệu (DGP) → Khung dữ liệu → Phân tích → Khẳng định hợp lệ</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Loại khẳng định</th><th>Mục tiêu / Đích đến</th><th>Điều kiện cần để hợp lệ</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Tóm tắt</strong></td><td>Chỉ mô tả các đơn vị <em>đã quan sát</em>.</td><td>Đo lường và tính toán trung thực trên bảng hiện có.</td></tr>
+            <tr><td><strong>Tổng quát hóa</strong></td><td>Suy ra <em>đặc trưng của quần thể rộng hơn</em>.</td><td>Mẫu phải đại diện (tránh thiên lệch tự lựa chọn / bỏ sót).</td></tr>
+            <tr><td><strong>Dự đoán</strong></td><td>Đoán <em>giá trị chưa biết của 1 trường hợp cụ thể</em>.</td><td>Kiểm chứng mô hình trên dữ liệu mới (không đòi hỏi nhân quả).</td></tr>
+            <tr><td><strong>Nhân quả</strong></td><td>Khẳng định <em>can thiệp X làm thay đổi Y</em>.</td><td>Thiết kế tách nhiễu nền, nhân quả ngược &amp; tự chọn (ưu tiên RCT).</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>2. Hệ thống phân loại biến &amp; Ảnh hưởng khi biến đổi</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Loại biến</th><th>Ý nghĩa toán học</th><th>Ví dụ điển hình</th><th>Lưu ý biểu diễn</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Số liên tục</strong></td><td>Khoảng trên trục số thực; hiệu &amp; trung bình có nghĩa.</td><td><code>wait_min</code>, <code>interest_rate</code></td><td rowspan="2">Chia khoảng (binning) thành chữ hạ cấp thành <em>Thứ bậc</em> &amp; mất chi tiết.</td></tr>
+            <tr><td><strong>Số rời rạc</strong></td><td>Giá trị tách rời có khoảng hở (số đếm).</td><td><code>cc</code>, <code>num_siblings</code></td></tr>
+            <tr><td><strong>Phân loại thứ bậc</strong></td><td>Có thứ tự tự nhiên, hiệu số chưa chắc đều.</td><td><code>1–5</code> hài lòng, <code>grade A–G</code></td><td rowspan="2">Đổi nhãn chữ ↔ mã số (<code>1,2,3</code>) <strong>KHÔNG</strong> đổi loại biến; bỏ qua <code>dtype</code>.</td></tr>
+            <tr><td><strong>Phân loại danh nghĩa</strong></td><td>Nhãn không có thứ tự tự nhiên (kể cả nhị phân).</td><td><code>species</code>, <code>ma_sinh_vien</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3. Trọng số mẫu số &amp; Hai công thức trung bình đo lặp</h3>
+      <div class="callout callout-formula">
+        <div class="callout-title">📐 Công thức cốt lõi &amp; điều kiện dùng</div>
+        <ul style="margin:0; padding-left:1.2rem;">
+          <li><strong>Tỷ lệ gộp 2 nhóm (Simpson):</strong> <code>p_gộp = p₁·(N₁/N) + p₂·(N₂/N)</code>. Khi tỷ trọng mẫu số <code>N₁/N</code> và <code>N₂/N</code> lệch mạnh giữa hai đối tượng so sánh, chiều so sánh khi gộp có thể đảo ngược hoàn toàn so với từng nhóm con.</li>
+          <li><strong>Trung bình của các trung bình đơn vị:</strong> <code>x̄_đơn_vị = (1/k) · Σ x̄ᵢ</code> (mỗi đơn vị có trọng số <code>1/k</code> — dùng khi hỏi giá trị điển hình của <em>một đơn vị</em>).</li>
+          <li><strong>Trung bình gộp mọi phép đo:</strong> <code>x̄_gộp = (1/N) · Σ xᵢⱼ = Σ (mᵢ/N) · x̄ᵢ</code> (mỗi hàng/phép đo có trọng số <code>1/N</code> — dùng khi hỏi giá trị điển hình của <em>một phép đo được ghi lại</em>).</li>
+          <li><strong>Điều kiện hai trung bình bằng nhau:</strong> Mọi đơn vị phải có <em>cùng số phép đo</em> (<code>m₁ = m₂ = ... = mₖ</code>), hoặc các trung bình đơn vị đều bằng nhau.</li>
+        </ul>
+      </div>
+
+      <h3>4. Bảng tra nhanh <code>pandas</code> &amp; 5 Mẫu câu lập luận</h3>
+      <div class="grid-2">
+        <div class="callout callout-python" style="margin:0;">
+          <div class="callout-title">🐍 4 lệnh đọc cấu trúc DataFrame</div>
+          <ul style="margin:0; padding-left:1.2rem; font-size:0.9rem;">
+            <li><code>df.head()</code> → xem vài hàng đầu, nhận diện đơn vị hàng.</li>
+            <li><code>df.shape</code> → trả về <code>(số hàng, số cột)</code>; chú ý <code>số hàng ≠ số đơn vị độc lập</code>.</li>
+            <li><code>df.columns</code> → liệt kê tên các biến (cột).</li>
+            <li><code>df.dtypes</code> → kiểu lưu trữ kỹ thuật (<code>int64, float64, object, bool</code>), không quyết định loại biến thống kê.</li>
+          </ul>
+        </div>
+        <div class="callout callout-essay" style="margin:0;">
+          <div class="callout-title">✍️ Từ khóa bắt buộc trong tự luận Tuần 01</div>
+          <ul style="margin:0; padding-left:1.2rem; font-size:0.9rem;">
+            <li>Luôn nêu <strong>mẫu số</strong> khi so sánh số đếm thô.</li>
+            <li>Luôn gọi tên <strong>trọng số từng nhóm con</strong> khi giải thích đảo chiều.</li>
+            <li>Tách bạch <strong>n_obs</strong> (số hàng) với <strong>n_units</strong> (số đơn vị độc lập).</li>
+            <li>Với dữ liệu quan sát/tự nguyện, chỉ rõ: <strong>nhân quả ngược / biến nhiễu nền / tự chọn &amp; hoàn thành</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Khung tích lũy Tuần 02 – Tuần 15</h3>
+      <p style="margin:0; color:var(--text-muted); font-size:0.92rem;">Khi chúng ta triển khai tới Tuần 02–15, bảng công thức từng cụm (Mô tả &amp; Hồi quy · Xác suất &amp; CLT · CI, Bootstrap, Kiểm định &amp; Power · Nhân quả RCT/Confounding &amp; Logistic) sẽ được cập nhật nối tiếp ngay tại đây.</p>
+    </section>
+  </main>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

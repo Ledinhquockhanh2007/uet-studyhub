@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XSTK Tuần 01 — Các câu hỏi và Dữ liệu | UET StudyHub</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="StudyHub" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="../assets/icon-192.png" />
+</head>
+<body class="theme-xstk">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="brand-link" href="../index.html">
+          <span class="brand-mark">XSTK</span>
+          <span>Tuần 01 · Các câu hỏi và Dữ liệu</span>
+        </a>
+        <div class="breadcrumb">
+          <span>›</span><a href="../index.html">Trang chủ</a>
+          <span>›</span><a href="index.html">XSTK</a>
+          <span>›</span><span>Tuần 01</span>
+        </div>
+      </div>
+      <nav class="top-nav">
+        <a class="nav-pill" href="../schedule.html">📅 Lịch thi</a>
+        <a class="nav-pill active" href="week-01.html">Bài học Tuần 01</a>
+        <a class="nav-pill" href="handbook.html">Sổ tay Công thức</a>
+        <a class="nav-pill" href="traps.html">Kho Thẻ Bẫy</a>
+        <span class="progress-pill" data-progress-prefix="xstk-u-" data-progress-total="5">
+          <span>Tiến độ:</span><strong data-progress-text>0/5 (0%)</strong>
+        </span>
+        <button class="btn-icon" data-theme-toggle type="button" aria-label="Đổi giao diện Sáng/Tối">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="lesson-shell">
+    <!-- Sticky Sidebar TOC -->
+    <aside class="sidebar">
+      <div class="sidebar-title">Mục lục Tuần 01</div>
+      <ul class="toc-list">
+        <li class="toc-item active">
+          <input type="checkbox" class="toc-check" data-done-id="xstk-u-1" aria-label="Đánh dấu xong Unit 1" />
+          <a href="#unit-1">Unit 1: Bốn loại khẳng định, tạo dữ liệu &amp; bẫy nhân quả</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="xstk-u-2" aria-label="Đánh dấu xong Unit 2" />
+          <a href="#unit-2">Unit 2: Đơn vị quan sát, phân loại biến &amp; chia khoảng</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="xstk-u-3" aria-label="Đánh dấu xong Unit 3" />
+          <a href="#unit-3">Unit 3: Khung dữ liệu, phép gộp, trọng số &amp; đo lặp</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="xstk-u-4" aria-label="Đánh dấu xong Unit 4" />
+          <a href="#unit-4">Unit 4: Đọc hiểu pandas &amp; Mẫu lập luận tự luận</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="xstk-u-5" aria-label="Đánh dấu xong Unit 5" />
+          <a href="#unit-5">Unit 5: Bẫy Feynman, Tờ phao &amp; Chiến problem_set_01</a>
+        </li>
+      </ul>
+
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-title">Tài liệu đối chiếu</div>
+      <div style="display:flex; flex-direction:column; gap:0.45rem; font-size:0.84rem;">
+        <a href="#local-doc" data-local-doc="XSTK/week01.pdf">📄 Slide week01.pdf (75 tr.)</a>
+        <a href="#local-doc" data-local-doc="XSTK/problem_set_01 (1).pdf">📝 problem_set_01 (10 bài)</a>
+        <a href="#local-doc" data-local-doc="XSTK/STAT20_in_Vietnamese.html">📘 STAT20 tiếng Việt</a>
+        <a href="handbook.html">📖 Sổ tay Công thức</a>
+        <a href="traps.html">⚡ Kho Thẻ Bẫy</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="lesson-main">
+      <section class="hero" style="margin-bottom: 1.5rem;">
+        <div class="hero-eyebrow">Cụm 1 (20% Cuối kỳ) · Tuần 01 / 15</div>
+        <h1>Các Câu Hỏi Và Dữ Liệu — Dữ liệu cho phép kết luận đến đâu?</h1>
+        <p><strong>Câu hỏi xương sống của toàn môn học:</strong> <em>“Ta có dữ liệu gì, và dữ liệu đó cho phép ta kết luận đến đâu?”</em> Trang này tổng hợp trọn vẹn 75 slide <code>week01.pdf</code>, Chương 1 Stat 20 và toàn bộ kỹ thuật tính tay/lập luận cần cho 10 bài trong <code>problem_set_01</code>.</p>
+      </section>
+
+      <div class="callout callout-intuition" style="margin-bottom: 1.5rem;">
+        <div class="callout-title">🔧 Điều chỉnh lộ trình sau khi đối chiếu <code>problem_set_01</code></div>
+        <p style="margin: 0 0 0.45rem;">Để bạn học xong là xử lý trơn tru cả 10 bài trong <a href="#local-doc" data-local-doc="XSTK/problem_set_01 (1).pdf">problem_set_01</a> (không chỉ đọc lý thuyết khô), bài học này đã <strong>bổ sung 6 kỹ năng thực chiến</strong> với ví dụ minh họa hoàn toàn độc lập:</p>
+        <ol style="margin: 0; padding-left: 1.25rem; font-size: 0.92rem;">
+          <li>Chuyển từ <strong>số đếm</strong> sang <strong>tỷ lệ / phần trăm / suất trên 1.000 đơn vị</strong> và so sánh ý nghĩa câu hỏi.</li>
+          <li>Giải thích <strong>hiện tượng đảo chiều khi gộp nhóm</strong> (Simpson’s reversal) bằng <strong>mẫu số &amp; trọng số</strong>.</li>
+          <li>Phân biệt hai công thức trung bình trên <strong>dữ liệu đo lặp không đều</strong>: trung bình theo đơn vị vs trung bình gộp mọi phép đo.</li>
+          <li>Lập <strong>bảng liên hợp (contingency table)</strong> bằng tay từ bảng gốc + tỷ lệ theo hàng + thông tin mất đi khi gộp.</li>
+          <li>Ba cơ chế tạo mối liên hệ không cần nhân quả (<strong>nhân quả ngược, biến nhiễu nền, tự lựa chọn &amp; lọc người hoàn thành</strong>) và <strong>bước nhảy kép</strong>.</li>
+          <li>Phân biệt <strong>đổi mã biểu diễn</strong> (giữ nguyên loại biến) với <strong>chia khoảng rời rạc hóa</strong> (đổi sang thứ bậc và làm mất thông tin).</li>
+        </ol>
+      </div>
+
+      <!-- ==================================================================
+           UNIT 1
+           ================================================================== -->
+      <article id="unit-1" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 1 · Phạm vi khẳng định &amp; Thiết kế thu thập dữ liệu</div>
+            <h2>Bốn loại khẳng định, quá trình tạo dữ liệu và ba bẫy nhân quả</h2>
+            <p class="unit-main-desc">Mục tiêu: Phân biệt chính xác 4 loại khẳng định theo mục tiêu &amp; phạm vi, biết đi ngược chuỗi để bắt lỗi suy diễn nhân quả.</p>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="xstk-u-1">○ Đánh dấu đã xong</button>
+        </div>
+
+        <h3>1. Chuỗi suy luận và quy tắc đi ngược chuỗi</h3>
+        <p>Một bảng dữ liệu không tự nhiên sinh ra: trước khi có con số trong ô, luôn có lựa chọn đo ai/cái gì, đo bằng cách nào và có can thiệp hay chỉ đứng ngoài quan sát.</p>
+        <div class="step-chain">
+          <span class="chain-node">1. Câu hỏi</span><span class="chain-arrow">→</span>
+          <span class="chain-node">2. Đơn vị &amp; Biến</span><span class="chain-arrow">→</span>
+          <span class="chain-node highlight">3. Quá trình tạo dữ liệu (DGP)</span><span class="chain-arrow">→</span>
+          <span class="chain-node">4. Khung dữ liệu</span><span class="chain-arrow">→</span>
+          <span class="chain-node">5. Phân tích</span><span class="chain-arrow">→</span>
+          <span class="chain-node">6. Khẳng định hợp lệ</span>
+        </div>
+        <p><strong>Quy tắc vàng khi phản biện kết luận:</strong> Muốn biết một câu kết luận có hợp lệ hay không, ta phải <strong>đi ngược từ bước 6 về bước 3</strong> — hỏi xem khẳng định mạnh như vậy đòi hỏi <em>quá trình tạo dữ liệu (data-generating process, DGP)</em> nào, và bảng dữ liệu hiện có đạt được điều đó chưa.</p>
+
+        <h3>2. Bốn loại khẳng định chuẩn trong thống kê</h3>
+        <p>Đừng đoán loại khẳng định bằng cách soi từ khóa máy móc (như thấy chữ “sẽ” là đoán dự đoán). Hãy tự hỏi 3 câu: <em>(1) Đối tượng câu nói chỉ dừng trong bảng hay vượt ra ngoài bảng? (2) Kết luận nhắm vào một đặc trưng chung hay một cá thể cụ thể chưa biết? (3) Có nói về tác động của một hành động can thiệp không?</em></p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Loại khẳng định</th>
+                <th>Mục tiêu cốt lõi &amp; Phạm vi</th>
+                <th>Mẫu câu chuẩn</th>
+                <th>Bằng chứng tối thiểu đòi hỏi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Tóm tắt</strong><br /><small>(Summary)</small></td>
+                <td>Mô tả các đơn vị <strong>đã quan sát</strong> trong dữ liệu hiện có (bằng số, biểu đồ hoặc lời văn).</td>
+                <td>“Trong 500 log tuần này, độ trễ trung vị là 24 ms.”</td>
+                <td>Phép đo và tổng hợp trung thực trên bảng hiện tại.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Tổng quát hóa</strong><br /><small>(Generalization)</small></td>
+                <td>Suy rộng từ mẫu sang một <strong>đặc trưng của tập đơn vị rộng hơn</strong> (quần thể) chưa quan sát hết.</td>
+                <td>“Tỷ lệ sinh viên toàn trường hài lòng với thư viện là khoảng 68%.”</td>
+                <td>Quy trình chọn mẫu phải đại diện cho quần thể đích (ví dụ: lấy mẫu ngẫu nhiên).</td>
+              </tr>
+              <tr>
+                <td><strong>3. Dự đoán</strong><br /><small>(Prediction)</small></td>
+                <td>Đoán <strong>giá trị chưa biết của một trường hợp / đơn vị cụ thể</strong> dựa trên các biến đã biết.</td>
+                <td>“Từ thời gian chờ và kênh đặt hàng, ta dự đoán đơn hàng mới #809 sẽ trả lại hàng.”</td>
+                <td>Kiểm chứng mô hình trên các trường hợp mới; không cần chứng minh nhân quả.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Khẳng định nhân quả</strong><br /><small>(Causal claim)</small></td>
+                <td>Khẳng định việc <strong>chủ động thay đổi/can thiệp</strong> biến X sẽ <strong>làm thay đổi</strong> giá trị biến Y.</td>
+                <td>“Nếu chủ động giảm độ phân giải ảnh xuống 720p, thời gian tải trang sẽ giảm.”</td>
+                <td>Thiết kế tách biệt tác động của X khỏi yếu tố khác (chuẩn nhất: gán ngẫu nhiên).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-trap">
+          <div class="callout-title">⚠️ Hai cặp dễ nhầm số 1: Tổng quát hóa vs Dự đoán · Mối liên hệ vs 4 nhãn</div>
+          <ul style="margin: 0; padding-left: 1.2rem;">
+            <li><strong>Tổng quát hóa vs Dự đoán:</strong> Cả hai đều “dùng dữ liệu cũ để nói về điều chưa quan sát”, và <em>thời gian (hiện tại/tương lai) KHÔNG phải tiêu chí phân biệt</em>. Khác biệt nằm ở đích đến: Tổng quát hóa ước lượng <strong>đặc trưng của cả tập hợp rộng hơn</strong> (trung bình/tỷ lệ quần thể), còn Dự đoán ước lượng <strong>giá trị của một đơn vị/cá thể riêng lẻ</strong>.</li>
+            <li><strong>Đọc câu về “mối liên hệ” (association) theo 2 lớp:</strong> “Mối liên hệ” KHÔNG phải nhãn thứ năm. Khi gặp câu dạng <em>“nhiệt độ cao đi cùng độ trễ cao”</em>, hãy tách hai lớp: (a) <strong>Phạm vi</strong> (chỉ trong dữ liệu đã đo → <em>Tóm tắt</em>; hay mở rộng sang cả hệ thống → <em>Tổng quát hóa</em>) và (b) <strong>Vai trò</strong> (chỉ mô tả đi cùng nhau, dùng để dự đoán, hay tuyên bố làm thay đổi).</li>
+          </ul>
+        </div>
+
+        <h3>3. Ba cơ chế tạo mối liên hệ quan sát mà KHÔNG có nhân quả (bẫy Freedman)</h3>
+        <p>Trong <strong>nghiên cứu quan sát (observational study)</strong> — nơi người nghiên cứu chỉ ghi nhận những gì xảy ra tự nhiên mà không chủ động gán ngẫu nhiên — hai biến hoàn toàn có thể đi cùng nhau rất chặt do một trong ba cơ chế sau:</p>
+
+        <div class="grid-3">
+          <div class="callout callout-def" style="margin:0;">
+            <div class="callout-title">1. Nhân quả ngược (Reverse causation)</div>
+            <p style="font-size:0.9rem;">Kết quả Y xảy ra <strong>trước</strong>, và chính Y khiến đối tượng chọn hành động X. <em>Ví dụ:</em> Sinh viên thấy điểm giữa kỳ thấp mới đăng ký lớp phụ đạo tối → dữ liệu cho thấy nhóm đi phụ đạo có tỷ lệ trượt cao hơn, nhưng phụ đạo không “làm sinh viên trượt”.</p>
+          </div>
+          <div class="callout callout-def" style="margin:0;">
+            <div class="callout-title">2. Biến nhiễu nền (Confounding)</div>
+            <p style="font-size:0.9rem;">Một yếu tố thứ ba Z tác động đồng thời lên cả X và Y, tạo ảo giác X gây ra Y. <em>Ví dụ:</em> Khối lượng bài tập &amp; năng lực nền đồng thời chi phối số giờ học và điểm GPA, khiến mối liên hệ quan sát khác với tác động thực của “học thêm 1 giờ”.</p>
+          </div>
+          <div class="callout callout-def" style="margin:0;">
+            <div class="callout-title">3. Tự lựa chọn &amp; Lọc hoàn thành</div>
+            <p style="font-size:0.9rem;">Khi chương trình cho phép <strong>tự nguyện (self-selection)</strong> và kết luận dựa trên người <strong>hoàn thành</strong>: nhóm hoàn thành vốn đã khỏe hơn, kỷ luật hơn từ trước; người yếu dễ bỏ ngang lại rơi vào nhóm đối chứng.</p>
+          </div>
+        </div>
+
+        <div class="callout callout-intuition">
+          <div class="callout-title">💡 Hai quy tắc chốt hạ: Cỡ mẫu lớn không chữa được thiết kế &amp; Bước nhảy kép</div>
+          <ul style="margin:0; padding-left:1.2rem;">
+            <li><strong>Vì sao 100.000 hàng vẫn vô dụng cho nhân quả?</strong> Nếu bạn lặp lại đúng quy trình tự nguyện/quan sát lên 100.000 người, mọi thiên lệch ban đầu vẫn giữ nguyên tỷ lệ. Số hàng lớn chỉ giảm nhiễu ngẫu nhiên khi mô tả, <em>không bao giờ</em> tạo ra đối chứng ngẫu nhiên.</li>
+            <li><strong>Bước nhảy kép (Double leap):</strong> Nhiều kết luận mắc 2 lỗi gộp lại: (1) nhảy từ mối liên hệ quan sát sang <em>nhân quả</em>, và (2) nhảy từ một nhóm tự nguyện ở một địa điểm sang <em>tổng quát hóa cho mọi người ở mọi nơi</em>.</li>
+          </ul>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-header">
+            <div class="sim-title">🔬 Tương tác 1: Bộ Thẩm Định Khẳng Định &amp; Phát Hiện Bước Nhảy Suy Luận</div>
+            <span class="badge badge-accent">Chọn bối cảnh &amp; bấm câu phát biểu</span>
+          </div>
+          <div id="claimAuditor"></div>
+        </div>
+      </article>
+
+      <!-- ==================================================================
+           UNIT 2
+           ================================================================== -->
+      <article id="unit-2" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 2 · Ngữ nghĩa đo lường &amp; Cấu trúc giá trị</div>
+            <h2>Đơn vị quan sát, hệ thống phân loại biến và tác động của chia khoảng</h2>
+            <p class="unit-main-desc">Mục tiêu: Phân biệt chính xác 4 loại biến thống kê dựa trên ý nghĩa đo lường (bỏ qua bẫy <code>dtype</code> và tên cột), hiểu điều gì mất đi khi rời rạc hóa biến số.</p>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="xstk-u-2">○ Đánh dấu đã xong</button>
+        </div>
+
+        <h3>1. Đơn vị quan sát, Biến và Giá trị</h3>
+        <div class="callout callout-def">
+          <div class="callout-title">📌 Ba khái niệm gốc của bảng dữ liệu</div>
+          <ul style="margin:0; padding-left:1.2rem;">
+            <li><strong>Đơn vị quan sát (Observational unit):</strong> Lớp đối tượng mà mỗi hàng trong bảng đại diện (ví dụ: <em>một khoản vay</em>, <em>một lá thư điện tử</em>, hoặc <em>một lượt quốc gia–năm</em>).</li>
+            <li><strong>Biến (Variable):</strong> Một đặc tính có thể đo và ghi nhận trên đơn vị quan sát (tương ứng một cột, ví dụ: <code>country</code>, <code>interest_rate</code>).</li>
+            <li><strong>Giá trị (Value):</strong> Kết quả cụ thể của một biến tại một hàng cụ thể (ví dụ: <code>"Vietnam"</code>, <code>10.90</code>).</li>
+          </ul>
+        </div>
+        <p><strong>Bẫy cần tránh:</strong> Trong một bảng về các quốc gia theo năm (mỗi hàng ghi một cặp <code>quốc gia × năm</code>), cột <code>country</code> là một <strong>biến</strong> chứa nhãn quốc gia, KHÔNG phải “đơn vị quan sát” — đơn vị quan sát chính xác của mỗi hàng là <strong>một lượt quốc gia–năm</strong>.</p>
+
+        <h3>2. Cây phân loại 4 loại biến thống kê</h3>
+        <p>Cách phân loại chuẩn của khóa học hoàn toàn dựa trên <strong>ý nghĩa đo lường thực tế</strong> và <strong>phép toán có nghĩa</strong> trên giá trị:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nhóm chính</th>
+                <th>Nhóm con</th>
+                <th>Đặc điểm nhận diện (Câu hỏi kiểm tra)</th>
+                <th>Ví dụ &amp; Phép toán hợp lệ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td rowspan="2"><strong>Biến số</strong><br /><small>(Numerical)</small><br /><em>Độ lớn và hiệu số <code>a − b</code> có ý nghĩa định lượng</em></td>
+                <td><strong>Liên tục</strong><br /><small>(Continuous)</small></td>
+                <td>Nhận giá trị trên một khoảng của trục số thực (thường là đo lường vật lý, tiền tệ, tỷ lệ).</td>
+                <td><code>temperature_c</code>, <code>interest_rate</code>, <code>bill_length_mm</code>. Tính được trung bình, độ lệch chuẩn, hiệu số chính xác.</td>
+              </tr>
+              <tr>
+                <td><strong>Rời rạc</strong><br /><small>(Discrete)</small></td>
+                <td>Nhận các giá trị tách rời có khoảng hở (thường là số đếm: 0, 1, 2,...).</td>
+                <td><code>num_siblings</code>, <code>so_anh_dinh_kem</code>, kỳ hạn vay theo tháng <code>term</code> (36, 60). Cộng/trừ có nghĩa tự nhiên.</td>
+              </tr>
+              <tr>
+                <td rowspan="2"><strong>Biến phân loại</strong><br /><small>(Categorical)</small><br /><em>Giá trị là các nhãn/mức (levels)</em></td>
+                <td><strong>Thứ bậc</strong><br /><small>(Ordinal)</small></td>
+                <td>Các mức có <strong>thứ tự tự nhiên</strong> (thấp &lt; vừa &lt; cao), nhưng khoảng cách số học giữa các mức không tự nhiên.</td>
+                <td><code>grade</code> (A–G), mức hài lòng <code>1–5</code>, biến <code>number</code> trong <code>email50</code> (<code>không có / nhỏ / lớn</code>). Sắp xếp được nhưng không nên cộng chia bừa bãi.</td>
+              </tr>
+              <tr>
+                <td><strong>Danh nghĩa</strong><br /><small>(Nominal)</small></td>
+                <td>Các mức hoàn toàn <strong>không có thứ tự tự nhiên</strong> (kể cả biến đúng/sai 2 giá trị).</td>
+                <td><code>species</code>, <code>state</code>, <code>student_id = 24001234</code>, <code>spam</code> (nhị phân). Chỉ đếm tần số / tỷ lệ theo từng mức.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3. Đổi mã biểu diễn vs Chia khoảng (Binning): Điều gì làm đổi loại biến?</h3>
+        <div class="grid-2">
+          <div class="callout callout-formula" style="margin:0;">
+            <div class="callout-title">✓ Đổi mã biểu diễn → KHÔNG đổi loại biến</div>
+            <p style="font-size:0.91rem;">Nếu đổi thang hài lòng <code>1..5</code> thành chữ <code>"Rất tệ".."Rất tốt"</code>, hay mã hóa <code>Adelie=1, Chinstrap=2, Gentoo=3</code>: bản chất đo lường vẫn y nguyên. <code>Adelie, Chinstrap, Gentoo</code> dù gán <code>1, 2, 3</code> vẫn là <strong>phân loại danh nghĩa</strong> (không thể lấy trung bình loài = 2.0).</p>
+          </div>
+          <div class="callout callout-trap" style="margin:0;">
+            <div class="callout-title">✗ Chia khoảng (Binning) → ĐỔI loại biến &amp; MẤT thông tin</div>
+            <p style="font-size:0.91rem;">Nếu lấy biến số liên tục (vd: độ dài mỏ mm hoặc độ trễ ms) chia thành 3 nhóm <code>ngắn &lt; vừa &lt; dài</code>: biến mới biến thành <strong>phân loại thứ bậc</strong>. Ta <strong>mất vĩnh viễn</strong> độ lớn chính xác và độ chênh lệch giữa hai cá thể rơi cùng một nhóm.</p>
+          </div>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-header">
+            <div class="sim-title">🧪 Tương tác 2: Phòng Thí Nghiệm Phân Loại Biến &amp; Chia Khoảng (Binning)</div>
+          </div>
+          <div id="varInspector" style="margin-bottom: 1.1rem;"></div>
+          <hr style="border:none; border-top:1px dashed var(--border-strong); margin: 1rem 0;" />
+          <div id="binningLab">
+            <h4 style="margin-top:0;">Thử nghiệm Chia khoảng biến liên tục <code>do_tre_ms</code> thành 3 mức (<code>Thấp &lt; Vừa &lt; Cao</code>)</h4>
+            <div class="sim-controls">
+              <div class="control-group">
+                <label for="binT1">Ngưỡng Thấp / Vừa: <strong id="binT1Val">25 ms</strong></label>
+                <input id="binT1" type="range" min="15" max="40" value="25" />
+              </div>
+              <div class="control-group">
+                <label for="binT2">Ngưỡng Vừa / Cao: <strong id="binT2Val">55 ms</strong></label>
+                <input id="binT2" type="range" min="35" max="80" value="55" />
+              </div>
+            </div>
+            <div id="binOutput"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================================================================
+           UNIT 3
+           ================================================================== -->
+      <article id="unit-3" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 3 · Cấu trúc bảng, Tỷ lệ, Trọng số &amp; Phép gộp</div>
+            <h2>Khung dữ liệu, mức chi tiết hàng, đảo chiều gộp nhóm và phép đo lặp</h2>
+            <p class="unit-main-desc">Mục tiêu: Làm chủ 4 kỹ năng tính tay &amp; giải thích cấu trúc dữ liệu chiếm trọn Phần A của bài tập Tuần 01.</p>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="xstk-u-3">○ Đánh dấu đã xong</button>
+        </div>
+
+        <h3>1. Khung dữ liệu (Data frame), 4 câu hỏi mở đầu &amp; Mức chi tiết (Granularity)</h3>
+        <p>Một <strong>khung dữ liệu</strong> liên kết ba thành phần: <strong>Hàng</strong> = một quan sát, <strong>Cột</strong> = một biến, <strong>Ô</strong> = một giá trị đơn của biến đó trên quan sát đó. Khi mở bất kỳ bảng dữ liệu mới nào, luôn tự hỏi 4 câu đầu tiên:</p>
+        <ol>
+          <li><strong>Mỗi hàng đại diện cho điều gì?</strong> (Xác định đơn vị quan sát &amp; mức chi tiết).</li>
+          <li><strong>Mỗi cột đo hoặc ghi nhận điều gì?</strong> (Loại biến thống kê &amp; đơn vị đo).</li>
+          <li><strong>Dữ liệu được tạo ra bằng cách nào?</strong> (Ai được đưa vào/bỏ ra, có lặp hay can thiệp không).</li>
+          <li><strong>Ta muốn dùng dữ liệu để đưa ra khẳng định loại nào?</strong></li>
+        </ol>
+
+        <div class="callout callout-intuition">
+          <div class="callout-title">💡 Lặp giá trị ở cột nhóm KHÔNG phải lỗi trùng lặp dữ liệu!</div>
+          <p style="margin:0;">Xét bảng <code>sinh_vien × mon_hoc × hoc_ky</code> (mỗi hàng là 1 lượt đăng ký môn). Nếu thêm cột <code>nam_sinh</code>, giá trị năm sinh sẽ lặp lại ở nhiều dòng của cùng một sinh viên; tương tự trong bảng <code>quốc gia × năm</code>, cột <code>region = "Asia"</code> lặp lại ở cả Việt Nam lẫn Nhật Bản ở năm 2000 và 2010. Đây <strong>không phải lỗi duplicate</strong> — nó phản ánh đúng <strong>mức chi tiết của hàng</strong>. Nếu muốn giữ thông tin biến thiên theo thời gian hoặc theo từng cảm biến, ta bắt buộc phải giữ bảng ở mức chi tiết đó; gộp sớm về 1 hàng/1 đối tượng sẽ xóa sạch dao động theo thời gian!</p>
+        </div>
+
+        <h3>2. Bốn kỹ năng tính tay cốt lõi (minh họa bằng số liệu mới)</h3>
+
+        <h4>Kỹ năng A — Đổi từ số đếm sang tỷ lệ (3 dạng biểu diễn)</h4>
+        <p>Giả sử hệ thống Cloud vùng Đông có <strong>1.500 máy chủ</strong> với <strong>30 máy gặp lỗi</strong>; vùng Tây có <strong>500 máy chủ</strong> với <strong>20 máy gặp lỗi</strong>. So sánh <code>30 &gt; 20</code> chỉ trả lời câu hỏi về <em>tổng số ca sự cố</em>; muốn so sánh <em>mức độ rủi ro trên mỗi máy</em> phải chia cho đúng mẫu số đang vận hành:</p>
+        <ul>
+          <li><strong>Vùng Đông:</strong> Phân số <code>30/1500 = 1/50</code> · Phần trăm <code>2%</code> · Suất chuẩn <code>20 máy lỗi / 1.000 máy</code>.</li>
+          <li><strong>Vùng Tây:</strong> Phân số <code>20/500 = 1/25</code> · Phần trăm <code>4%</code> · Suất chuẩn <code>40 máy lỗi / 1.000 máy</code> (gấp đôi vùng Đông dù số đếm thô ít hơn!).</li>
+        </ul>
+
+        <h4>Kỹ năng B — Giải thích hiện tượng đảo chiều khi gộp nhóm bằng trọng số mẫu số</h4>
+        <div class="math-block">Tỷ lệ gộp chung = p_nhẹ × (N_nhẹ / N_tổng) + p_nặng × (N_nặng / N_tổng)</div>
+        <p>Tỷ lệ chung khi gộp là <strong>trung bình cộng có trọng số theo kích thước từng nhóm</strong>. Vì vậy, nếu Phòng khám M có tỷ lệ thành công cao hơn N ở cả Ca Nhẹ (<code>90% &gt; 85%</code>) và Ca Nặng (<code>40% &gt; 30%</code>), nhưng M phải gánh phần lớn Ca Nặng (<code>100/120</code> ca) còn N nhận chủ yếu Ca Nhẹ (<code>100/110</code> ca), thì khi gộp chung M tụt xuống <code>48.3%</code> trong khi N đạt <code>80.0%</code>. Khi gộp từ <code>phòng khám × mức độ</code> thành 1 hàng/phòng khám, ta mất hoàn toàn cơ cấu độ nặng của bệnh nhân.</p>
+
+        <h4>Kỹ năng C — Hai loại trung bình trên dữ liệu đo lặp không đều</h4>
+        <p>Giả sử ta đo độ trễ của 3 router: <code>R1</code> đo 2 lần (<code>12, 16 ms</code> → trung bình <code>14 ms</code>), <code>R2</code> đo 5 lần (<code>25, 25, 25, 25, 25 ms</code> → trung bình <code>25 ms</code>), <code>R3</code> đo 1 lần (<code>45 ms</code> → trung bình <code>45 ms</code>). Bảng có <strong>8 hàng</strong> nhưng chỉ có <strong>3 router độc lập</strong> (<code>n_obs = 8 ≠ n_routers = 3</code>):</p>
+        <ul>
+          <li><strong>Trung bình của các trung bình đơn vị:</strong> <code>(14 + 25 + 45) / 3 = 28.00 ms</code>. Mỗi <strong>router</strong> có trọng số bằng nhau (<code>1/3</code>) → trả lời cho câu hỏi: <em>“Độ trễ điển hình của MỘT router?”</em></li>
+          <li><strong>Trung bình toàn bộ 8 phép đo gốc:</strong> <code>(12 + 16 + 25×5 + 45) / 8 = 24.75 ms</code>. Mỗi <strong>phép đo</strong> có trọng số bằng nhau (<code>1/8</code>), khiến router nào đo nhiều hàng hơn (<code>R2</code> chiếm 5/8 trọng số) kéo kết quả về phía nó → trả lời cho câu hỏi: <em>“Độ trễ điển hình của MỘT phép đo được ghi lại?”</em></li>
+        </ul>
+
+        <div class="sim-card" data-tab-group>
+          <div class="sim-header">
+            <div class="sim-title">📊 Tương tác 3: Mô Phỏng Đảo Chiều (Simpson) &amp; Hai Trung Bình Đo Lặp</div>
+          </div>
+          <div class="tab-bar">
+            <button type="button" class="tab-btn active" data-tab-target="tab-sim-simpson">1. Đảo chiều khi gộp nhóm</button>
+            <button type="button" class="tab-btn" data-tab-target="tab-sim-repeated">2. Hai trung bình đo lặp</button>
+          </div>
+          <div id="tab-sim-simpson" class="tab-panel active">
+            <div class="sim-controls">
+              <div class="control-group">
+                <label for="simMMildN">Phòng khám M · Số Ca Nhẹ (tỷ lệ 90%): <strong id="simMMildVal">20</strong></label>
+                <input id="simMMildN" type="range" min="10" max="150" step="10" value="20" />
+              </div>
+              <div class="control-group">
+                <label for="simMSevN">Phòng khám M · Số Ca Nặng (tỷ lệ 40%): <strong id="simMSevVal">100</strong></label>
+                <input id="simMSevN" type="range" min="10" max="150" step="10" value="100" />
+              </div>
+              <div class="control-group">
+                <label for="simNMildN">Phòng khám N · Số Ca Nhẹ (tỷ lệ 85%): <strong id="simNMildVal">100</strong></label>
+                <input id="simNMildN" type="range" min="10" max="150" step="10" value="100" />
+              </div>
+              <div class="control-group">
+                <label for="simNSevN">Phòng khám N · Số Ca Nặng (tỷ lệ 30%): <strong id="simNSevVal">10</strong></label>
+                <input id="simNSevN" type="range" min="10" max="150" step="10" value="10" />
+              </div>
+            </div>
+            <div style="margin-bottom:0.75rem;">
+              <button type="button" class="btn btn-sm" id="resetSimpsonBtn">↺ Đặt lại trạng thái đảo chiều điển hình</button>
+            </div>
+            <div id="simpsonOutput"></div>
+          </div>
+
+          <div id="tab-sim-repeated" class="tab-panel">
+            <div class="sim-controls">
+              <div class="control-group">
+                <label for="repR2Count">Số phép đo lặp của Router R2 (giá trị 25 ms): <strong id="repR2CountVal">5 phép đo</strong></label>
+                <input id="repR2Count" type="range" min="1" max="12" value="5" />
+              </div>
+            </div>
+            <p style="margin:0 0 0.75rem; font-size:0.89rem; color:var(--text-muted);">Cố định: <code>R1 = [12, 16] ms</code> (TB 14 ms) · <code>R3 = [45] ms</code> (TB 45 ms). Kéo thanh trượt để xem khi <code>R2</code> gửi nhiều phép đo hơn, trung bình gộp bị kéo lệch khỏi trung bình đơn vị ra sao:</p>
+            <div id="repeatedMeanOutput"></div>
+          </div>
+        </div>
+
+        <h4>Kỹ năng D — Từ bảng cá thể sang bảng liên hợp (Contingency table) &amp; Thông tin mất đi</h4>
+        <p>Xét 8 đơn hàng gần nhất gồm <code>(channel, payment, is_returned)</code>:</p>
+        <div class="grid-2">
+          <div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>order</th><th>channel</th><th>payment</th><th>is_returned</th></tr></thead>
+                <tbody>
+                  <tr><td>#1</td><td>App</td><td>Card</td><td>No</td></tr>
+                  <tr><td>#2</td><td>App</td><td>COD</td><td>Yes</td></tr>
+                  <tr><td>#3</td><td>App</td><td>Card</td><td>No</td></tr>
+                  <tr><td>#4</td><td>App</td><td>Card</td><td>No</td></tr>
+                  <tr><td>#5</td><td>Web</td><td>Card</td><td>Yes</td></tr>
+                  <tr><td>#6</td><td>Web</td><td>COD</td><td>Yes</td></tr>
+                  <tr><td>#7</td><td>Web</td><td>COD</td><td>No</td></tr>
+                  <tr><td>#8</td><td>Web</td><td>COD</td><td>Yes</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>channel \ payment</th><th>Card</th><th>COD</th><th>Tổng hàng</th><th>Tỷ lệ dùng Card theo hàng</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>App</strong></td><td>3</td><td>1</td><td>4</td><td><code>3/4 = 75%</code></td></tr>
+                  <tr><td><strong>Web</strong></td><td>1</td><td>3</td><td>4</td><td><code>1/4 = 25%</code></td></tr>
+                  <tr><td><strong>Total</strong></td><td>4</td><td>4</td><td>8</td><td><code>4/8 = 50%</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="font-size:0.9rem; margin-top:0.5rem;"><strong>Hai thứ mất vĩnh viễn khi chỉ giữ bảng liên hợp bên phải:</strong> (1) Mất toàn bộ cột biến thứ ba <code>is_returned</code> (không biết đơn #5 Web+Card có trả hàng hay không) và (2) không thể khôi phục duy nhất thứ tự gốc của 8 hàng ban đầu vì nhiều hoán vị cùng cho ra bảng đếm <code>3, 1, 1, 3</code>.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================================================================
+           UNIT 4
+           ================================================================== -->
+      <article id="unit-4" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 4 · Cầu nối Python/pandas &amp; Lập luận thi cử</div>
+            <h2>Đọc hiểu cấu trúc pandas và Khung trả lời tự luận chuẩn điểm tối đa</h2>
+            <p class="unit-main-desc">Mục tiêu: Đọc thành thạo đầu ra <code>.head(), .shape, .columns, .dtypes</code> (không cần tự viết code) và nắm sẵn 5 mẫu lập luận ăn trọn điểm.</p>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="xstk-u-4">○ Đánh dấu đã xong</button>
+        </div>
+
+        <h3>1. Series, DataFrame, chỉ mục (<code>index</code>) và 4 lệnh đọc cấu trúc</h3>
+        <div class="callout callout-python">
+          <div class="callout-title">🐍 Python / pandas: chỉ cần đọc hiểu, KHÔNG học R và KHÔNG cần thuộc cú pháp phức tạp</div>
+          <ul style="margin:0; padding-left:1.2rem;">
+            <li><code>pandas.Series</code>: đại diện cho <strong>một cột (một biến)</strong> trong bảng.</li>
+            <li><code>pandas.DataFrame</code>: ghép nhiều cột cùng đơn vị quan sát lại theo <strong>cùng chỉ mục hàng (<code>index</code>)</strong>. Nếu hai cột không dùng chung chỉ mục theo đúng cùng một đơn vị, một hàng sẽ ghép râu ông nọ cắm cằm bà kia, làm sai lệch hoàn toàn dữ liệu.</li>
+            <li><strong>4 lệnh Tuần 01:</strong> <code>df.head()</code> (xem 5 hàng đầu), <code>df.shape</code> (cặp <code>(số hàng, số cột)</code>), <code>df.columns</code> (danh sách tên biến), <code>df.dtypes</code> (kiểu lưu trữ kỹ thuật).</li>
+          </ul>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-header">
+            <div class="sim-title">💻 Tương tác 4: Trình Đọc Đầu Ra <code>pandas</code> (Bấm từng lệnh để xem kết quả &amp; bẫy)</div>
+          </div>
+          <div id="pandasViewer"></div>
+        </div>
+
+        <h3>2. Năm khung câu lập luận tự luận chuẩn điểm tối đa</h3>
+        <div class="callout callout-essay">
+          <div class="callout-title">✍️ Mẫu diễn đạt súc tích để chép vào bài tập tuần &amp; bài thi cuối kỳ</div>
+          <ol style="margin:0; padding-left:1.2rem; font-size:0.93rem;">
+            <li><strong>Bác bỏ suy luận từ số đếm thô:</strong> <em>“So sánh số đếm tuyệt đối chỉ phản ánh tổng quy mô sự cố/kết quả ở hai nhóm; muốn so sánh mức độ rủi ro trên mỗi đơn vị phải chia cho tổng số đơn vị đang vận hành (mẫu số thích hợp).”</em></li>
+            <li><strong>Giải thích đảo chiều khi gộp nhóm:</strong> <em>“Tỷ lệ gộp là trung bình có trọng số theo kích thước từng nhóm con; vì hai đối tượng phân bố vào nhóm dễ/khó với tỷ trọng chênh lệch lớn, kết luận chung bị kéo lệch theo nhóm chiếm mẫu số áp đảo.”</em></li>
+            <li><strong>Bác bỏ <code>N hàng = N đơn vị độc lập</code>:</strong> <em>“Mỗi đơn vị được đo lặp nhiều lần nên các hàng trong cùng một đơn vị có liên hệ với nhau; tổng số hàng <code>n_obs</code> phản ánh số phép đo chứ không phải số đơn vị độc lập <code>n_units</code>.”</em></li>
+            <li><strong>Bác bỏ <code>nghiên cứu quan sát → nhân quả</code> (dù mẫu lớn):</strong> <em>“Dữ liệu thu thập bằng quan sát/tự nguyện không tách biệt được tác động can thiệp khỏi biến nhiễu nền hoặc nhân quả ngược; tăng thêm số hàng theo cùng quy trình không tạo ra sự gán ngẫu nhiên nên không chứng minh được nhân quả.”</em></li>
+            <li><strong>Phân biệt <code>dtype</code> với loại biến thống kê:</strong> <em>“<code>dtype</code> chỉ cho biết cách phần mềm lưu trữ giá trị trong bộ nhớ; loại biến thống kê phụ thuộc vào ý nghĩa đo lường thực tế và việc phép toán hiệu/trung bình trên con số đó có ý nghĩa định lượng hay không.”</em></li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- ==================================================================
+           UNIT 5: SYNTHESIS, FLIPCARDS, CHEAT SHEET, COVERAGE AUDIT
+           ================================================================== -->
+      <article id="unit-5" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 5 · Tổng kết Feynman &amp; Bản đồ tác chiến</div>
+            <h2>Kiểm tra bẫy Feynman, Tờ phao Tuần 01 &amp; Readiness <code>problem_set_01</code></h2>
+            <p class="unit-main-desc">Tự kiểm tra 6 bẫy kinh điển trước khi mở file bài tập Tuần 01.</p>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="xstk-u-5">○ Đánh dấu đã xong</button>
+        </div>
+
+        <h3>1. Sáu thẻ Feynman “Spot-the-Fallacy” (Tự giải thích trước khi lật đáp án)</h3>
+        <div class="flip-grid">
+          <div class="flip-card">
+            <div class="flip-claim">1. “Bảng có 100.000 hàng nên chắc chắn cỡ mẫu độc lập n = 100.000 và đủ sức chứng minh nhân quả.”</div>
+            <button type="button" class="btn btn-sm" data-flip-btn>Lật xem lỗi sai &amp; cách sửa</button>
+            <div class="flip-answer"><strong>2 lỗi gộp:</strong> (1) Nếu có phép đo lặp, 100.000 hàng là số phép đo (<code>n_obs</code>), không phải số đơn vị độc lập; (2) Nếu thu thập theo quan sát/tự nguyện, tăng mẫu đến đâu cũng không tách được nhiễu để kết luận nhân quả.</div>
+          </div>
+          <div class="flip-card">
+            <div class="flip-claim">2. “Cột <code>dtypes</code> báo <code>int64</code> nên chắc chắn đó là biến số rời rạc.”</div>
+            <button type="button" class="btn btn-sm" data-flip-btn>Lật xem lỗi sai &amp; cách sửa</button>
+            <div class="flip-answer"><strong>Sai:</strong> <code>int64</code> chỉ là cách lưu trữ. Số nguyên có thể là <em>mã định danh</em> (danh nghĩa, như MSSV) hoặc <em>mã thứ bậc</em> (như thang 1–5).</div>
+          </div>
+          <div class="flip-card">
+            <div class="flip-claim">3. “Trong bảng các nước qua các năm, giá trị <code>Asia</code> lặp lại nhiều lần chứng tỏ bảng bị trùng dữ liệu (duplicate).”</div>
+            <button type="button" class="btn btn-sm" data-flip-btn>Lật xem lỗi sai &amp; cách sửa</button>
+            <div class="flip-answer"><strong>Sai:</strong> Mỗi hàng là một lượt <code>quốc gia × năm</code>, còn <code>region</code> là thuộc tính cấp quốc gia nên tất yếu lặp lại ở nhiều hàng — hoàn toàn bình thường theo granularity của bảng.</div>
+          </div>
+          <div class="flip-card">
+            <div class="flip-claim">4. “Dự đoán luôn nói về tương lai, còn tổng quát hóa chỉ nói về hiện tại.”</div>
+            <button type="button" class="btn btn-sm" data-flip-btn>Lật xem lỗi sai &amp; cách sửa</button>
+            <div class="flip-answer"><strong>Sai:</strong> Thời gian không phải tiêu chí. <em>Tổng quát hóa</em> tìm đặc trưng của cả một quần thể rộng hơn; <em>Dự đoán</em> đoán giá trị chưa biết của một cá thể cụ thể (có thể ở quá khứ, hiện tại hoặc tương lai).</div>
+          </div>
+          <div class="flip-card">
+            <div class="flip-claim">5. “Vì trung bình của từng trung bình đơn vị bằng 28, nên trung bình của toàn bộ phép đo gốc chắc chắn cũng bằng 28.”</div>
+            <button type="button" class="btn btn-sm" data-flip-btn>Lật xem lỗi sai &amp; cách sửa</button>
+            <div class="flip-answer"><strong>Sai khi số phép đo không đều:</strong> Trung bình của các trung bình đặt trọng số bằng nhau cho mọi đơn vị; trung bình gộp đặt trọng số bằng nhau cho mọi phép đo nên đơn vị đo nhiều lần sẽ kéo lệch kết quả.</div>
+          </div>
+          <div class="flip-card">
+            <div class="flip-claim">6. “Đã ghi bảng liên hợp 2 chiều lại rồi thì có thể dựng lại y hệt bảng khảo sát ban đầu.”</div>
+            <button type="button" class="btn btn-sm" data-flip-btn>Lật xem lỗi sai &amp; cách sửa</button>
+            <div class="flip-answer"><strong>Sai:</strong> Bảng liên hợp làm mất cả thông tin các biến khác không nằm trong bảng đếm lẫn thứ tự các hàng gốc (nhiều thứ tự khác nhau tạo ra cùng một bảng đếm).</div>
+          </div>
+        </div>
+
+        <h3>2. Tờ phao tóm tắt nhanh (1 trang)</h3>
+        <div class="callout callout-formula">
+          <div class="callout-title">📌 Cốt lõi Tuần 01 cần mang vào phòng thi</div>
+          <ul style="margin:0; padding-left:1.2rem; font-size:0.92rem;">
+            <li><strong>Chuỗi DGP:</strong> Câu hỏi → Đơn vị &amp; Biến → Quá trình tạo dữ liệu → Khung dữ liệu → Phân tích → Khẳng định.</li>
+            <li><strong>4 loại khẳng định:</strong> Tóm tắt (dữ liệu đang có) · Tổng quát hóa (đặc trưng tập rộng hơn) · Dự đoán (giá trị 1 trường hợp chưa biết) · Nhân quả (can thiệp làm thay đổi).</li>
+            <li><strong>Phân loại biến:</strong> Số (Liên tục / Rời rạc) vs Phân loại (Thứ bậc / Danh nghĩa) — xét theo <em>ngữ nghĩa đo lường</em>, không theo <code>dtype</code> hay tên cột; chia khoảng (binning) biến số sang nhóm chữ sẽ hạ cấp thành Thứ bậc và mất chi tiết.</li>
+            <li><strong>Gộp &amp; đo lặp:</strong> Tỷ lệ gộp bị chi phối bởi trọng số mẫu số từng nhóm con; luôn tách bạch <code>n_obs</code> với <code>n_units</code>.</li>
+          </ul>
+        </div>
+
+        <h3>3. Bản đồ chiến trọn 10 bài trong <code>problem_set_01</code></h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Bài trong <code>problem_set_01</code></th><th>Công cụ tương ứng vừa học</th><th>Điểm cần chú ý khi viết lời giải</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Bài 1</strong> (Số đếm → tỷ lệ)</td><td>Unit 3 — Kỹ năng A &amp; Unit 1</td><td>Ghi đủ 3 dạng (phân số, %, trên 1.000 máy); câu cuối nhớ bắt lỗi bước nhảy sang nhân quả.</td></tr>
+              <tr><td><strong>Bài 2</strong> (Đảo chiều khi gộp)</td><td>Unit 3 — Kỹ năng B</td><td>Tính cả tỷ lệ từng nhóm và tỷ lệ gộp; giải thích bằng trọng số mẫu số và thông tin bị mất khi gộp.</td></tr>
+              <tr><td><strong>Bài 3</strong> (Hai trung bình đo lặp)</td><td>Unit 3 — Kỹ năng C</td><td>Tách rõ đơn vị trọng số của 2 phép trung bình và đối chiếu với câu hỏi nghiên cứu tương ứng.</td></tr>
+              <tr><td><strong>Bài 4</strong> (Bảng liên hợp)</td><td>Unit 3 — Kỹ năng D</td><td>Cộng đủ ô và tổng hàng/cột, tính tỷ lệ theo hàng, nêu đủ 2 thông tin bị mất.</td></tr>
+              <tr><td><strong>Bài 5, 6, 7</strong> (Freedman)</td><td>Unit 1 — 3 bẫy nhân quả &amp; Bước nhảy kép</td><td>Nhớ chỉ rõ nhân quả ngược (Bài 5), 2 cơ chế thay thế + bẫy mở rộng ngoài mẫu (Bài 6), chuỗi tự nguyện &amp; hoàn thành + phản bác 100.000 hàng (Bài 7).</td></tr>
+              <tr><td><strong>Bài 8, 9, 10</strong> (<code>pandas</code> &amp; Granularity)</td><td>Unit 2 + Unit 3 + Unit 4</td><td>Quy tắc 1 câu phân biệt <code>dtype</code> vs loại biến; tách đơn vị hàng với tên cột; chỉ ra thông tin mất đi khi chia khoảng hay gộp sớm.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="reveal-box">
+          <button type="button" class="btn btn-sm" data-reveal-btn="coverageAuditW1" data-label-closed="📋 Xem bảng kiểm tra độ phủ 100% (Coverage Audit)" data-label-open="▲ Thu gọn Coverage Audit">📋 Xem bảng kiểm tra độ phủ 100% (Coverage Audit)</button>
+          <div id="coverageAuditW1" class="reveal-content">
+            <ul style="margin:0; padding-left:1.25rem; font-size:0.9rem;">
+              <li><strong><code>week01.pdf</code> (75 slides):</strong> Phần 1 (Từ câu hỏi đến khẳng định, W01-Q01/Q02/CH01/OI01/OI02, 5 lầm tưởng, đọc khẳng định 2 lớp) → Unit 1; Phần 2 (Từ đối tượng đến biến, W01-CH02) → Unit 2; Phần 3 (Khung dữ liệu, W01-EX01/EX02/IMS01/IMS02/CH03/R01/R02/R03) → Unit 2 &amp; Unit 3; Phần 4 (Python/<code>pandas</code>, W01-PY01) → Unit 4; Phần 5 (W01-D01/CH04/CH05/CH06/CASE01/Q05) → Unit 1, 3, 4, 5.</li>
+              <li><strong>STAT20 Chương 1 (§1.1–1.4):</strong> Chuyển toàn bộ phần thực hành §1.4 từ R sang Python/<code>pandas</code> theo đúng yêu cầu khóa học UET &amp; người học.</li>
+              <li><strong><code>problem_set_01 (1).pdf</code> (Bài 1–10):</strong> Phủ 100% khái niệm, phương pháp tính tay và khung lập luận, minh họa bằng dữ liệu độc lập (không giải hộ đề bài tập).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; gap:0.75rem; flex-wrap:wrap; margin-top:1.5rem; padding-top:1rem; border-top:1px solid var(--border);">
+          <a class="btn" href="index.html">← Quay lại Mục lục XSTK</a>
+          <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+            <a class="btn" href="traps.html">Luyện Kho Thẻ Bẫy Tuần 01 →</a>
+            <a class="btn btn-primary" href="#local-doc" data-local-doc="XSTK/problem_set_01 (1).pdf">📝 Mở problem_set_01 để chiến ngay</a>
+          </div>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script src="week-01.js"></script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lịch Chi Tiết 42 Ngày (6×7 Tuần) Tới Ngày Thi | UET StudyHub</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="StudyHub" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="brand-link" href="index.html">
+          <span class="brand-mark">UET</span>
+          <span>Lịch Thi &amp; Kế Hoạch 42 Ngày</span>
+        </a>
+        <div class="breadcrumb">
+          <span>›</span><a href="index.html">Trang chủ 4 Môn</a>
+          <span>›</span><span>Chiến dịch 09/12 → 19/01</span>
+        </div>
+      </div>
+      <nav class="top-nav">
+        <a class="nav-pill" href="index.html">Trang chủ</a>
+        <a class="nav-pill active" href="schedule.html">📅 Lịch 42 Ngày</a>
+        <a class="nav-pill" href="xstk/index.html">XSTK</a>
+        <a class="nav-pill" href="vldc2/index.html">VLDC2</a>
+        <a class="nav-pill" href="csdl/index.html">CSDL</a>
+        <a class="nav-pill" href="dsa/index.html">DSA</a>
+        <span class="progress-pill" data-progress-prefix="plan-d" data-progress-total="42">
+          <span>Tiến độ:</span><strong data-progress-text>0/42 (0%)</strong>
+        </span>
+        <button class="btn-icon" data-theme-toggle type="button" aria-label="Đổi giao diện Sáng/Tối">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-eyebrow">09/12/2026 → 19/01/2027 · Đúng 6 Tuần × 7 Ngày = 42 Ngày · Ngủ đủ 7.5–8h</div>
+      <h1>Kế Hoạch Tác Chiến Từng Ngày Tới Lúc Thi (Bắt đầu từ 09/12)</h1>
+      <p>Xếp theo tiến độ thực tế hiện tại của bạn: <strong>XSTK mở màn từ Tuần 01</strong> · <strong>DSA vừa học xong Tuần 10, bắt đầu từ Bài tập Tuần 10 → 11–15 → vòng lại 1–9</strong> · <strong>VLDC2 học lại từ đầu đủ 30 mục giới hạn</strong> · <strong>CSDL đi 6 chặng song song Lý thuyết ↔ LAB01–09</strong>. Toàn bộ kiến thức &amp; bài tập mới chốt xong vào <strong>Ngày 21 (29/12)</strong> để dành trọn 3 tuần cuối luyện đề gối đầu ngược lịch thi.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" id="jumpTodayBtn" href="#day-2026-12-09">🔥 Nhảy tới Ngày Hôm Nay</a>
+        <a class="btn" href="xstk/week-01.html">🚀 Vào học ngay XSTK Tuần 01</a>
+        <a class="btn" href="#daily-rhythm">⏰ Kỷ luật giờ giấc (Ngày 1 vs Ngày 2+)</a>
+      </div>
+    </section>
+
+    <div class="callout callout-intuition" style="margin-bottom: 1.5rem;">
+      <div class="callout-title">🌙 Quy định riêng cho Hôm nay — Thứ Tư 09/12/2026 (khởi đầu lúc 03:46 sáng)</div>
+      <p style="margin:0;">Hôm nay <strong>bắt đầu muộn hơn bình thường</strong> để không phá nhịp sinh học cả tuần: bạn đi ngủ bù trọn giấc từ <strong>03:50 → 11:30</strong> (~7.5 tiếng), bỏ Ca Sáng và <strong>không ngủ trưa hôm nay</strong>. Vào bàn lúc <strong>13:30</strong> chiến thẳng Ca Chiều (XSTK Tuần 01) + Ca Tối (nốt bài tập XSTK T1 &amp; 50% Core LO DSA T10) → Phiên Chống quên ngắn lúc <strong>21:45–22:30</strong> rồi tắt máy ngủ đúng <strong>23:15–23:30</strong>. Từ sáng mai <strong>Thứ Năm 10/12 (Ngày 02)</strong> chính thức khóa chặt đồng hồ <strong>07:00 dậy – 23:30 ngủ</strong> suốt 41 ngày còn lại!</p>
+    </div>
+
+    <!-- ==================================================================
+         BLOCK 1: LỊCH THI DỰ KIẾN 4 MÔN
+         ================================================================== -->
+    <section style="margin-bottom: 1.5rem;">
+      <div class="grid-2">
+        <article class="card card-course" style="--card-accent: var(--dsa);">
+          <div class="card-header-row">
+            <div>
+              <span class="badge badge-info">Ca thi 1 · Mở màn</span>
+              <h3 style="margin-top:0.35rem;">DSA — <code>261_UET.CS1058 9</code></h3>
+            </div>
+            <span class="badge badge-danger" data-exam-countdown="dsa">Đang tính...</span>
+          </div>
+          <ul style="margin:0; padding-left:1.2rem; font-size:0.9rem; color:var(--text-muted);">
+            <li><strong>08h00 · Thứ Bảy, 09/01/2027</strong> · Phòng <code>(301,302)-B</code> · <code>TL</code> (Thi viết)</li>
+            <li>GV: TS. Trần Thị Minh Châu (CV 3162/ĐT, Tr. 11)</li>
+          </ul>
+        </article>
+
+        <article class="card card-course" style="--card-accent: var(--xstk);">
+          <div class="card-header-row">
+            <div>
+              <span class="badge badge-accent">Ca thi 2 · +53h sau DSA</span>
+              <h3 style="margin-top:0.35rem;">XSTK — <code>261_UET.MAT1052 9</code></h3>
+            </div>
+            <span class="badge badge-danger" data-exam-countdown="xstk">Đang tính...</span>
+          </div>
+          <ul style="margin:0; padding-left:1.2rem; font-size:0.9rem; color:var(--text-muted);">
+            <li><strong>13h00 · Thứ Hai, 11/01/2027</strong> · Phòng <code>(204,205)-B</code> · <code>TL</code> (Thi viết)</li>
+            <li>GV: TS. Lê Thị Hường (CV 3162/ĐT, Tr. 14)</li>
+          </ul>
+        </article>
+
+        <article class="card card-course" style="--card-accent: var(--vldc2);">
+          <div class="card-header-row">
+            <div>
+              <span class="badge badge-warn">Ca thi 3 · +48h sau XSTK</span>
+              <h3 style="margin-top:0.35rem;">VLDC2 — <code>261_UET.PHY1096 9</code></h3>
+            </div>
+            <span class="badge badge-danger" data-exam-countdown="vldc2">Đang tính...</span>
+          </div>
+          <ul style="margin:0; padding-left:1.2rem; font-size:0.9rem; color:var(--text-muted);">
+            <li><strong>13h00 · Thứ Tư, 13/01/2027</strong> · Phòng <code>(203,204)-B</code> · <code>TL</code> (Thi viết)</li>
+            <li>GV: PGS.TS. Phạm Văn Vĩnh, ThS. Trần Đức Đông (Tr. 19)</li>
+          </ul>
+        </article>
+
+        <article class="card card-course" style="--card-accent: var(--csdl);">
+          <div class="card-header-row">
+            <div>
+              <span class="badge badge-ok">Mục III · Lịch lớp giảng viên</span>
+              <h3 style="margin-top:0.35rem;">CSDL — <code>261_UET.IS2099 13</code></h3>
+            </div>
+            <span class="badge badge-ok" data-exam-countdown="csdl">Đang tính...</span>
+          </div>
+          <ul style="margin:0; padding-left:1.2rem; font-size:0.9rem; color:var(--text-muted);">
+            <li><strong>Vấn đáp / Đánh giá lớp:</strong> Cô nộp điểm P.106-G2 trước <strong>20/01/2027</strong> (Tr. 27, 34)</li>
+            <li>GV: ThS. Phạm Thị Quỳnh Trang — nhớ hỏi cô ngày &amp; hình thức đánh giá ngay tuần này</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         TODAY SPOTLIGHT
+         ================================================================== -->
+    <section id="todaySpotlight" style="margin-bottom: 1.5rem;"></section>
+
+    <!-- ==================================================================
+         BLOCK 2: KỶ LUẬT GIỜ GIẤC & CHỐNG QUÊN 4 TẦNG
+         ================================================================== -->
+    <section id="daily-rhythm" class="card" style="margin-bottom: 1.5rem;">
+      <h2>⏰ Nhịp Kỷ Luật Hàng Ngày &amp; Giao Thức Chống Quên 4 Tầng</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 140px;">Khung giờ</th>
+              <th>Ngày 01 (Thứ Tư 09/12 · Bắt đầu muộn bù ngủ)</th>
+              <th>Ngày 02 → Ngày 42 (10/12 → 19/01 · Kỷ luật cố định)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Ngủ đêm</strong></td>
+              <td><strong>03:50 – 11:30</strong> (~7.5–8h ngủ bù hoàn chỉnh)</td>
+              <td><strong>23:30 – 07:00</strong> (bảo vệ chặt 7.5 giờ ngủ sâu mỗi đêm)</td>
+            </tr>
+            <tr>
+              <td><strong>Ca Sáng</strong></td>
+              <td><em>Bỏ Ca Sáng</em> (dành cho ngủ bù). 11:30 dậy ăn trưa, <strong>không ngủ trưa</strong>.</td>
+              <td><strong>07:45 – 11:15</strong> (3h15' · Chia 2 block 90'): Môn nặng tư duy hoặc lên lớp.</td>
+            </tr>
+            <tr>
+              <td><strong>Nghỉ trưa</strong></td>
+              <td>11:30 – 13:30: Ăn trưa, tắm nắng nhẹ để reset nhịp đồng hồ sinh học.</td>
+              <td><strong>11:30 – 13:45</strong>: Ăn trưa + ngủ trưa 25–30 phút.</td>
+            </tr>
+            <tr>
+              <td><strong>Ca Chiều</strong></td>
+              <td><strong>13:30 – 17:00</strong> (3h30'): Mở màn XSTK Tuần 01 + 6 bài <code>problem_set_01</code>.</td>
+              <td><strong>14:00 – 17:30</strong> (3h15'): Môn song song 2 (VLDC2 / CSDL + MySQL) hoặc lên lớp.</td>
+            </tr>
+            <tr>
+              <td><strong>Ca Tối</strong></td>
+              <td><strong>19:00 – 21:45</strong> (2h45'): Nốt <code>problem_set_01</code> + 50% Core LO DSA Tuần 10.</td>
+              <td><strong>19:30 – 22:15</strong> (2h45'): Luyện giải bài tập viết tay / Đề bấm giờ. (Mỗi ngày thứ 7 của tuần = Tổng duyệt trộn 4 môn 90').</td>
+            </tr>
+            <tr style="background: var(--accent-soft);">
+              <td><strong>Chống quên</strong></td>
+              <td><strong>21:45 – 22:30</strong>: Lật 8 Thẻ Bẫy Tuần 01 + ngủ sớm lúc 23:15–23:30.</td>
+              <td><strong>22:15 – 22:55 (40' Vàng)</strong>: <code>D+1 / D+3 / D+7</code> + Blurting tờ A4 trắng 10' + cập nhật Sổ Sao Đỏ.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         BLOCK 3: FILTER & 6x7=42 DAILY SCHEDULE
+         ================================================================== -->
+    <section class="card" style="margin-bottom: 1.25rem;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap;">
+        <div>
+          <h2 style="margin:0;">📆 Chi Tiết Từng Ngày: 6 Tuần × 7 Ngày = 42 Ngày (09/12 → 19/01)</h2>
+          <p style="margin:0.25rem 0 0; color:var(--text-soft); font-size:0.89rem;">Lọc nhanh theo tuần hoặc theo môn. Hôm nay (theo giờ máy tính) được tự động tô nổi bật.</p>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:0.45rem;">
+          <div style="display:flex; gap:0.35rem; flex-wrap:wrap;" id="weekFilterBar">
+            <button type="button" class="tab-btn active" data-week-filter="all">Cả 6 Tuần (42 ngày)</button>
+            <button type="button" class="tab-btn" data-week-filter="1">Tuần 1 (09–15/12)</button>
+            <button type="button" class="tab-btn" data-week-filter="2">Tuần 2 (16–22/12)</button>
+            <button type="button" class="tab-btn" data-week-filter="3">Tuần 3 (23–29/12)</button>
+            <button type="button" class="tab-btn" data-week-filter="4">Tuần 4 (30/12–05/01)</button>
+            <button type="button" class="tab-btn" data-week-filter="5">Tuần 5 (06–12/01)</button>
+            <button type="button" class="tab-btn" data-week-filter="6">Tuần 6 (13–19/01)</button>
+          </div>
+          <div style="display:flex; gap:0.35rem; flex-wrap:wrap;" id="campaignFilterBar">
+            <button type="button" class="tab-btn active" data-subj-filter="all">Tất cả môn</button>
+            <button type="button" class="tab-btn" data-subj-filter="XSTK">XSTK</button>
+            <button type="button" class="tab-btn" data-subj-filter="DSA">DSA</button>
+            <button type="button" class="tab-btn" data-subj-filter="VLDC2">VLDC2</button>
+            <button type="button" class="tab-btn" data-subj-filter="CSDL">CSDL</button>
+            <button type="button" class="tab-btn" data-subj-filter="EXAM">Ngày thi &amp; Tổng duyệt</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="dailyWeeksContainer"></div>
+  </main>
+
+  <script src="assets/app.js"></script>
+  <script src="assets/schedule.js"></script>
+</body>
+</html>

@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSA Tuần 10: BST, Cây 2-3, LLRB &amp; AVL | UET StudyHub</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="StudyHub" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="../assets/icon-192.png" />
+</head>
+<body class="theme-dsa">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="brand-link" href="../index.html">
+          <span class="brand-mark">DSA</span>
+          <span>Tuần 10 · Cây Tìm Kiếm &amp; Cây Cân Bằng</span>
+        </a>
+        <div class="breadcrumb">
+          <span>›</span><a href="../index.html">Trang chủ 4 Môn</a>
+          <span>›</span><a href="index.html">Lộ trình DSA</a>
+          <span>›</span><span>Tuần 10</span>
+        </div>
+      </div>
+      <nav class="top-nav">
+        <span class="progress-pill" data-progress-prefix="dsaw10-u" data-progress-total="6">
+          Tuần 10: <strong data-progress-text>0/6 (0%)</strong>
+        </span>
+        <a class="nav-pill" href="../schedule.html">📅 Lịch thi</a>
+        <a class="nav-pill" href="index.html">Lộ trình DSA</a>
+        <button class="btn-icon" data-theme-toggle type="button" aria-label="Đổi giao diện Sáng/Tối">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="lesson-shell">
+    <aside class="sidebar">
+      <div class="sidebar-title">Tiến độ Tuần 10 (6 Unit)</div>
+      <div data-progress-prefix="dsaw10-u" data-progress-total="6" style="margin-bottom:0.85rem;">
+        <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:600; margin-bottom:0.25rem;">
+          <span>Mức hoàn thành</span>
+          <span data-progress-text>0/6 (0%)</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" data-progress-fill style="width:0%;"></div></div>
+      </div>
+
+      <ul class="toc-list">
+        <li class="toc-item active">
+          <input type="checkbox" class="toc-check" data-done-id="dsaw10-u1" aria-label="Xong Unit 1" />
+          <a href="#u1">1. Khung Ghi Chép 1 Trang &amp; Bảng So Sánh 4 Cây</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="dsaw10-u2" aria-label="Xong Unit 2" />
+          <a href="#u2">2. LO1 &amp; LO2: Cây Nhị Phân &amp; BST (Pseudocode)</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="dsaw10-u3" aria-label="Xong Unit 3" />
+          <a href="#u3">3. LO3: 2-3, LLRB, AVL &amp; Xưởng Vẽ Cây</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="dsaw10-u4" aria-label="Xong Unit 4" />
+          <a href="#u4">4. 6 Thẻ Bẫy Sổ Sao Đỏ (Feynman)</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="dsaw10-u5" aria-label="Xong Unit 5" />
+          <a href="#u5">5. Bài Tập Tầng 1: Core LO (Làm Hết Trước)</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="dsaw10-u6" aria-label="Xong Unit 6" />
+          <a href="#u6">6. Tầng 2 (Mở rộng) &amp; Tầng 3 (Bài Dấu *)</a>
+        </li>
+      </ul>
+
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-title">Tài liệu gốc Tuần 10</div>
+      <div style="display:flex; flex-direction:column; gap:0.4rem;">
+        <a class="btn btn-sm" href="#local-doc" data-local-doc="DSA/BaiTapTuan9_10_11.pdf">📄 BaiTapTuan9_10_11.pdf</a>
+        <a class="btn btn-sm" href="#local-doc" data-local-doc="DSA/32BinarySearchTrees.pdf">📘 32BinarySearchTrees.pdf</a>
+        <a class="btn btn-sm" href="#local-doc" data-local-doc="DSA/33BalancedSearchTrees.pdf">📗 33BalancedSearchTrees.pdf</a>
+      </div>
+    </aside>
+
+    <main class="lesson-main">
+      <section class="hero">
+        <div class="hero-eyebrow">DSA Tuần 10 · Thiết kế cho trạng thái: Đã hiểu ý tưởng → Cần chép 1 trang &amp; cày sạch Bài tập</div>
+        <h1>BST, Cây 2-3, Cây Đỏ Đen Nghiêng Trái (LLRB) &amp; Cây AVL</h1>
+        <p>Mọi cây và vết chạy bên dưới đều được <strong>tính và kiểm định trực tiếp bằng thuật toán thật</strong> (không vẽ tay mò). Bạn hãy đóng web tự viết lại 1 trang giấy từ trí nhớ theo Unit 1, sau đó lao thẳng vào <strong>Bài tập Tầng 1 (Core LO)</strong> và dùng Xưởng Vẽ Cây ở chế độ ẩn để tự kiểm tra.</p>
+
+        <div class="lo-grid">
+          <div class="lo-item">
+            <strong>LO1 · Cây nhị phân</strong>
+            Duyệt <code>preorder</code>, <code>inorder</code>, <code>postorder</code>, <code>size</code>, <code>height</code>, <code>min</code>, <code>max</code>.
+          </div>
+          <div class="lo-item">
+            <strong>LO2 · BST chuẩn</strong>
+            <code>get</code>, <code>put</code>, <code>floor</code>, <code>ceiling</code>, <code>rank</code>, <code>select</code>, xóa <strong>Hibbard</strong>, <code>isBST</code>, <code>LCA</code>.
+          </div>
+          <div class="lo-item">
+            <strong>LO3 · Cây cân bằng (Chạy tay)</strong>
+            <code>insert</code> và <code>search</code> bằng tay trên <strong>Cây 2-3</strong>, <strong>LLRB</strong> và <strong>AVL</strong> (4 ca xoay).
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#u5">🎯 Vào ngay Bài Tập Tầng 1 (Core LO)</a>
+          <a class="btn" href="#treeWorkbench">🌳 Mở Xưởng Vẽ Cây</a>
+          <a class="btn" href="#u1">📝 Khung Ghi Chép 1 Trang</a>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           UNIT 1: 1-PAGE NOTE TEMPLATE + 4-TREE COMPARISON
+           ================================================================== -->
+      <section id="u1" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 1 · Chuẩn hóa lại trí nhớ thành 1 trang A4</div>
+            <h2>Khung Ghi Chép 1 Trang Vở &amp; Bảng So Sánh 4 Loại Cây</h2>
+            <p class="unit-main-desc">Vì bạn đã hiểu ý tưởng từ trước, đừng chép lại từng chữ slide. Hãy gấp web lại, dùng <strong>bút xanh</strong> viết 4 ô dưới đây ra 1 mặt giấy, rồi mở web dùng <strong>bút đỏ</strong> vá chỗ thiếu.</p>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="dsaw10-u1">○ Đánh dấu đã xong</button>
+        </div>
+
+        <div class="note-sheet">
+          <div class="note-quad">
+            <div class="note-quad-title">Ô 1 (Bút xanh) · Bất biến 4 cấu trúc</div>
+            <ul style="margin:0; padding-left:1.15rem;">
+              <li><strong>BST:</strong> Trái &lt; nút &lt; phải (toàn cục theo khoảng <code>(lo, hi)</code>).</li>
+              <li><strong>2-3:</strong> Nút 2 (1 khóa, 2 con), nút 3 (2 khóa, 3 con), <strong>mọi lá cùng độ sâu</strong>, lớn lên ở gốc.</li>
+              <li><strong>LLRB:</strong> Đẳng cấu 1-1 với 2-3; <strong>đỏ nghiêng trái</strong>; không 2 đỏ liên tiếp; mọi đường ra <code>null</code> bằng số cạnh đen.</li>
+              <li><strong>AVL:</strong> Với mọi nút, <code>|bf| = |h(L) - h(R)| &le; 1</code>.</li>
+            </ul>
+          </div>
+
+          <div class="note-quad">
+            <div class="note-quad-title">Ô 2 (Bút xanh) · Thần chú LLRB &amp; AVL</div>
+            <ul style="margin:0; padding-left:1.15rem;">
+              <li><strong>3 dòng LLRB (đúng thứ tự!):</strong><br/>1) Đỏ phải &amp; trái đen → <code>rotateLeft</code><br/>2) Hai đỏ trái liên tiếp → <code>rotateRight</code><br/>3) Hai con đều đỏ → <code>flipColors</code><br/>+ Luôn chốt <code>root.color = BLACK</code>.</li>
+              <li><strong>4 ca xoay AVL:</strong> 2 cạnh tới nút mới thẳng hàng (<code>LL / RR</code>) → 1 xoay đơn; gấp khúc zig-zag (<code>LR / RL</code>) → 2 xoay kép.</li>
+            </ul>
+          </div>
+
+          <div class="note-quad">
+            <div class="note-quad-title">Ô 3 (Bút xanh) · Phép toán BST hay ra thi</div>
+            <ul style="margin:0; padding-left:1.15rem;">
+              <li><code>rank(k)</code>: số khóa <strong>&lt; k</strong>; <code>select(r)</code>: khóa đứng ở vị trí <strong>0-based r</strong>.</li>
+              <li><code>floor(k)</code>: max &le; k (sang phải phải kiểm tra nhánh phải có đáp án không).</li>
+              <li><strong>Xóa Hibbard:</strong> 2 con → thay bằng <code>min(right)</code> (successor), <strong>không giao hoán</strong>, suy biến về <code>&Theta;(&radic;N)</code>.</li>
+            </ul>
+          </div>
+
+          <div class="note-quad red-ink">
+            <div class="note-quad-title">Ô 4 (Bút đỏ · Sổ Sao Đỏ) · 4 Bẫy Mất Điểm Oan</div>
+            <ul style="margin:0; padding-left:1.15rem;">
+              <li>Đừng kiểm tra BST chỉ bằng <code>left &lt; x &lt; right</code> (dính bẫy ngay như <code>COS226 4c</code>!).</li>
+              <li>Đừng đảo thứ tự 3 dòng <code>rotateLeft → rotateRight → flipColors</code>.</li>
+              <li>Chèn <strong>tăng dần</strong> vào LLRB: cao đều <code>&lfloor;lg N&rfloor;</code> (không giảm); chèn <strong>giảm dần</strong> mới tụt chiều cao!</li>
+              <li><code>2-3 &harr; Red-Black</code> chỉ 1-1 duy nhất khi là <strong>LLRB nghiêng trái</strong> (<code>G9c</code> vs <code>G9d</code>).</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>Bảng đối chiếu tổng hợp 4 loại cây tìm kiếm</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tiêu chí</th>
+                <th>BST thường</th>
+                <th>Cây 2-3</th>
+                <th>LLRB (Đỏ đen nghiêng trái)</th>
+                <th>AVL</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cân bằng</strong></td>
+                <td>Không tự cân bằng</td>
+                <td>Cân bằng hoàn hảo mọi lá</td>
+                <td>Cân bằng đen (tương đương 2-3)</td>
+                <td><code>|h(L) - h(R)| &le; 1</code></td>
+              </tr>
+              <tr>
+                <td><strong>Chiều cao xấu nhất</strong></td>
+                <td><code>N - 1</code> (suy biến dây xích)</td>
+                <td><code>&lfloor;lg N&rfloor;</code> (thấp nhất <code>&lfloor;log<sub>3</sub> N&rfloor;</code>)</td>
+                <td><code>&le; 2 lg N</code></td>
+                <td><code>&le; 1.44 lg N</code> (thực tế thấp hơn LLRB)</td>
+              </tr>
+              <tr>
+                <td><strong>Tìm / Chèn / Xóa xấu nhất</strong></td>
+                <td><code>O(N)</code> (TB <code>~1.39 lg N</code>)</td>
+                <td><code>O(lg N)</code></td>
+                <td><code>O(lg N)</code></td>
+                <td><code>O(lg N)</code></td>
+              </tr>
+              <tr>
+                <td><strong>Khi chèn sửa cấu trúc</strong></td>
+                <td>Không (chèn tại lá <code>null</code>)</td>
+                <td>Tách 4-node đẩy khóa giữa lên cha/gốc</td>
+                <td><code>rotateLeft</code>, <code>rotateRight</code>, <code>flipColors</code></td>
+                <td>Tối đa <strong>1 lần xoay</strong> (đơn hoặc kép) ở tổ tiên mất cân bằng thấp nhất</td>
+              </tr>
+              <tr>
+                <td><strong>Điểm yếu / Ghi chú thi</strong></td>
+                <td>Xóa Hibbard đẩy cây về <code>&Theta;(&radic;N)</code></td>
+                <td>Chủ yếu dùng để hiểu khái niệm &amp; chạy tay</td>
+                <td>Dễ cài nhất bằng link đỏ nghiêng trái; phổ biến trong đề UET/COS226</td>
+                <td>Tìm nhanh hơn chút, xoay ít hơn khi xóa chỉ trong AVL nhưng cài đặt lưu <code>height</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           UNIT 2: LO1 & LO2 PSEUDOCODE
+           ================================================================== -->
+      <section id="u2" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 2 · Learning Outcomes 1 &amp; 2</div>
+            <h2>Cây Nhị Phân &amp; BST — Pseudocode Gọn Đủ Đi Thi Viết</h2>
+            <p class="unit-main-desc">Thi cuối kỳ UET viết giấy nên chỉ cần nắm chắc <strong>pseudocode ngắn (dùng mũi tên <code>&larr;</code>)</strong> và điều kiện dừng đệ quy, không cần học vẹt boilerplate Java.</p>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="dsaw10-u2">○ Đánh dấu đã xong</button>
+        </div>
+
+        <div class="callout callout-def">
+          <div class="callout-title">Quy ước chiều cao (Height) cần cảnh giác</div>
+          <p>Theo chuẩn phổ biến (cả <code>BaiTapTuan9_10_11</code> và AVL HackerRank): <strong>số cạnh</strong> từ gốc tới lá sâu nhất, tức <code>height(null) = -1</code> và <code>height(lá) = 0</code>. Riêng một vài bài trong Sedgewick (ví dụ <code>3.2.11*</code>) đếm <strong>theo số nút</strong> (<code>height(null) = 0</code>, lá <code>= 1</code>). Khi làm bài tự luận, luôn ghi rõ dòng quy ước bạn chọn!</p>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3>LO1 · Duyệt cây, size &amp; height</h3>
+<pre>PREORDER(x):  if x != null: visit(x); PREORDER(x.L); PREORDER(x.R)
+INORDER(x):   if x != null: INORDER(x.L); visit(x); INORDER(x.R)   // Tăng dần trên BST!
+POSTORDER(x): if x != null: POSTORDER(x.L); POSTORDER(x.R); visit(x)
+
+SIZE(x):
+  if x == null return 0
+  return 1 + SIZE(x.L) + SIZE(x.R)
+
+HEIGHT(x):
+  if x == null return -1        // = 0 nếu tính theo số nút
+  return 1 + max(HEIGHT(x.L), HEIGHT(x.R))</pre>
+          </div>
+          <div>
+            <h3>LO2 · Get, Put &amp; Kiểm tra BST hợp lệ (<code>isBST</code>)</h3>
+<pre>GET(x, k):
+  while x != null:
+    if k &lt; x.key: x &larr; x.L
+    else if k &gt; x.key: x &larr; x.R
+    else return x.val
+  return null
+
+PUT(x, k, v):
+  if x == null: return Node(k, v, size=1)
+  if k &lt; x.key: x.L &larr; PUT(x.L, k, v)
+  else if k &gt; x.key: x.R &larr; PUT(x.R, k, v)
+  else x.val &larr; v
+  x.size &larr; 1 + size(x.L) + size(x.R)
+  return x
+
+IS_BST(x, lo, hi):
+  if x == null: return true
+  if (lo != null and x.key &le; lo) or (hi != null and x.key &ge; hi): return false
+  return IS_BST(x.L, lo, x.key) and IS_BST(x.R, x.key, hi)</pre>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3>LO2 · Floor, Ceiling, Rank &amp; Select</h3>
+<pre>FLOOR(x, k):   // lớn nhất &le; k
+  if x == null: return null
+  if k == x.key: return x.key
+  if k &lt; x.key: return FLOOR(x.L, k)
+  t &larr; FLOOR(x.R, k)
+  return (t != null) ? t : x.key
+
+RANK(x, k):    // số khóa &lt; k (0-based)
+  if x == null: return 0
+  if k &lt; x.key: return RANK(x.L, k)
+  if k &gt; x.key: return 1 + size(x.L) + RANK(x.R, k)
+  return size(x.L)
+
+SELECT(x, r):  // khóa có đúng r khóa nhỏ hơn nó
+  if x == null: return null
+  t &larr; size(x.L)
+  if t &gt; r: return SELECT(x.L, r)
+  if t &lt; r: return SELECT(x.R, r - t - 1)
+  return x.key</pre>
+          </div>
+          <div>
+            <h3>LO2 · LCA trong BST &amp; Xóa Hibbard</h3>
+<pre>LCA_BST(x, a, b):   // giả sử a &le; b và đều có trong cây
+  while x != null:
+    if b &lt; x.key: x &larr; x.L
+    else if a &gt; x.key: x &larr; x.R
+    else return x          // a &le; x.key &le; b: điểm rẽ nhánh đầu tiên!
+
+DELETE_HIBBARD(x, k):
+  if x == null: return null
+  if k &lt; x.key: x.L &larr; DELETE_HIBBARD(x.L, k)
+  else if k &gt; x.key: x.R &larr; DELETE_HIBBARD(x.R, k)
+  else:
+    if x.R == null: return x.L    // Ca 1 &amp; 2: 0 hoặc 1 con
+    if x.L == null: return x.R
+    t &larr; x
+    x &larr; MIN(t.R)                  // Ca 3: lấy Successor (trái nhất bên phải)
+    x.R &larr; DELETE_MIN(t.R)
+    x.L &larr; t.L
+  x.size &larr; 1 + size(x.L) + size(x.R)
+  return x</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           UNIT 3: LO3 (2-3, LLRB, AVL) + INTERACTIVE WORKBENCH
+           ================================================================== -->
+      <section id="u3" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 3 · Learning Outcome 3 (Trọng tâm chạy tay)</div>
+            <h2>Cây 2-3, LLRB, AVL &amp; Xưởng Vẽ Cây Tương Tác</h2>
+            <p class="unit-main-desc">Thao tác chạy tay chuẩn 100% + công cụ kiểm tra lại bài bạn tự vẽ trên giấy (có chế độ ẩn đáp án).</p>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="dsaw10-u3">○ Đánh dấu đã xong</button>
+        </div>
+
+        <div class="grid-3">
+          <div class="callout callout-intuition" style="margin:0;">
+            <div class="callout-title">1. Chạy tay Cây 2-3</div>
+            <p style="font-size:0.88rem;">Không bao giờ tạo lá mới trực tiếp! Luôn đi xuống lá: gặp nút 2 → ghép thành nút 3. Gặp nút 3 → tạm ghép thành nút 4 rồi <strong>tách đôi</strong>, đẩy <strong>khóa ở giữa lên cha</strong>. Chỉ khi gốc tách mới cao thêm 1 tầng.</p>
+          </div>
+          <div class="callout callout-formula" style="margin:0;">
+            <div class="callout-title">2. Chạy tay LLRB (3 dòng cố định)</div>
+            <p style="font-size:0.88rem;">Chèn nút mới màu <strong>ĐỎ</strong> như BST, rồi đi ngược về gốc áp đúng thứ tự:<br/>
+            <code>1.</code> Đỏ phải &amp; trái đen → <code>rotateLeft</code><br/>
+            <code>2.</code> Hai đỏ trái liên tiếp → <code>rotateRight</code><br/>
+            <code>3.</code> Cả 2 con đỏ → <code>flipColors</code><br/>
+            Chốt cuối: <code>root.color = BLACK</code>.</p>
+          </div>
+          <div class="callout callout-def" style="margin:0;">
+            <div class="callout-title">3. Chạy tay AVL (4 ca xoay)</div>
+            <p style="font-size:0.88rem;"><code>bf(x) = h(x.L) - h(x.R)</code>. Tìm nút tổ tiên <strong>thấp nhất</strong> có <code>|bf| = 2</code>, nhìn 2 bước đầu đi về phía nút mới chèn:<br/>
+            • <strong>LL</strong> (Trái-Trái): Xoay Phải.<br/>
+            • <strong>RR</strong> (Phải-Phải): Xoay Trái.<br/>
+            • <strong>LR</strong> (Trái-Phải): Xoay Trái con trái, rồi Xoay Phải.<br/>
+            • <strong>RL</strong> (Phải-Trái): Xoay Phải con phải, rồi Xoay Trái.</p>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE WORKBENCH -->
+        <div id="treeWorkbench" class="tree-workbench">
+          <div class="sim-header">
+            <div class="sim-title">🌳 Xưởng Vẽ &amp; Chạy Tay Cây Tuần 10 (Thuật toán thật 100%)</div>
+            <button type="button" id="wbMaskToggle" class="btn btn-sm">🫣 Tự vẽ tay (Ẩn kết quả)</button>
+          </div>
+
+          <div class="tab-bar" style="margin-bottom:0.65rem;">
+            <button type="button" class="tab-btn active" data-wb-mode="dual">2-3 &harr; LLRB (Song song)</button>
+            <button type="button" class="tab-btn" data-wb-mode="bst">BST Thường</button>
+            <button type="button" class="tab-btn" data-wb-mode="avl">AVL (kèm bf)</button>
+            <button type="button" class="tab-btn" data-wb-mode="delete">Xóa Hibbard (BST)</button>
+          </div>
+
+          <div class="tree-toolbar">
+            <input id="wbKeysInput" class="tree-input" type="text" value="5 16 22 45 2 10 18 30 50 12 1" aria-label="Dãy khóa chèn vào cây" placeholder="Nhập dãy số hoặc chữ cái cách nhau bởi dấu cách..." />
+            <div id="wbDelWrap" style="display:none; flex:1 1 200px; align-items:center; gap:0.4rem;">
+              <span style="font-size:0.82rem; font-weight:700;">Xóa:</span>
+              <input id="wbDelInput" class="tree-input" type="text" value="E A S Y Q U T I O N" aria-label="Dãy khóa xóa" />
+            </div>
+            <button type="button" id="wbBuildBtn" class="btn btn-primary btn-sm">Dựng cây</button>
+          </div>
+
+          <div style="font-size:0.8rem; font-weight:600; color:var(--text-soft);">Nạp nhanh dãy bài tập Tuần 10:</div>
+          <div id="wbPresets" class="preset-row"></div>
+
+          <div class="tree-toolbar" style="justify-content:space-between;">
+            <div style="display:flex; gap:0.35rem; flex-wrap:wrap; align-items:center;">
+              <button type="button" id="wbFirstBtn" class="btn btn-sm" title="Về bước 0">⏮</button>
+              <button type="button" id="wbPrevBtn" class="btn btn-sm" title="Lùi 1 bước">◀ Lùi</button>
+              <button type="button" id="wbNextBtn" class="btn btn-sm btn-primary" title="Tiến 1 bước">Tiến ▶</button>
+              <button type="button" id="wbLastBtn" class="btn btn-sm" title="Tới kết quả cuối">⏭ Cuối</button>
+              <button type="button" id="wbPlayBtn" class="btn btn-sm">▶ Tự chạy</button>
+            </div>
+            <span id="wbStepCounter" class="badge badge-info">Bước 0 / 0</span>
+          </div>
+
+          <div id="wbStageWrap" class="tree-stage-wrap">
+            <div class="tree-hidden-mask">
+              <strong>🫣 Đang bật chế độ Tự vẽ tay ra giấy</strong>
+              <span style="font-size:0.88rem; max-width:440px;">Hãy tự chạy tay trên vở nháp xong xuôi rồi bấm nút bên dưới để mở cây thật ra đối chiếu từng nút và liên kết đỏ/hệ số cân bằng.</span>
+              <button type="button" id="wbUnmaskBtn" class="btn btn-primary btn-sm">👁 Hiện kết quả để đối chiếu</button>
+            </div>
+            <div id="wbStage"></div>
+          </div>
+
+          <div class="tree-log">
+            <span id="wbLog">Sẵn sàng.</span>
+          </div>
+          <div id="wbStats" class="tree-stats"></div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           UNIT 4: 6 FEYNMAN TRAP CARDS
+           ================================================================== -->
+      <section id="u4" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 4 · Spot-the-Fallacy · Nạp thẳng vào Sổ Sao Đỏ</div>
+            <h2>6 Bẫy Kinh Điển Khi Làm Bài Tập &amp; Thi Viết DSA Tuần 10</h2>
+            <p class="unit-main-desc">Mỗi thẻ dưới đây là một ngộ nhận mất điểm oan trong đề giữa kỳ / cuối kỳ. Hãy tự trả lời trong đầu xem câu phát biểu sai ở đâu rồi mới bấm lật thẻ.</p>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="dsaw10-u4">○ Đánh dấu đã xong</button>
+        </div>
+
+        <div class="flip-grid">
+          <div class="flip-card">
+            <div class="flip-claim">Bẫy 1: "Kiểm tra cây có phải BST chỉ cần kiểm tra đệ quy <code>x.left.key &lt; x.key &lt; x.right.key</code> tại mọi nút."</div>
+            <button type="button" class="btn btn-sm" data-flip-btn>Lật xem lỗi sai &amp; cách sửa</button>
+            <div class="flip-answer">
+              <strong>SAI!</strong> Nó bỏ sót vi phạm với <strong>tổ tiên bậc cao hơn</strong> (ví dụ nút <code>28</code> nằm bên phải của <code>22</code> nhưng lại nằm trong cây con trái của gốc <code>25</code> như bài <code>COS226 4c</code>!).<br/>
+              <strong>Cách sửa:</strong> Truyền khoảng biên <code>(lo, hi)</code> kế thừa từ tổ tiên hoặc duyệt <code>inorder</code> kiểm tra dãy tăng dần chặt.
+            </div>
+          </div>
+
+          <div class="flip-card">
+            <div class="flip-claim">Bẫy 2: "Trong <code>put()</code> của LLRB, 3 dòng sửa <code>rotateLeft</code>, <code>rotateRight</code>, <code>flipColors</code> chạy thứ tự nào cũng được."</div>
+            <button type="button" class="btn btn-sm" data-flip-btn>Lật xem lỗi sai &amp; cách sửa</button>
+            <div class="flip-answer">
+              <strong>SAI!</strong> Nếu tách 4-node (<code>flipColors</code>) trước khi <code>rotateLeft/Right</code>, cây bị sót link đỏ nghiêng phải hoặc link đỏ liên tiếp.<br/>
+              <strong>Thứ tự bất di bất dịch:</strong> <code>1. rotateLeft</code> (trái đen, phải đỏ) → <code>2. rotateRight</code> (2 đỏ trái liên tiếp) → <code>3. flipColors</code> (cả 2 con đỏ).
+            </div>
+          </div>
+
+          <div class="flip-card">
+            <div class="flip-claim">Bẫy 3: "Chèn khóa vào LLRB theo mọi thứ tự đơn điệu đều không bao giờ làm chiều cao cây giảm xuống."</div>
+            <button type="button" class="btn btn-sm" data-flip-btn>Lật xem lỗi sai &amp; cách sửa</button>
+            <div class="flip-answer">
+              <strong>CẨN THẬN TĂNG vs GIẢM!</strong><br/>
+              • Chèn <strong>tăng dần</strong> vào LLRB rỗng (<code>3.3.13</code>): <strong>ĐÚNG</strong> là chiều cao không giảm (luôn bằng <code>&lfloor;lg N&rfloor;</code>).<br/>
+              • Chèn <strong>giảm dần</strong> (<code>7, 6, 5, 4, 3, 2, 1</code>): <strong>SAI!</strong> Ở <code>N=6</code> cây có <code>h=3</code> (vì link đỏ nghiêng trái xếp dọc), nhưng chèn thêm <code>1</code> (<code>N=7</code>) thì phép xoay + tách làm chiều cao <strong>tụt xuống <code>h=2</code></strong>!
+            </div>
+          </div>
+
+          <div class="flip-card">
+            <div class="flip-claim">Bẫy 4: "Phép xóa Hibbard trong BST có tính giao hoán: xóa <code>x</code> rồi <code>y</code> luôn ra cùng cây như xóa <code>y</code> rồi <code>x</code>."</div>
+            <button type="button" class="btn btn-sm" data-flip-btn>Lật xem lỗi sai &amp; cách sửa</button>
+            <div class="flip-answer">
+              <strong>SAI (Bài 3.2.23)!</strong> Vì Hibbard luôn thiên vị lấy <code>min(right)</code> thay vào chỗ bị xóa nên làm lệch cấu trúc tùy thứ tự.<br/>
+              <strong>Phản ví dụ gọn nhất (4 nút):</strong> Cây từ <code>2, 1, 4, 3</code>: xóa <code>2</code> rồi <code>1</code> cho gốc <code>3</code>; xóa <code>1</code> rồi <code>2</code> cho gốc <code>4</code>!
+            </div>
+          </div>
+
+          <div class="flip-card">
+            <div class="flip-claim">Bẫy 5: "Cây 2-3 và LLRB là cây cân bằng nên chèn cùng một tập khóa theo thứ tự khác nhau vẫn ra cùng hình dạng."</div>
+            <button type="button" class="btn btn-sm" data-flip-btn>Lật xem lỗi sai &amp; cách sửa</button>
+            <div class="flip-answer">
+              <strong>SAI (Bài G5, G6)!</strong> Chúng chỉ đảm bảo chiều cao <code>O(lg N)</code> chứ <strong>không duy nhất hình dạng</strong>.<br/>
+              <strong>Phản ví dụ 4 khóa:</strong> Chèn <code>1, 2, 3, 4</code> vào 2-3/LLRB cho gốc <code>2</code>, còn chèn <code>4, 1, 3, 2</code> cho gốc <code>3</code>!
+            </div>
+          </div>
+
+          <div class="flip-card">
+            <div class="flip-claim">Bẫy 6: "Một cây Đỏ-Đen tổng quát bất kỳ ứng với đúng 1 cây 2-3, và một cây 2-3 bất kỳ cũng ứng với đúng 1 cây Đỏ-Đen tổng quát."</div>
+            <button type="button" class="btn btn-sm" data-flip-btn>Lật xem lỗi sai &amp; cách sửa</button>
+            <div class="flip-answer">
+              <strong>Bẫy chữ "Nghiêng trái" (Bài G9c vs G9d)!</strong><br/>
+              • Với <strong>LLRB (nghiêng trái)</strong>: tương ứng 1-1 tuyệt đối cả hai chiều.<br/>
+              • Với <strong>Red-Black tổng quát</strong> (cho phép link đỏ nghiêng phải): một nút 3 <code>[a | b]</code> có <strong>2 cách</strong> biểu diễn (<code>a</code> đỏ dưới <code>b</code>, hoặc <code>b</code> đỏ dưới <code>a</code>), nên chiều <code>2-3 → RB</code> là <strong>không duy nhất</strong>!
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           UNIT 5: TIER 1 EXERCISES (CORE LO - DO FIRST)
+           ================================================================== -->
+      <section id="u5" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 5 · Ưu tiên số 1 (Khớp 100% Learning Outcomes Tuần 10)</div>
+            <h2>Bản Đồ Bài Tập Tầng 1: Core LO — Chiến Hết Trước Khi Sang Tuần 11</h2>
+            <p class="unit-main-desc">Lấy từ <a href="#local-doc" data-local-doc="DSA/BaiTapTuan9_10_11.pdf">BaiTapTuan9_10_11.pdf</a> (tr. 4–14). Làm lần lượt từng nhóm, luôn tự giải nháp trước khi bấm mở lời giải hoặc cây SVG thật.</p>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="dsaw10-u5">○ Đánh dấu đã xong</button>
+        </div>
+
+        <div data-progress-prefix="dsaw10-ex1-" data-progress-total="19" style="margin-bottom:1.1rem;">
+          <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:700; margin-bottom:0.3rem;">
+            <span>Tiến độ hoàn thành Nhóm Bài Tập Tầng 1 (Core LO)</span>
+            <span data-progress-text>0/19 (0%)</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" data-progress-fill style="width:0%;"></div></div>
+        </div>
+
+        <h3>A. Bài tập Lý thuyết COS226 (Giữa kỳ chuẩn mẫu UET)</h3>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsaw10-ex1-cos4c" aria-label="Xong COS226 4c" />
+              <strong>COS226 Midterm f24, 4c · Kiểm tra BST hợp lệ</strong>
+              <span class="badge badge-danger">Rất hay thi</span>
+            </div>
+          </div>
+          <div class="ex-body">Cho cây gốc <code>25</code>; nhánh trái <code>17</code> (trái <code>12</code>→trái <code>5</code>; phải <code>22</code>→trái <code>18</code>, phải <code>28</code>); nhánh phải <code>42</code> (trái <code>20</code>). Đây có phải BST hợp lệ?</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-cos-4c" data-label-closed="✅ Xem lời giải &amp; cây tô đỏ lỗi" data-label-open="Ẩn lời giải">✅ Xem lời giải &amp; cây tô đỏ lỗi</button>
+          </div>
+          <div id="sol-cos-4c" class="reveal-content">
+            <p><strong>KHÔNG hợp lệ.</strong> Có tới <strong>2 nút vi phạm</strong> bất biến tổ tiên (không phải chỉ 1):</p>
+            <ul>
+              <li>Nút <code>28</code> nằm trong cây con <strong>trái</strong> của <code>25</code> nhưng <code>28 &gt; 25</code>.</li>
+              <li>Nút <code>20</code> nằm trong cây con <strong>phải</strong> của <code>25</code> nhưng <code>20 &lt; 25</code>.</li>
+            </ul>
+            <div id="svg-cos-4c" class="svg-inline-wrap"></div>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsaw10-ex1-cos5" aria-label="Xong COS226 5" />
+              <strong>COS226 Midterm f24, 5 · Đổi LLRB sang Cây 2-3</strong>
+              <span class="badge badge-danger">Core LO3</span>
+            </div>
+          </div>
+          <div class="ex-body">Từ cây LLRB gốc <code>30</code> (liên kết đỏ tại <code>20→13</code>, <code>10→9</code>, <code>17→14</code>, <code>57→52</code>), chọn cây 2-3 tương ứng trong 4 hình A, B, C, D (trang 5 PDF).</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-cos-5" data-label-closed="✅ Xem đáp án &amp; chuyển đổi 1-1" data-label-open="Ẩn lời giải">✅ Xem đáp án &amp; chuyển đổi 1-1</button>
+          </div>
+          <div id="sol-cos-5" class="reveal-content">
+            <p><strong>Đáp án đúng: B.</strong> Gom từng nút đỏ vào nút cha đen của nó thành nút 3: <code>[13 | 20]</code>, <code>[9 | 10]</code>, <code>[14 | 17]</code>, <code>[52 | 57]</code>; toàn bộ lá nằm cùng tầng sâu = 2.</p>
+            <div id="svg-cos-5" class="svg-inline-wrap"></div>
+          </div>
+        </article>
+
+        <h3>B. Bài tập Lập trình HackerRank (Nắm Pseudocode để thi viết)</h3>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsaw10-ex1-hr34" aria-label="Xong Bài 3 và 4" />
+              <strong>Bài 3 (BST Insertion) &amp; Bài 4 (BST LCA)</strong>
+              <span class="badge badge-info">LO2</span>
+            </div>
+          </div>
+          <div class="ex-body">Cài <code>insert(root, data)</code> bằng đệ quy + vòng lặp (cần con trỏ <code>parent</code>), và <code>lca(root, v1, v2)</code> trong BST.</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-hr34" data-label-closed="✅ Xem điểm mấu chốt" data-label-open="Ẩn lời giải">✅ Xem điểm mấu chốt</button>
+          </div>
+          <div id="sol-hr34" class="reveal-content">
+            <ul>
+              <li><strong>Insert lặp:</strong> Nếu <code>root == null</code> trả về nút mới; ngược lại giữ <code>cur = root, prev = null</code> đi xuống tới khi <code>cur == null</code> rồi nối vào <code>prev.left</code> hoặc <code>prev.right</code>.</li>
+              <li><strong>LCA:</strong> Không cần lưu đường đi! Đi xuống: nếu cả <code>v1, v2 &lt; cur.key</code> rẽ trái; cả hai <code>&gt; cur.key</code> rẽ phải; ngược lại chính <code>cur</code> là điểm tách nhánh đầu tiên = LCA (<code>O(h)</code> thời gian, <code>O(1)</code> bộ nhớ nếu dùng <code>while</code>).</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsaw10-ex1-hr56" aria-label="Xong Bài 5 và 6" />
+              <strong>Bài 5 (Is This a BST?) &amp; Bài 6 (AVL Insert)</strong>
+              <span class="badge badge-info">LO2 + LO3</span>
+            </div>
+          </div>
+          <div class="ex-body">Kiểm tra cây nhị phân có phải BST chuẩn không (chú ý khóa không trùng), và chèn khóa vào AVL vẫn giữ cân bằng.</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-hr56" data-label-closed="✅ Xem thuật toán chuẩn" data-label-open="Ẩn lời giải">✅ Xem thuật toán chuẩn</button>
+          </div>
+          <div id="sol-hr56" class="reveal-content">
+            <ul>
+              <li><strong>Is BST (Cách tốt nhất viết trên giấy):</strong> Hàm <code>check(node, minVal, maxVal)</code> (khởi đầu <code>-&infin;, +&infin;</code>). Nếu <code>node.data &le; minVal</code> hoặc <code>node.data &ge; maxVal</code> trả về <code>false</code>, rồi đệ quy <code>check(left, minVal, node.data) &amp;&amp; check(right, node.data, maxVal)</code>. Độ phức tạp <code>O(N)</code> thời gian, <code>O(h)</code> stack.</li>
+              <li><strong>AVL Insert:</strong> Chèn như BST → cập nhật <code>node.ht = 1 + max(ht(L), ht(R))</code> trên đường đệ quy quay lui → tính <code>bf = ht(L) - ht(R)</code> → kiểm tra 4 ca <code>LL</code> (<code>bf &gt; 1, key &lt; L.key</code>), <code>LR</code> (<code>bf &gt; 1, key &gt; L.key</code>), <code>RR</code> (<code>bf &lt; -1, key &gt; R.key</code>), <code>RL</code> (<code>bf &lt; -1, key &lt; R.key</code>).</li>
+            </ul>
+          </div>
+        </article>
+
+        <h3>C. Goodrich &amp; Tamassia — Các bài Core LO</h3>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsaw10-ex1-g13" aria-label="Xong G1 G2 G3" />
+              <strong>G1 (A..E), G2 (30,40,24,58,48,26,11,13) &amp; G3 (5 cây BST {1,2,3})</strong>
+              <span class="badge badge-info">LO2</span>
+            </div>
+          </div>
+          <div class="ex-body">Chèn dãy tăng dần vào BST (G1), chèn dãy 8 số từng bước (G2), và liệt kê đủ tất cả các cây BST khác nhau chứa <code>{1, 2, 3}</code> (G3).</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-g13" data-label-closed="✅ Xem tất cả cây SVG thật" data-label-open="Ẩn lời giải">✅ Xem tất cả cây SVG thật</button>
+            <button type="button" class="btn btn-sm" data-load-wb="30 40 24 58 48 26 11 13" data-wb-target-mode="bst" data-wb-start="1">Mở G2 từng bước ↑</button>
+          </div>
+          <div id="sol-g13" class="reveal-content">
+            <p><strong>G1:</strong> Suy biến hoàn toàn lệch phải thành dây xích dài 5 nút (<code>h = 4</code>).</p>
+            <div id="svg-g1" class="svg-inline-wrap"></div>
+            <p><strong>G2:</strong> Cây kết quả sau 8 bước chèn (gốc <code>30</code>, <code>h = 3</code>):</p>
+            <div id="svg-g2" class="svg-inline-wrap"></div>
+            <p><strong>G3:</strong> Số Catalan thứ 3: <code>C<sub>3</sub> = (1/4) C(6,3) = 5</code> cây khác nhau:</p>
+            <div id="svg-g3" class="svg-inline-wrap"></div>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsaw10-ex1-g456" aria-label="Xong G4 G5 G6" />
+              <strong>G4, G5 &amp; G6 · Phản ví dụ thứ tự chèn (BST, Red-Black/LLRB, 2-3)</strong>
+              <span class="badge badge-info">LO2 + LO3</span>
+            </div>
+          </div>
+          <div class="ex-body">Chứng minh Jack (BST), Rose (Red-Black/LLRB) và James (2-3) đều sai khi khẳng định thứ tự chèn không làm đổi hình dạng cây.</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-g456" data-label-closed="✅ Xem cặp phản ví dụ SVG" data-label-open="Ẩn lời giải">✅ Xem cặp phản ví dụ SVG</button>
+          </div>
+          <div id="sol-g456" class="reveal-content">
+            <ul>
+              <li><strong>G4 (BST):</strong> Tập <code>{1, 2, 3}</code>: chèn <code>1, 2, 3</code> ra cây lệch phải cao 2; chèn <code>2, 1, 3</code> ra cây cân bằng cao 1.</li>
+              <li><strong>G5 (LLRB) &amp; G6 (2-3):</strong> Tập <code>{1, 2, 3, 4}</code>: chèn <code>1, 2, 3, 4</code> ra gốc <code>2</code>; chèn <code>4, 1, 3, 2</code> ra gốc <code>3</code> (khác nhau hoàn toàn trên cả 2-3 lẫn LLRB!).</li>
+            </ul>
+            <div id="svg-g456" class="svg-inline-wrap"></div>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsaw10-ex1-g8" aria-label="Xong G8" />
+              <strong>G8 · Chèn {5, 16, 22, 45, 2, 10, 18, 30, 50, 12, 1} vào 2-3 &amp; LLRB</strong>
+              <span class="badge badge-danger">Core LO3 · Cần tự vẽ tay!</span>
+            </div>
+          </div>
+          <div class="ex-body">Vẽ tay toàn bộ quá trình chèn 11 số nguyên vào cây 2-3 (G8a) và cây LLRB (G8b), rồi kiểm tra xem hai cây kết quả có đẳng cấu 1-1 không.</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-g8" data-label-closed="✅ Xem cây 2-3 &amp; LLRB kết quả" data-label-open="Ẩn lời giải">✅ Xem cây 2-3 &amp; LLRB kết quả</button>
+            <button type="button" class="btn btn-sm btn-primary" data-load-wb="5 16 22 45 2 10 18 30 50 12 1" data-wb-target-mode="dual" data-wb-start="1">Chạy từng bước G8 ↑</button>
+          </div>
+          <div id="sol-g8" class="reveal-content">
+            <p>Cả 2 cây đều có gốc <code>16</code>, chiều cao cây 2-3 bằng 2 (3 tầng), LLRB tương ứng hoàn toàn với cây 2-3 (có 2 link đỏ nghiêng trái ở <code>2→1</code> và <code>16→12</code>):</p>
+            <div id="svg-g8" class="svg-inline-wrap"></div>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsaw10-ex1-g1012" aria-label="Xong G10 G11 G12" />
+              <strong>G10 (Chiều cao N=100,000), G11 (Sort n lg n) &amp; G12 (Inorder bất biến)</strong>
+              <span class="badge badge-info">Lý thuyết nền</span>
+            </div>
+          </div>
+          <div class="ex-body">Tính chiều cao xấu nhất cho <code>N = 100,000</code> nút; nêu cách sort bằng LLRB trong <code>O(n log n)</code>; giải thích vì sao duyệt <code>inorder</code> mọi cây tìm kiếm đều ra cùng một dãy tăng.</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-g1012" data-label-closed="✅ Xem đáp số chính xác" data-label-open="Ẩn lời giải">✅ Xem đáp số chính xác</button>
+          </div>
+          <div id="sol-g1012" class="reveal-content">
+            <ul>
+              <li><strong>G10 (theo số cạnh, <code>N = 100,000</code>, chú ý <code>2<sup>16</sup> = 65,536 &lt; 100,000 &lt; 131,072 = 2<sup>17</sup></code>):</strong><br/>
+                a) Cây 2-3 xấu nhất toàn nút 2: <code>&lfloor;lg 100,000&rfloor; = 16</code> (theo số nút là <code>17</code>).<br/>
+                b) LLRB xấu nhất (xen kẽ đen-đỏ): <code>&le; 2 &lfloor;lg 100,000&rfloor; = 32</code> (chặt nhất khoảng <code>2 &lfloor;lg(N+1)&rfloor; - 1</code> = <code>31</code> hoặc <code>32</code> tùy quy ước cạnh/nút).<br/>
+                c) BST thường xấu nhất: <code>N - 1 = 99,999</code> (dây xích thẳng).</li>
+              <li><strong>G11:</strong> Lần lượt chèn <code>n</code> phần tử vào LLRB rỗng: mỗi lần <code>O(log n)</code> &rArr; tổng <code>O(n log n)</code> worst-case. Sau đó duyệt <code>inorder</code> một lượt hết <code>O(n)</code> để thu dãy tăng dần.</li>
+              <li><strong>G12:</strong> Mọi cây tìm kiếm (BST, LLRB, 2-3) đều duy trì bất biến thứ tự đối xứng: mọi khóa ở con trái &lt; khóa nút &lt; mọi khóa ở con phải (và mở rộng cho 3 nhánh ở 2-3). Mọi phép xoay hay tách nút đều bảo toàn thứ tự tương đối này nên duyệt <code>inorder</code> luôn xuất đúng một dãy khóa tăng dần duy nhất.</li>
+            </ul>
+          </div>
+        </article>
+
+        <h3>D. Sedgewick &amp; Wayne 3.2 &amp; 3.3 — Các bài Core LO</h3>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsaw10-ex1-321" aria-label="Xong 3.2.1" />
+              <strong>3.2.1 · Chèn E A S Y Q U E S T I O N vào BST &amp; đếm phép so sánh</strong>
+              <span class="badge badge-info">LO2</span>
+            </div>
+          </div>
+          <div class="ex-body">Vẽ cây BST kết quả và đếm tổng số phép so sánh cần dùng (chú ý <code>E</code> và <code>S</code> xuất hiện 2 lần!).</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-321" data-label-closed="✅ Xem cây &amp; số phép so sánh" data-label-open="Ẩn lời giải">✅ Xem cây &amp; số phép so sánh</button>
+            <button type="button" class="btn btn-sm" data-load-wb="E A S Y Q U E S T I O N" data-wb-target-mode="bst" data-wb-start="1">Chạy từng bước 3.2.1 ↑</button>
+          </div>
+          <div id="sol-321" class="reveal-content">
+            <p>Cây kết quả có <strong>10 khóa phân biệt</strong> (<code>E, S</code> gặp lần 2 cập nhật tại chỗ, không tạo nút mới). Tổng số phép so sánh của quá trình chèn 12 khóa là <strong>28 phép</strong>.</p>
+            <div id="svg-321" class="svg-inline-wrap"></div>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsaw10-ex1-3223" aria-label="Xong 3.2.2 và 3.2.3" />
+              <strong>3.2.2 &amp; 3.2.3 · BST cho A X C S E R H (6 worst-case &amp; 5 best-case)</strong>
+              <span class="badge badge-info">LO2</span>
+            </div>
+          </div>
+          <div class="ex-body">Vẽ BST từ <code>A X C S E R H</code> (3.2.2) + tìm 6 thứ tự xấu nhất (dây xích mỗi nút có đúng 1 link null trừ lá cuối) + tìm 5 thứ tự tốt nhất (cây cao đều 2).</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-3223" data-label-closed="✅ Xem đáp án 3.2.2 &amp; 3.2.3" data-label-open="Ẩn lời giải">✅ Xem đáp án 3.2.2 &amp; 3.2.3</button>
+          </div>
+          <div id="sol-3223" class="reveal-content">
+            <p><strong>3.2.2:</strong> Cây từ <code>A X C S E R H</code> (tình cờ chính là một cây worst-case 7 nút dạng zig-zag cao 6!): </p>
+            <div id="svg-322" class="svg-inline-wrap"></div>
+            <p><strong>6 thứ tự worst-case khác (luôn chọn đầu hoặc cuối tập còn lại):</strong></p>
+            <ol>
+              <li><code>A C E H R S X</code> (tăng dần)</li>
+              <li><code>X S R H E C A</code> (giảm dần)</li>
+              <li><code>A X C S E R H</code> (đan xen nhỏ-lớn)</li>
+              <li><code>X A S C R E H</code> (đan xen lớn-nhỏ)</li>
+              <li><code>A C X S R H E</code></li>
+              <li><code>X S A C E H R</code></li>
+            </ol>
+            <p><strong>3.2.3 — 5 thứ tự best-case (trung vị <code>H</code> làm gốc; nhánh trái <code>C</code> đứng trước <code>A, E</code>; nhánh phải <code>S</code> đứng trước <code>R, X</code>):</strong></p>
+            <ol>
+              <li><code>H C S A E R X</code></li>
+              <li><code>H S C R X E A</code></li>
+              <li><code>H C A E S R X</code></li>
+              <li><code>H C E A S X R</code></li>
+              <li><code>H S X R C A E</code></li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsaw10-ex1-324" aria-label="Xong 3.2.4" />
+              <strong>3.2.4 · Chuỗi nào KHÔNG thể là đường tìm khóa 5 trong {1..10}?</strong>
+              <span class="badge badge-danger">Cực hay thi trắc nghiệm!</span>
+            </div>
+          </div>
+          <div class="ex-body">Kiểm tra 5 chuỗi: (a) <code>10,9,8,7,6,5</code> · (b) <code>4,10,8,7,53</code> [bản gốc <code>5,3</code>] · (c) <code>1,10,2,9,3,8,4,7,6,5</code> · (d) <code>2,7,3,8,4,5</code> · (e) <code>1,2,10,4,8,5</code>.</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-324" data-label-closed="✅ Xem phân tích từng chuỗi" data-label-open="Ẩn lời giải">✅ Xem phân tích từng chuỗi</button>
+          </div>
+          <div id="sol-324" class="reveal-content">
+            <ul>
+              <li><strong>a) <code>10, 9, 8, 7, 6, 5</code>: Hợp lệ</strong> (giảm dần bên trái tới 5).</li>
+              <li><strong>b) <code>4, 10, 8, 7, 5, 3</code> (lỗi in <code>53</code>): KHÔNG hợp lệ</strong> — khi đã gặp <code>5</code> thì thuật toán dừng luôn, không thể đi tiếp xuống <code>3</code>!</li>
+              <li><strong>c) <code>1, 10, 2, 9, 3, 8, 4, 7, 6, 5</code>: Hợp lệ</strong> (khoảng thu hẹp dần: <code>(1,10) → (2,9) → (3,8) → (4,7) → 6 → 5</code>).</li>
+              <li><strong>d) <code>2, 7, 3, 8, 4, 5</code>: KHÔNG hợp lệ</strong> — tại <code>7</code> vì <code>5 &lt; 7</code> nên phải rẽ trái; mọi khóa sau bắt buộc <code>&lt; 7</code>, nên không thể xuất hiện <code>8</code>!</li>
+              <li><strong>e) <code>1, 2, 10, 4, 8, 5</code>: Hợp lệ</strong> (khoảng tổ tiên: <code>&gt;1, &gt;2, &lt;10, &gt;4, &lt;8 → 5</code>, mọi bước đều hợp lệ!).</li>
+            </ul>
+            <p><strong>Kết luận:</strong> Chỉ có <strong>(b) và (d)</strong> không thể xảy ra.</p>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsaw10-ex1-326" aria-label="Xong 3.2.6" />
+              <strong>3.2.6 · Bổ sung hàm <code>height()</code> theo 2 cách</strong>
+              <span class="badge badge-info">LO1</span>
+            </div>
+          </div>
+          <div class="ex-body">Cài <code>height()</code> bằng đệ quy <code>O(N)</code> và lưu biến <code>height</code> tại mỗi nút để đạt <code>O(1)</code> khi gọi.</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-326" data-label-closed="✅ Xem 2 cài đặt" data-label-open="Ẩn lời giải">✅ Xem 2 cài đặt</button>
+          </div>
+          <div id="sol-326" class="reveal-content">
+            <ul>
+              <li><strong>Cách 1 (Đệ quy, <code>O(N)</code> time, <code>O(h)</code> space):</strong> <code>height(x) = (x == null) ? -1 : 1 + max(height(x.left), height(x.right))</code>.</li>
+              <li><strong>Cách 2 (Lưu trường <code>x.h</code>, <code>O(1)</code> query):</strong> Thêm trường <code>int h</code> vào <code>Node</code>; mỗi khi <code>put/delete</code> quay lui thì cập nhật <code>x.h = 1 + max(h(x.left), h(x.right))</code> (với <code>h(null) = -1</code>). Khi hỏi <code>height()</code> chỉ cần trả về <code>h(root)</code>.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsaw10-ex1-3215" aria-label="Xong 3.2.15" />
+              <strong>3.2.15 · Liệt kê chuỗi nút được thăm (a–f) trên BST gốc E</strong>
+              <span class="badge badge-danger">Core LO2 · Dễ nhầm select &amp; keys!</span>
+            </div>
+          </div>
+          <div class="ex-body">Trên BST hình trang 12 (gốc <code>E</code>, trái <code>D→A</code>, phải <code>Q</code> [<code>J→M</code>, <code>T→S</code>]), liệt kê chuỗi nút thăm cho: <code>floor("Q")</code>, <code>select(5)</code>, <code>ceiling("Q")</code>, <code>rank("J")</code>, <code>size("D","T")</code>, <code>keys("D","T")</code>.</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-3215" data-label-closed="✅ Xem vết chạy từng ý (đã kiểm định)" data-label-open="Ẩn lời giải">✅ Xem vết chạy từng ý (đã kiểm định)</button>
+          </div>
+          <div id="sol-3215" class="reveal-content">
+            <div id="svg-3215" class="svg-inline-wrap"></div>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsaw10-ex1-3217" aria-label="Xong 3.2.17-19 và 3.2.23" />
+              <strong>3.2.17–3.2.19 (Xóa Hibbard cây 3.2.1) &amp; 3.2.23 (Không giao hoán)</strong>
+              <span class="badge badge-info">LO2</span>
+            </div>
+          </div>
+          <div class="ex-body">Thực hiện xóa Hibbard lần lượt khỏi cây <code>3.2.1</code> theo thứ tự chèn (3.2.17), bảng chữ cái (3.2.18), hoặc luôn xóa nút gốc (3.2.19); và chứng minh xóa BST không giao hoán (3.2.23).</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-3217" data-label-closed="✅ Xem phản ví dụ 3.2.23 &amp; cách làm" data-label-open="Ẩn lời giải">✅ Xem phản ví dụ 3.2.23 &amp; cách làm</button>
+            <button type="button" class="btn btn-sm btn-primary" data-load-wb="E A S Y Q U E S T I O N" data-wb-del="E A S Y Q U T I O N" data-wb-target-mode="delete" data-wb-start="1">Chạy 3.2.17 trên Workbench ↑</button>
+            <button type="button" class="btn btn-sm" data-load-wb="E A S Y Q U E S T I O N" data-wb-del="A E I N O Q S T U Y" data-wb-target-mode="delete" data-wb-start="1">Chạy 3.2.18 trên Workbench ↑</button>
+          </div>
+          <div id="sol-3217" class="reveal-content">
+            <p><strong>Mẹo làm 3.2.17–3.2.19:</strong> Dùng 2 nút <em>"Chạy trên Workbench"</em> ở trên để đối chiếu từng bước thay successor khi xóa. Với <code>3.2.19</code> (luôn xóa gốc): trình tự gốc bị xóa sẽ là <code>E → I → N → O → Q → S → T → U → Y → A</code> (khi cây chỉ còn nhánh trái <code>A</code>).</p>
+            <p><strong>3.2.23 (Phản ví dụ nhỏ nhất chỉ 4 nút):</strong> Cây từ <code>2, 1, 4, 3</code>:</p>
+            <div id="svg-3223" class="svg-inline-wrap"></div>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsaw10-ex1-331" aria-label="Xong 3.3.1 và 3.3.10" />
+              <strong>3.3.1 &amp; 3.3.10 · E A S Y Q U T I O N trên Cây 2-3 và LLRB</strong>
+              <span class="badge badge-danger">Core LO3</span>
+            </div>
+          </div>
+          <div class="ex-body">Chèn dãy 10 chữ cái <code>E A S Y Q U T I O N</code> (không lặp) vào cây 2-3 rỗng (3.3.1) và LLRB rỗng (3.3.10).</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-331" data-label-closed="✅ Xem cây 2-3 &amp; LLRB thật" data-label-open="Ẩn lời giải">✅ Xem cây 2-3 &amp; LLRB thật</button>
+            <button type="button" class="btn btn-sm" data-load-wb="E A S Y Q U T I O N" data-wb-target-mode="dual" data-wb-start="1">Chạy từng bước ↑</button>
+          </div>
+          <div id="sol-331" class="reveal-content">
+            <div id="svg-331" class="svg-inline-wrap"></div>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsaw10-ex1-332" aria-label="Xong 3.3.2 và 3.3.11" />
+              <strong>3.3.2 &amp; 3.3.11 · Y L P M X H C R A E S trên Cây 2-3 và LLRB</strong>
+              <span class="badge badge-danger">Core LO3</span>
+            </div>
+          </div>
+          <div class="ex-body">Chèn 11 chữ cái <code>Y L P M X H C R A E S</code> vào cây 2-3 rỗng (3.3.2) và LLRB rỗng (3.3.11).</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-332" data-label-closed="✅ Xem cây 2-3 &amp; LLRB thật" data-label-open="Ẩn lời giải">✅ Xem cây 2-3 &amp; LLRB thật</button>
+            <button type="button" class="btn btn-sm" data-load-wb="Y L P M X H C R A E S" data-wb-target-mode="dual" data-wb-start="1">Chạy từng bước ↑</button>
+          </div>
+          <div id="sol-332" class="reveal-content">
+            <div id="svg-332" class="svg-inline-wrap"></div>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsaw10-ex1-339" aria-label="Xong 3.3.9" />
+              <strong>3.3.9 · Trong 4 hình (i)–(iv) trang 13, cây nào là LLRB hợp lệ?</strong>
+              <span class="badge badge-danger">Core LO3</span>
+            </div>
+          </div>
+          <div class="ex-body">Kiểm tra đủ 4 điều kiện (thứ tự BST, đỏ nghiêng trái, không 2 đỏ liên tiếp, cân bằng chiều cao đen) cho từng cây <code>(i), (ii), (iii), (iv)</code>.</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-339" data-label-closed="✅ Xem kiểm tra từng cây" data-label-open="Ẩn lời giải">✅ Xem kiểm tra từng cây</button>
+          </div>
+          <div id="sol-339" class="reveal-content">
+            <ul>
+              <li><strong>(i) KHÔNG:</strong> Link đỏ <code>C→A</code> và <code>H→D</code> làm các đường tới <code>null</code> có số cạnh đen không đều (<code>C→A→null</code> có 1 cạnh đen, <code>C→Y→H→null</code> có 2 cạnh đen).</li>
+              <li><strong>(ii) KHÔNG:</strong> Vi phạm kép — vừa mất cân bằng chiều cao đen (link đỏ <code>E→D</code>, <code>C→A</code>), vừa kiểm tra kỹ nhánh trái của <code>E</code> có nút bên phải của <code>D</code> là <code>F &gt; E</code> (sai BST!).</li>
+              <li><strong>(iii) ĐÚNG:</strong> Toàn bộ liên kết đều đen, cây nhị phân hoàn chỉnh, BST hợp lệ (<code>A &lt; B &lt; D &lt; E &lt; H &lt; Y &lt; Z</code>), chiều cao đen đều = 3.</li>
+              <li><strong>(iv) ĐÚNG:</strong> Hai link đỏ <code>C→A</code> và <code>Y→T</code> đều nghiêng trái, không nối tiếp nhau, mọi đường tới <code>null</code> đều đi qua đúng 2 cạnh đen (<code>H, C</code> hoặc <code>H, Y</code>).</li>
+            </ul>
+            <p><strong>Kết luận:</strong> Chỉ <strong>(iii) và (iv)</strong> là cây đỏ đen nghiêng trái hợp lệ.</p>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsaw10-ex1-3313" aria-label="Xong 3.3.13" />
+              <strong>3.3.13 · True/False: Chèn tăng dần vào LLRB độ cao không giảm?</strong>
+              <span class="badge badge-warn">Đọc kỹ đề!</span>
+            </div>
+          </div>
+          <div class="ex-body">Nếu chèn khóa theo thứ tự tăng dần vào một cây LLRB (ban đầu rỗng), độ cao cây có bao giờ giảm đi sau một lần chèn không?</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-3313" data-label-closed="✅ Xem đáp án &amp; đối chiếu chiều giảm dần" data-label-open="Ẩn lời giải">✅ Xem đáp án &amp; đối chiếu chiều giảm dần</button>
+            <button type="button" class="btn btn-sm" data-load-wb="7 6 5 4 3 2 1" data-wb-target-mode="dual" data-wb-start="1">Thử 7..1 thấy h tụt 3→2 ↑</button>
+          </div>
+          <div id="sol-3313" class="reveal-content">
+            <p><strong>TRUE</strong> (khi chèn tăng dần vào LLRB rỗng ban đầu): Vì liên kết đỏ chỉ nghiêng <strong>trái</strong>, mọi phép chèn tăng dần đi vào nhánh <strong>cực phải</strong> chỉ có cạnh đen. Chiều cao cây luôn bằng đúng <code>&lfloor;lg N&rfloor;</code> (<code>0, 1, 1, 2, 2, 2, 2, 3, ...</code>) nên <strong>tăng đơn điệu (không bao giờ giảm)</strong>.</p>
+            <p><strong>Mở rộng quan trọng (bẫy đảo đề!):</strong> Nếu đề đổi sang chèn <strong>GIẢM DẦN</strong> (<code>7, 6, 5, 4, 3, 2, 1</code>), kết quả là <strong>FALSE</strong>: ở <code>N=6</code> chiều cao là <code>3</code>, nhưng khi chèn thêm <code>1</code> (<code>N=7</code>) thì phép xoay phải + đổi màu biến cả nhánh thành cây đen hoàn chỉnh có chiều cao <strong>giảm xuống <code>2</code></strong>!</p>
+            <div id="svg-3313" class="svg-inline-wrap"></div>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsaw10-ex1-331415" aria-label="Xong 3.3.14 và 3.3.15" />
+              <strong>3.3.14 &amp; 3.3.15 · Chèn A..K (tăng dần) &amp; K..A (giảm dần) vào LLRB</strong>
+              <span class="badge badge-info">LO3</span>
+            </div>
+          </div>
+          <div class="ex-body">Vẽ LLRB thu được sau khi chèn <code>A..K</code> và <code>K..A</code> (11 khóa), đồng thời nhận xét cấu trúc tổng quát của hai trường hợp.</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-331415" data-label-closed="✅ Xem 2 cây SVG thật &amp; nhận xét" data-label-open="Ẩn lời giải">✅ Xem 2 cây SVG thật &amp; nhận xét</button>
+          </div>
+          <div id="sol-331415" class="reveal-content">
+            <p><strong>3.3.14 (Chèn tăng dần A..K):</strong> Phần bên trái (<code>A..G</code> + tách lên <code>D, H</code>) hoàn toàn là cây đen đầy đủ; chỉ có các phần tử lớn nhất ở phía phải đang ghép thành nút 3 chờ tách tiếp khi tới lũy thừa của 2. Chiều cao luôn sát <code>&lfloor;lg N&rfloor; = 3</code>.</p>
+            <div id="svg-3314" class="svg-inline-wrap"></div>
+            <p><strong>3.3.15 (Chèn giảm dần K..A):</strong> Các khóa nhỏ chèn vào dọc theo sườn trái tạo nhiều cạnh đỏ nghiêng trái xếp tầng trước khi tách (tổng quát chiều cao dao động giữa <code>&lfloor;lg N&rfloor;</code> và gần <code>2 &lfloor;lg N&rfloor;</code>, với 11 khóa <code>H</code> là gốc, nhiều link đỏ nghiêng trái ở sườn trái như <code>H→D</code>, <code>D→B</code>, <code>B→A</code>):</p>
+            <div id="svg-3315" class="svg-inline-wrap"></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================================================================
+           UNIT 6: TIER 2 (STANDARD EXTRA) & TIER 3 (* EXERCISES)
+           ================================================================== -->
+      <section id="u6" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 6 · Hoàn tất Tầng 1 mới sang đây</div>
+            <h2>Bài Tập Tầng 2 (Làm Sau) &amp; Tầng 3 (Bài Dấu * Tạm Gác)</h2>
+            <p class="unit-main-desc">Tầng 2 giúp củng cố vững chắc lý thuyết mở rộng; Tầng 3 là các bài đánh dấu <code>*</code> trong PDF (chỉ xem khi đã xong Tầng 1–2 và dư thời gian).</p>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="dsaw10-u6">○ Đánh dấu đã xong</button>
+        </div>
+
+        <h3>Tầng 2 · Bài thường còn lại (Đã có lời giải kiểm định)</h3>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsaw10-ex2-g7" aria-label="Xong G7" />
+              <strong>G7 · Cây 2-3 chứa {1..15} ít nút nhất vs nhiều nút nhất</strong>
+            </div>
+          </div>
+          <div class="ex-body">Vẽ một cây 2-3 lưu 15 khóa <code>{1..15}</code> dùng ít nút nhất (a) và nhiều nút nhất (b).</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-g7" data-label-closed="✅ Xem số nút min/max &amp; cây SVG" data-label-open="Ẩn lời giải">✅ Xem số nút min/max &amp; cây SVG</button>
+          </div>
+          <div id="sol-g7" class="reveal-content">
+            <ul>
+              <li><strong>Ít nút nhất = 9 nút:</strong> Mỗi nút chứa tối đa 2 khóa nên lý tưởng cần ít nhất <code>&lceil;15/2&rceil; = 8</code> nút (7 nút 3 + 1 nút 2). Nhưng một cây 2-3 có 8 nút hoặc là cao 1 (tối đa 8 khóa) hoặc cao 2 (ít nhất 1+2+4 = 7 nút nếu toàn nút 2 — 7 khóa; nếu muốn có 7 nút 3 thì tổng khóa phải lẻ kiểu 6 nút 3 + 3 nút 2 = 9 nút mới ghép cân đối được cây cao 2!). Do đó <strong>9 nút</strong> (6 nút 3 = 12 khóa, 3 nút 2 = 3 khóa) là tối thiểu hợp lệ!</li>
+              <li><strong>Nhiều nút nhất = 15 nút:</strong> Mỗi nút chỉ chứa 1 khóa (toàn nút 2) → cây nhị phân đầy đủ 4 tầng gồm <code>1 + 2 + 4 + 8 = 15</code> nút.</li>
+            </ul>
+            <div id="svg-g7" class="svg-inline-wrap"></div>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsaw10-ex2-32789" aria-label="Xong 3.2.7-10" />
+              <strong>3.2.7, 3.2.8, 3.2.9 &amp; 3.2.10 · avgCompares, optCompares &amp; Catalan</strong>
+            </div>
+          </div>
+          <div class="ex-body">Cài <code>avgCompares()</code> (tổng độ sâu / N + 1), <code>optCompares(N)</code> (cây cân bằng hoàn hảo), và số dạng cây BST khác nhau với <code>N = 2..6</code>.</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-32789" data-label-closed="✅ Xem tóm tắt đáp án" data-label-open="Ẩn lời giải">✅ Xem tóm tắt đáp án</button>
+          </div>
+          <div id="sol-32789" class="reveal-content">
+            <ul>
+              <li><strong>3.2.7:</strong> Đệ quy tính tổng độ sâu (IPL) bằng cách truyền <code>depth</code> cộng dồn, hoặc thêm biến <code>int ipl</code> tại mỗi nút: <code>x.ipl = x.left.ipl + x.right.ipl + x.size - 1</code>. Trả về <code>root.ipl / N + 1.0</code>.</li>
+              <li><strong>3.2.8:</strong> Nếu <code>N</code> khóa chia tầng <code>d = 0..k-1</code> đầy (mỗi tầng có <code>2<sup>d</sup></code> nút) và phần dư <code>rem</code> ở tầng <code>k</code>: tính tổng độ sâu trực tiếp bằng vòng lặp theo từng tầng <code>O(lg N)</code>, rồi chia <code>N</code> cộng <code>1</code>.</li>
+              <li><strong>3.2.9 (Số Catalan <code>C<sub>N</sub></code>):</strong> Với <code>N = 2, 3, 4, 5, 6</code> lần lượt có <strong><code>2, 5, 14, 42, 132</code></strong> dạng cây BST khác nhau.</li>
+              <li><strong>3.2.10:</strong> Viết hàm <code>main</code> tạo cây mẫu test hết 10 phương thức <code>min, max, floor, ceiling, select, rank, delete, deleteMin, deleteMax, keys</code>.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsaw10-ex2-33345" aria-label="Xong 3.3.3-5" />
+              <strong>3.3.3 (2-3 cao 1), 3.3.4 (Cận chiều cao 2-3), 3.3.5, 3.3.17 &amp; 3.3.22</strong>
+            </div>
+          </div>
+          <div class="ex-body">Tìm thứ tự <code>S E A R C H X M</code> tạo cây 2-3 cao 1 (3.3.3); chứng minh cận chiều cao (3.3.4); và tìm chuỗi sao cho <code>height(BST) &lt; height(LLRB)</code> (3.3.22).</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-33345" data-label-closed="✅ Xem lời giải &amp; SVG kiểm định" data-label-open="Ẩn lời giải">✅ Xem lời giải &amp; SVG kiểm định</button>
+          </div>
+          <div id="sol-33345" class="reveal-content">
+            <p><strong>3.3.3:</strong> Cây 2-3 cao 1 tối đa chứa <code>2 + 3&times;2 = 8</code> khóa (gốc nút 3 + 3 lá nút 3). Ngay cả chính thứ tự <code>S E A R C H X M</code> đã cho cây cao 1:</p>
+            <div id="svg-333" class="svg-inline-wrap"></div>
+            <p><strong>3.3.4:</strong> Một cây 2-3 chiều cao <code>h</code> (tính theo cạnh) có số nút tối thiểu (toàn nút 2) là <code>2<sup>h+1</sup> - 1</code> khóa, và tối đa (toàn nút 3) là <code>3<sup>h+1</sup> - 1</code> khóa &rArr; <code>&lfloor;log<sub>3</sub> N&rfloor; &le; h &le; &lfloor;lg N&rfloor;</code> (<code>log<sub>3</sub> N &approx; 0.631 lg N</code>).</p>
+            <p><strong>3.3.22 (Chuỗi 6 khóa ngắn nhất để BST thấp hơn LLRB):</strong> <code>3 1 2 5 6 4</code> — BST thường cân bằng ở độ cao <code>2</code>, trong khi LLRB có cạnh đỏ nghiêng trái đẩy nút <code>1</code> xuống độ sâu <code>3</code>!</p>
+            <div id="svg-3322" class="svg-inline-wrap"></div>
+          </div>
+        </article>
+
+        <h3>Tầng 3 · Danh sách Bài Dấu <code>*</code> (Tạm bỏ qua theo đúng mục tiêu LO)</h3>
+        <div class="callout callout-essay">
+          <div class="callout-title">Quy tắc kỷ luật: Chưa xong Tầng 1 &amp; 2 thì không sa đà vào Tầng 3</div>
+          <p>Theo ghi chú ngay đầu trang 9 của <a href="#local-doc" data-local-doc="DSA/BaiTapTuan9_10_11.pdf">BaiTapTuan9_10_11.pdf</a>: <em>"(*) Là các câu không cơ bản, bạn có thể bỏ qua mà không sợ trượt"</em>.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mã bài (*)</th>
+                <th>Chủ đề</th>
+                <th>Ghi chú nhanh nếu muốn đọc lướt</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Goodrich 9*</strong></td>
+                <td>4 mệnh đề về Red-Black</td>
+                <td><strong>a) Sai</strong> (gốc cây con có thể đỏ); <strong>b) Đúng</strong> (nếu dùng đúng định nghĩa trong bài là nút ngoài không con thực sự: anh em lá đen cùng tầng đen phải là lá hoặc nút đỏ có 2 lá đen); <strong>c) Đúng</strong> với LLRB; <strong>d) Đúng với LLRB</strong> (Sai nếu cho phép đỏ nghiêng phải!).</td>
+              </tr>
+              <tr>
+                <td><strong>3.2.5*</strong></td>
+                <td>Chèn BST theo tần suất</td>
+                <td>Xếp khóa hay tìm kiếm nhất lên gốc (hoặc dùng trọng số cân bằng kiểu Optimal BST).</td>
+              </tr>
+              <tr>
+                <td><strong>3.2.11*</strong></td>
+                <td>Đếm số cây BST cao N</td>
+                <td><code>2<sup>N-1</sup></code> dạng cây suy biến mỗi tầng chọn rẽ trái hoặc phải; có <code>2<sup>N-1</sup></code> hoán vị tạo cây cao nhất (nếu tính theo số nút là N).</td>
+              </tr>
+              <tr>
+                <td><strong>3.2.13* &amp; 3.2.14*</strong></td>
+                <td>BST không đệ quy</td>
+                <td>Dùng vòng <code>while</code> + giữ <code>parent</code> khi <code>put()</code> (đọc thêm khi cần tối ưu <code>get()</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>3.2.16*, 3.2.20*–22*, 3.2.24*</strong></td>
+                <td>Chứng minh toán học BST</td>
+                <td>EPL − IPL = <code>2N</code>; cận dưới so sánh <code>lg(N!) ~ N lg N</code>; chứng minh successor không có con trái.</td>
+              </tr>
+              <tr>
+                <td><strong>3.3.6*, 3.3.8*, 3.3.16*, 3.3.19*, 3.3.20*</strong></td>
+                <td>Mở rộng lý thuyết 2-3 &amp; LLRB</td>
+                <td>Các cách ghép nút 4; 3 bit cho cây 5..8-node; IPL cây hoàn hảo <code>N = 2<sup>k</sup>-1</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script src="week-10.js"></script>
+</body>
+</html>

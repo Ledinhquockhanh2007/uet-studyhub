@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UET StudyHub — Trung tâm Học &amp; Ôn thi 4 Môn</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="StudyHub" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="brand-link" href="index.html">
+          <span class="brand-mark">UET</span>
+          <span>StudyHub · 4 Môn Song Song</span>
+        </a>
+      </div>
+      <nav class="top-nav">
+        <a class="nav-pill active" href="index.html">Trang chủ</a>
+        <a class="nav-pill" href="schedule.html">📅 Lịch thi &amp; Lộ trình</a>
+        <a class="nav-pill" href="xstk/index.html">XSTK</a>
+        <a class="nav-pill" href="vldc2/index.html">VLDC2</a>
+        <a class="nav-pill" href="csdl/index.html">CSDL</a>
+        <a class="nav-pill" href="dsa/index.html">DSA</a>
+        <button class="btn-icon" data-theme-toggle type="button" aria-label="Đổi giao diện Sáng/Tối">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-eyebrow">Học kỳ I · 2026–2027 · Chiến lược cuốn chiếu từng môn</div>
+      <h1>Trung tâm Học Tập &amp; Ôn Thi Cuối Kỳ — Lê Đình Quốc Khánh</h1>
+      <p>Hệ thống web tĩnh mở trực tiếp bằng trình duyệt (<code>file://</code>). Mỗi môn áp dụng đúng phương pháp Feynman đặc thù để học nhanh từ gốc, không lan man, đủ sức xử lý bài tập và đề thi cuối kỳ.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="dsa/week-10.html">🌳 Chiến ngay: Bài tập DSA Tuần 10</a>
+        <a class="btn" href="xstk/week-01.html">🚀 XSTK Tuần 01</a>
+        <a class="btn" href="schedule.html">📅 Lịch thi &amp; Lộ trình 6 tuần</a>
+        <a class="btn" href="xstk/handbook.html">📖 Sổ tay Công thức XSTK</a>
+        <a class="btn" href="xstk/traps.html">⚡ Kho Thẻ Bẫy XSTK</a>
+      </div>
+    </section>
+
+    <section class="card" style="margin-bottom: 1.5rem; border-left: 4px solid var(--danger);">
+      <div class="card-header-row">
+        <div>
+          <span class="badge badge-danger">Đồng hồ đếm ngược Lịch thi dự kiến (CV 3162/ĐT)</span>
+          <h3 style="margin-top:0.35rem;">Hôm nay: <span id="activeWeekLabel">Ngày 1/42 · Tuần 1</span> · Hạn chốt 100% bài mới: 29/12/2026</h3>
+        </div>
+        <a class="btn btn-primary btn-sm" href="schedule.html">Mở Lịch Chi Tiết 42 Ngày →</a>
+      </div>
+      <div id="examStrip" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.85rem;"></div>
+      <div id="todaySpotlight" style="margin-top:0.95rem;"></div>
+    </section>
+
+    <div class="grid-2" style="margin-bottom: 1.75rem;">
+      <!-- Card XSTK -->
+      <article class="card card-course" style="--card-accent: var(--xstk);">
+        <div class="card-header-row">
+          <div>
+            <span class="badge badge-accent">Mở màn · Đang triển khai</span>
+            <h2 style="margin-top: 0.45rem;">Xác suất thống kê (UET.MAT1052)</h2>
+          </div>
+          <span class="badge">60% Tự luận</span>
+        </div>
+        <p style="margin: 0; color: var(--text-muted); font-size: 0.93rem;">
+          <strong>Phương pháp:</strong> Mô phỏng trực quan + Đối chiếu 2 cột + Spot-the-Fallacy + Khung lập luận tự luận + Đọc hiểu Python/<code>pandas</code> (không tự code).
+        </p>
+        <div data-progress-prefix="xstk-u-" data-progress-total="5">
+          <div style="display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.3rem;">
+            <span>Tiến độ XSTK (Tuần 01 — 5 Unit)</span>
+            <span data-progress-text>0/5 (0%)</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" data-progress-fill style="width: 0%;"></div></div>
+        </div>
+        <div style="display: flex; gap: 0.55rem; flex-wrap: wrap; margin-top: auto;">
+          <a class="btn btn-primary btn-sm" href="xstk/week-01.html">Học Tuần 01 →</a>
+          <a class="btn btn-sm" href="xstk/index.html">Mục lục 15 Tuần</a>
+          <a class="btn btn-sm" href="xstk/traps.html">Thẻ Bẫy</a>
+        </div>
+      </article>
+
+      <!-- Card VLDC2 -->
+      <article class="card card-course" style="--card-accent: var(--vldc2);">
+        <div class="card-header-row">
+          <div>
+            <span class="badge badge-warn">Chặng kế tiếp</span>
+            <h2 style="margin-top: 0.45rem;">Vật lý đại cương 2 (UET.PHY1096)</h2>
+          </div>
+          <span class="badge">60% Full Tự luận</span>
+        </div>
+        <p style="margin: 0; color: var(--text-muted); font-size: 0.93rem;">
+          <strong>Phương pháp:</strong> Bám sát bảng giới hạn 30 mục (bỏ hẳn 6 chương không thi). Phân tách rạch ròi <strong>12 mục Bài tập</strong> (phác đồ 3 bước) và <strong>18 mục Lý thuyết</strong> (cơ chế + khung trả lời + đọc lướt ví dụ).
+        </p>
+        <div data-progress-prefix="vldc2-" data-progress-total="7">
+          <div style="display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.3rem;">
+            <span>Tiến độ VLDC2 (7 Bài liên hoàn)</span>
+            <span data-progress-text>0/7 (0%)</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" data-progress-fill style="width: 0%;"></div></div>
+        </div>
+        <div style="display: flex; gap: 0.55rem; flex-wrap: wrap; margin-top: auto;">
+          <a class="btn btn-sm" href="vldc2/index.html">Xem Lộ trình 7 Bài &amp; Tài liệu →</a>
+        </div>
+      </article>
+
+      <!-- Card CSDL -->
+      <article class="card card-course" style="--card-accent: var(--csdl);">
+        <div class="card-header-row">
+          <div>
+            <span class="badge badge-ok">Chặng kế tiếp</span>
+            <h2 style="margin-top: 0.45rem;">Cơ sở dữ liệu (UET.IS2099)</h2>
+          </div>
+          <span class="badge">3 Lớp Phòng Thủ</span>
+        </div>
+        <p style="margin: 0; color: var(--text-muted); font-size: 0.93rem;">
+          <strong>Phương pháp:</strong> Xếp lại 6 chặng song song Lý thuyết ↔ MySQL 8 (<code>LAB01–09</code>). Dừng trước 4NF/5NF, bù ánh xạ EER→Quan hệ <code>3.5</code>, dùng Phản ví dụ 2 dòng + Bảng dịch ĐSQH↔SQL.
+        </p>
+        <div data-progress-prefix="csdl-" data-progress-total="6">
+          <div style="display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.3rem;">
+            <span>Tiến độ CSDL (6 Chặng Song Song)</span>
+            <span data-progress-text>0/6 (0%)</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" data-progress-fill style="width: 0%;"></div></div>
+        </div>
+        <div style="display: flex; gap: 0.55rem; flex-wrap: wrap; margin-top: auto;">
+          <a class="btn btn-sm" href="csdl/index.html">Xem Lộ trình 6 Chặng &amp; Lab →</a>
+        </div>
+      </article>
+
+      <!-- Card DSA -->
+      <article class="card card-course" style="--card-accent: var(--dsa);">
+        <div class="card-header-row">
+          <div>
+            <span class="badge badge-info">Thiết kế mới · Theo LO</span>
+            <h2 style="margin-top: 0.45rem;">Cấu trúc dữ liệu &amp; Giải thuật (UET.CS1058)</h2>
+          </div>
+          <span class="badge">60% Cuối kỳ</span>
+        </div>
+        <p style="margin: 0; color: var(--text-muted); font-size: 0.93rem;">
+          <strong>Lộ trình riêng của bạn:</strong> Chốt bài tập Tuần 10 theo Learning Outcomes → Đi tiếp Tuần 11–15 → Ôn vòng lại Tuần 1–9. Phân 3 tầng bài tập (Core LO → Thường → Dấu <code>*</code>).
+        </p>
+        <div data-progress-prefix="dsa-" data-progress-total="14">
+          <div style="display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.3rem;">
+            <span>Tiến độ DSA (14 Tuần chuyên đề)</span>
+            <span data-progress-text>0/14 (0%)</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" data-progress-fill style="width: 0%;"></div></div>
+        </div>
+        <div style="display: flex; gap: 0.55rem; flex-wrap: wrap; margin-top: auto;">
+          <a class="btn btn-primary btn-sm" href="dsa/week-10.html">Vào Tuần 10 →</a>
+          <a class="btn btn-sm" href="dsa/index.html">Lộ trình Tuần 10→15 &amp; 1→9</a>
+        </div>
+      </article>
+    </div>
+
+    <section class="card" data-tab-group>
+      <div class="card-header-row">
+        <div>
+          <h3>So sánh nhanh phương pháp &amp; thứ tự triển khai 4 môn</h3>
+          <p style="margin: 0.2rem 0 0; color: var(--text-soft); font-size: 0.88rem;">Bấm từng tab để xem nhanh cấu trúc tác chiến của mỗi môn.</p>
+        </div>
+      </div>
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab-target="tab-xstk" type="button">1. XSTK (Mở màn)</button>
+        <button class="tab-btn" data-tab-target="tab-vldc2" type="button">2. VLDC2 (Giới hạn 30 mục)</button>
+        <button class="tab-btn" data-tab-target="tab-csdl" type="button">3. CSDL (6 Chặng song song)</button>
+        <button class="tab-btn" data-tab-target="tab-dsa" type="button">4. DSA (Tuần 10→15, 1→9)</button>
+      </div>
+      <div id="tab-xstk" class="tab-panel active">
+        <p style="margin-top: 0;">Đi cuốn chiếu 4 cụm trọng số cuối kỳ: <strong>Cụm 1 (Tuần 1–4 · 20%)</strong> → <strong>Cụm 2 (Tuần 5–7 · 20%)</strong> → <strong>Cụm 3 (Tuần 9–11 · 40% trọng tâm số 1)</strong> → <strong>Cụm 4 (Tuần 12–15 · 20%)</strong>. Hiện đã hoàn thiện đầy đủ bài học tương tác <strong>Tuần 01</strong> + Sổ tay + Kho thẻ bẫy.</p>
+      </div>
+      <div id="tab-vldc2" class="tab-panel">
+        <p style="margin-top: 0;">Cắt bỏ 6 chương ngoài đề (5, 10, 11, 15, 16, 17). Xây 7 Bài học theo mạch Chương 1 → Chương 14 để học lại từ con số 0 cho kỳ thi <strong>full tự luận</strong>: mục Bài tập luyện phác đồ giải &amp; trình bày từng bước; mục Lý thuyết học cơ chế, hình vẽ và đọc lướt ví dụ 30 giây.</p>
+      </div>
+      <div id="tab-csdl" class="tab-panel">
+        <p style="margin-top: 0;">Trị lối dạy làm hết LAB01–09 trước lý thuyết bằng cách đẩy Mô hình Quan hệ &amp; ĐSQH lên cặp kè với LAB01–09 ngay Chặng 2–3, rồi mới sang ER/EER → Ánh xạ → Chuẩn hóa 1NF–BCNF. Phòng thủ cả 3 dạng đề: tự luận giấy, trắc nghiệm bẫy và thực hành MySQL 8.</p>
+      </div>
+      <div id="tab-dsa" class="tab-panel">
+        <p style="margin-top: 0;">Bỏ giao diện cũ, bám chặt Learning Outcomes trong Docs bài tập từng tuần. Dứt điểm bài tập Tuần 10 (ưu tiên Core LO, gác bài <code>*</code> sang sau), đi tiếp Tuần 11–15 (Bảng băm, Đồ thị, MST, Shortest Paths) rồi vòng lại Tuần 1–9 tổng ôn theo 3 đề thi thật 2022–2024.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/app.js"></script>
+  <script src="assets/schedule.js"></script>
+</body>
+</html>
