@@ -71,6 +71,20 @@
         <div class="hero-eyebrow">Chặng 4+5 · Kho vũ khí trọn bộ cho Phần Cơ bản (Tuần 2–9) &amp; Phần Nâng cao / Ứng dụng</div>
         <h1>Đếm Operation, Heap, Bảng Tổng Lực 5 Sort &amp; 4 Bước Giải Bài Toán Ứng Dụng</h1>
         <p>Tóm gọn chính xác mọi ý trong <code>DSA_On_Thi</code> (đã cắt bỏ Shellsort &amp; Cây cân bằng) và giải mẫu toàn bộ dạng câu Đúng/Sai + Thiết kế cấu trúc dữ liệu COS226 từ <code>Bài tập ôn tập tổng hợp.docx</code>.</p>
+        <div class="lo-grid">
+          <div class="lo-item">
+            <strong>LO Tuần 2 · Phân tích thuật toán</strong>
+            Đếm operation từ mã giả, tính bộ nhớ 64-bit, phân loại tiệm cận &amp; phân biệt <strong><code>O / &Theta; / &Omega;</code></strong>.
+          </div>
+          <div class="lo-item">
+            <strong>LO Tuần 3 &amp; 7 · Stack, Queue, Heap</strong>
+            Cài Stack/Queue bằng <strong>mảng &amp; DSLK</strong>; Priority Queue / Binary Heap mảng (<code>swim/sink</code>).
+          </div>
+          <div class="lo-item">
+            <strong>LO Tuần 4–6 · 5 Sort &amp; Knuth Shuffle</strong>
+            Viết vết chạy tay, số phép <strong>so sánh &amp; đổi chỗ</strong>, chọn sort theo dữ liệu, <code>in-place</code>/<code>stable</code>, tráo ngẫu nhiên tránh worst-case Quicksort.
+          </div>
+        </div>
       </section>
 
       <section id="u1" class="unit-section">
@@ -102,6 +116,36 @@
             </ul>
           </div>
         </div>
+
+        <h3>Phân biệt Big Oh (O), Big Theta (&Theta;) và Big Omega (&Omega;) (LO Tuần 2)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ký hiệu</th>
+                <th>Ý nghĩa toán học</th>
+                <th>Dùng để mô tả cái gì? (Rất hay nhầm!)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong><code>O(g(n))</code> (Big Oh)</strong></td>
+                <td>Cận trên: <code>f(n) &le; c&middot;g(n)</code> với <code>n &ge; n<sub>0</sub></code>.</td>
+                <td><strong>Chặn trên</strong> của thời gian chạy (VD: thuật toán chạy <em>chậm nhất</em> không quá <code>O(N<sup>2</sup>)</code>; phát biểu <em>"Insertion sort chạy O(N<sup>2</sup>)"</em> và <em>"O(N<sup>3</sup>)"</em> đều đúng về mặt toán học!).</td>
+              </tr>
+              <tr>
+                <td><strong><code>&Omega;(g(n))</code> (Big Omega)</strong></td>
+                <td>Cận dưới: <code>f(n) &ge; c&middot;g(n)</code> với <code>n &ge; n<sub>0</sub></code>.</td>
+                <td><strong>Chặn dưới</strong> độ khó bài toán hoặc cận dưới tốt nhất (VD: mọi thuật toán sort dùng so sánh đều cần ít nhất <strong><code>&Omega;(N log N)</code></strong> phép so sánh trong trường hợp xấu nhất!).</td>
+              </tr>
+              <tr>
+                <td><strong><code>&Theta;(g(n))</code> (Big Theta)</strong></td>
+                <td>Cận chặt: vừa là <code>O(g(n))</code> vừa là <code>&Omega;(g(n))</code>.</td>
+                <td>Tốc độ tăng <strong>chính xác tiệm cận</strong> (VD: Mergesort có thời gian chạy <code>&Theta;(N log N)</code>). <em>Lưu ý:</em> Đừng đánh đồng <code>O</code> với "worst-case" và <code>&Omega;</code> với "best-case" — ta hoàn toàn có thể viết worst-case là <code>&Theta;(N<sup>2</sup>)</code> hay <code>&Omega;(N log N)</code>!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section id="u2" class="unit-section">
@@ -129,6 +173,39 @@
             </ul>
           </li>
         </ul>
+
+        <h3>Mã giả cài Stack &amp; Queue bằng Danh sách liên kết vs Mảng (LO Tuần 3)</h3>
+        <div class="grid-2">
+          <div>
+<pre>// STACK BẰNG DANH SÁCH LIÊN KẾT (Đầu = first)
+PUSH(x):
+  old &larr; first; first &larr; Node(x, next=old); N++
+POP():
+  val &larr; first.item; first &larr; first.next; N--; return val
+
+// STACK BẰNG MẢNG CO GIÃN (s[0..N-1])
+PUSH(x):
+  if N == s.length: resize(2 * s.length)
+  s[N++] &larr; x
+POP():
+  val &larr; s[--N]; s[N] &larr; null
+  if N &gt; 0 and N == s.length / 4: resize(s.length / 2)
+  return val</pre>
+          </div>
+          <div>
+<pre>// QUEUE BẰNG DANH SÁCH LIÊN KẾT (first = đầu, last = cuối)
+ENQUEUE(x):
+  oldLast &larr; last; last &larr; Node(x, next=null)
+  if isEmpty(): first &larr; last else: oldLast.next &larr; last
+DEQUEUE():
+  val &larr; first.item; first &larr; first.next
+  if isEmpty(): last &larr; null; return val
+
+// QUEUE BẰNG MẢNG VÒNG (head, tail, cap)
+ENQUEUE(x): a[tail] &larr; x; tail &larr; (tail + 1) % cap; N++
+DEQUEUE():  val &larr; a[head]; a[head] &larr; null; head &larr; (head + 1) % cap; N--</pre>
+          </div>
+        </div>
       </section>
 
       <section id="u3" class="unit-section">
@@ -145,9 +222,8 @@
             <thead>
               <tr>
                 <th>Thuật toán</th>
-                <th>Best</th>
-                <th>Average</th>
-                <th>Worst</th>
+                <th>So sánh (Best / Avg / Worst)</th>
+                <th>Số phép Đổi chỗ (Exchanges)</th>
                 <th>Bộ nhớ phụ</th>
                 <th>In-place?</th>
                 <th>Stable?</th>
@@ -157,19 +233,17 @@
             <tbody>
               <tr>
                 <td><strong>Selection Sort</strong></td>
-                <td><code>N<sup>2</sup>/2</code></td>
-                <td><code>N<sup>2</sup>/2</code></td>
-                <td><code>N<sup>2</sup>/2</code></td>
+                <td><code>N<sup>2</sup>/2</code> / <code>N<sup>2</sup>/2</code> / <code>N<sup>2</sup>/2</code></td>
+                <td><strong>Đúng <code>N</code></strong> (ít nhất!)</td>
                 <td><code>O(1)</code></td>
                 <td>✓ Có</td>
                 <td>❌ Không</td>
-                <td>Luôn đổi ít nhất (<strong>đúng N lần hoán đổi</strong>), bất chấp mảng đã sort vẫn chạy <code>O(N<sup>2</sup>)</code>!</td>
+                <td>Bất chấp mảng đã sort vẫn chạy <code>O(N<sup>2</sup>)</code>! Chỉ lợi khi ghi/đổi chỗ cực đắt.</td>
               </tr>
               <tr>
                 <td><strong>Insertion Sort</strong></td>
-                <td><strong><code>N - 1</code></strong></td>
-                <td><code>~N<sup>2</sup>/4</code></td>
-                <td><code>~N<sup>2</sup>/2</code></td>
+                <td><strong><code>N - 1</code></strong> / <code>~N<sup>2</sup>/4</code> / <code>~N<sup>2</sup>/2</code></td>
+                <td>Bằng số cặp nghịch thế (<code>0</code> / <code>~N<sup>2</sup>/4</code> / <code>~N<sup>2</sup>/2</code>)</td>
                 <td><code>O(1)</code></td>
                 <td>✓ Có</td>
                 <td><strong>✓ Có</strong></td>
@@ -177,36 +251,51 @@
               </tr>
               <tr>
                 <td><strong>Mergesort</strong></td>
-                <td><code>&frac12; N lg N</code></td>
-                <td><code>N lg N</code></td>
-                <td><strong><code>N lg N</code></strong></td>
+                <td><code>&frac12; N lg N</code> / <code>N lg N</code> / <strong><code>N lg N</code></strong></td>
+                <td>Ghi mảng phụ <code>~6 N lg N</code> truy nhập</td>
                 <td><strong><code>O(N)</code></strong></td>
                 <td>❌ Không</td>
                 <td><strong>✓ Có</strong></td>
-                <td>Đảm bảo <code>O(N lg N)</code> worst-case + <strong>ổn định</strong>; tốt để sort Danh sách liên kết (dùng <code>O(1)</code> phụ với bottom-up!).</td>
+                <td>Đảm bảo <code>O(N lg N)</code> worst-case + <strong>ổn định</strong>; tốt để sort Danh sách liên kết (bottom-up tốn <code>O(1)</code> phụ).</td>
               </tr>
               <tr>
                 <td><strong>Quicksort (chuẩn / 3-way)</strong></td>
-                <td><code>N lg N</code></td>
-                <td><code>~1.39 N lg N</code></td>
-                <td><code>N<sup>2</sup>/2</code></td>
+                <td><code>N lg N</code> / <code>~1.39 N lg N</code> / <code>N<sup>2</sup>/2</code></td>
+                <td><code>~&frac13; N lg N</code> (rất ít, cache tốt!)</td>
                 <td><code>O(lg N)</code> (stack)</td>
                 <td>✓ Có</td>
                 <td>❌ Không</td>
-                <td><strong>Mảng đã sort / sort ngược</strong> mà chọn pivot đầu không shuffle sẽ dính <strong>worst-case <code>O(N<sup>2</sup>)</code></strong>! Với <strong>ít key trùng nhau nhiều</strong>: Quick chuẩn dễ dính <code>O(N<sup>2</sup>)</code> nếu chia lệch → dùng <strong>3-way Quicksort</strong> đạt <code>O(N)</code>!</td>
+                <td><strong>Mảng đã sort / sort ngược</strong> không shuffle sẽ dính <strong>worst-case <code>O(N<sup>2</sup>)</code></strong>! Với <strong>ít key trùng nhau nhiều</strong>: Quick chuẩn dễ dính <code>O(N<sup>2</sup>)</code> &rarr; dùng <strong>3-way Quicksort</strong> đạt <code>O(N)</code>!</td>
               </tr>
               <tr>
                 <td><strong>Heapsort</strong></td>
-                <td><code>O(N)</code> / <code>N lg N</code></td>
-                <td><code>&le; 2 N lg N</code></td>
-                <td><strong><code>&le; 2 N lg N</code></strong></td>
+                <td><code>O(N)</code> / <code>&le; 2 N lg N</code> / <strong><code>&le; 2 N lg N</code></strong></td>
+                <td><code>&le; N lg N</code></td>
                 <td><strong><code>O(1)</code></strong></td>
                 <td>✓ Có</td>
                 <td>❌ Không</td>
-                <td>Thuật toán <strong>DUY NHẤT</strong> đạt đồng thời <strong>In-place <code>O(1)</code> + Worst-case <code>O(N lg N)</code></strong> (nhưng thực tế chậm hơn Quick vì cache miss nhiều).</td>
+                <td>Thuật toán <strong>DUY NHẤT</strong> đạt đồng thời <strong>In-place <code>O(1)</code> + Worst-case <code>O(N lg N)</code></strong> (nhưng chậm hơn Quick vì cache miss nhiều).</td>
               </tr>
             </tbody>
           </table>
+        </div>
+
+        <div class="grid-2" style="margin-top:0.85rem;">
+          <div class="callout callout-intuition" style="margin:0;">
+            <div class="callout-title">Knuth Shuffle (LO Tuần 4) &amp; Quickselect (LO Tuần 6)</div>
+            <ul style="margin:0; padding-left:1.1rem; font-size:0.88rem;">
+              <li><strong>Knuth Shuffle — Tráo đều trong <code>O(N)</code>:</strong> Duyệt <code>i = 0 .. N-1</code>, chọn ngẫu nhiên <code>r &isin; [0, i]</code> (hoặc <code>[i, N-1]</code>) rồi đổi chỗ <code>a[i] &harr; a[r]</code>. <em>(Bẫy: chọn <code>r &isin; [0, N-1]</code> trên toàn mảng sẽ KHÔNG đều!)</em> Vai trò: đảo trước khi chạy Quicksort để triệt tiêu trường hợp xấu nhất đã sort/ngược!</li>
+              <li><strong>Quickselect (Tìm phần tử nhỏ thứ <code>k</code>):</strong> Gọi <code>j = partition(a, lo, hi)</code>; chỉ đi tiếp vào 1 nửa chứa <code>k</code> (<code>j &gt; k</code> sang trái, <code>j &lt; k</code> sang phải) &rArr; Thời gian trung bình <strong><code>O(N)</code></strong> (tệ nhất <code>O(N<sup>2</sup>)</code>, bộ nhớ <code>O(1)</code> nếu dùng vòng <code>while</code>).</li>
+            </ul>
+          </div>
+          <div class="callout callout-essay" style="margin:0;">
+            <div class="callout-title">✍️ Mẫu viết Vết chạy (Trace) các thuật toán Sort khi đi thi</div>
+            <ul style="margin:0; padding-left:1.1rem; font-size:0.88rem;">
+              <li><strong>Selection / Insertion:</strong> Viết mỗi hàng tương ứng 1 lượt <code>i</code>, gạch chân cặp vừa đổi chỗ / các phần tử bị dịch.</li>
+              <li><strong>Mergesort:</strong> Vẽ cây chia-trộn <code>merge(lo, mid, hi)</code> theo thứ tự Top-Down (chia hết nhánh trái trước) hoặc từng lượt kích thước <code>sz = 1, 2, 4</code> nếu là Bottom-Up.</li>
+              <li><strong>Quicksort (Hoare 2 con trỏ <code>i, j</code>):</strong> Chọn pivot <code>a[lo]</code>; <code>i</code> quét phải dừng khi <code>a[i] &ge; pivot</code>; <code>j</code> quét trái dừng khi <code>a[j] &le; pivot</code>; đổi <code>a[i]&harr;a[j]</code>; khi <code>i &ge; j</code> dừng và chốt <code>a[lo]&harr;a[j]</code>.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -273,6 +362,28 @@
               <li><strong>COS226 f25-7 (<code>UniStack</code> O(log n) worst-case, O(n) memory):</strong> Dùng đồng thời: (1) <strong>BST cân bằng / TreeMap</strong> (<code>key: String &rarr; thứ tự đẩy id</code>) để giữ bản ghi hiện tại của chuỗi, hoặc kết hợp <strong>HashMap/BST + Danh sách liên kết đôi</strong>: khi <code>push(s)</code> tra BST thấy <code>s</code> đã có node <code>x</code> thì rút <code>x</code> khỏi DSLK đôi trong <code>O(1)</code> và đẩy <code>s</code> vào đầu DSLK đôi (gắn <code>id++</code>) — hoặc thậm chí dùng 2 BST (1 theo tên String để tra trùng <code>O(lg n)</code>, 1 theo timestamp <code>id</code> để lấy đỉnh mới nhất <code>max()/delMax()</code> trong <code>O(lg n)</code>)!</li>
               <li><strong>COS226 f24-8 (Mảng núi: nửa đầu tăng chặt, nửa sau giảm chặt — tìm <code>x</code> trong <code>O(n)</code> không sửa mảng, hoặc <code>O(lg n)</code>):</strong> Hai con trỏ từ 2 đầu đi vào (dễ nhất trong <code>O(n)</code> không cần đụng thêm cấu trúc, hoặc tìm đỉnh bằng Binary Search rồi Binary Search từng nửa trong <code>O(lg n)</code>!).</li>
               <li><strong>COS226 f24-9 (<code>Tournament</code>: <code>insert</code>, <code>getScore(player)</code>, <code>getLead()</code>):</strong> Dùng <strong>HashMap</strong> (hoặc TreeMap) ánh xạ <code>tên cầu thủ &rarr; điểm</code> (trả về <code>getScore</code> trong <code>O(1)</code>), và giữ 1 biến <strong><code>String leader</code> + <code>int maxScore</code></strong> (hoặc Max-Heap nếu có cập nhật giảm) cập nhật mỗi lần <code>insert</code> → <code>getLead()</code> chạy <strong><code>O(1)</code></strong>!</li>
+            </ul>
+          </div>
+        </article>
+
+        <h3>Tầng 3 · Bài dấu <code>*</code> chọn lọc Tuần 3–7 (Săn điểm 9–10)</h3>
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsarev-ex-star" aria-label="Xong bài sao Nền tảng" />
+              <strong>1.3.10* (Infix &rarr; Postfix), 2.3.9* (Quicksort 2–3 giá trị) &amp; 2.4.15* (Kiểm tra Min-Heap O(N))</strong>
+              <span class="badge badge-warn">Bài * Săn 9–10</span>
+            </div>
+          </div>
+          <div class="ex-body">Dùng Stack chuyển trung tố sang hậu tố; phân tích Quicksort trên mảng chỉ có 2 hoặc 3 giá trị phân biệt; kiểm tra một mảng có phải Min-Heap không trong <code>O(N)</code>.</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-rev-star" data-label-closed="✅ Xem ý tưởng ăn điểm 9–10" data-label-open="Ẩn lời giải">✅ Xem ý tưởng ăn điểm 9–10</button>
+          </div>
+          <div id="sol-rev-star" class="reveal-content">
+            <ul>
+              <li><strong>1.3.10* (Infix &rarr; Postfix bằng 1 Stack toán tử):</strong> Gặp toán hạng &rarr; in thẳng; gặp <code>(</code> &rarr; push; gặp toán tử &rarr; pop các toán tử ở đỉnh stack có độ ưu tiên &ge; nó ra in rồi mới push; gặp <code>)</code> &rarr; pop cho tới <code>(</code>.</li>
+              <li><strong>2.3.9* (Quicksort chuẩn vs 3-way với 2 hoặc 3 giá trị phân biệt):</strong> Quicksort chuẩn 2-way vẫn tách cân bằng được nhờ dừng khi gặp phần tử <code>== pivot</code> (dù chỉ chạy sâu cỡ <code>lg N</code> nếu Hoare chuẩn, nhưng <strong>3-way Partition</strong> giải mảng 2–3 giá trị chỉ trong đúng <strong><code>O(N)</code> tuyến tính</strong>!).</li>
+              <li><strong>2.4.15* (Kiểm tra mảng <code>pq[1..N]</code> có phải Min-Heap trong <code>O(N)</code>):</strong> Chỉ cần 1 vòng lặp kiểm tra từng nút cha <code>k = 1 .. N/2</code> xem <code>pq[k] &le; pq[2k]</code> và (nếu <code>2k+1 &le; N</code>) <code>pq[k] &le; pq[2k+1]</code>. Tốn đúng <code>&le; N</code> phép so sánh!</li>
             </ul>
           </div>
         </article>

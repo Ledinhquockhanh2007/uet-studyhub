@@ -70,6 +70,20 @@
         <div class="hero-eyebrow">Chặng 3/5 (DSA_On_Thi) · Prim + Dijkstra dùng chung đúng 1 bộ khung Min-Heap!</div>
         <h1>Cây Bao Trùm Nhỏ Nhất (Prim/Kruskal) &amp; Dijkstra</h1>
         <p>Theo <code>DSA_On_Thi</code>, MST bạn được chọn 1 trong 2 (Prim hoặc Kruskal) — chọn <strong>Prim</strong> là lợi nhất vì mã giả Lazy Min-Heap của Prim giống 90% <strong>Dijkstra</strong>, học một nhớ hai và không phải đụng Union-Find! Đã cắt bỏ Bellman-Ford &amp; DAG SP.</p>
+        <div class="lo-grid">
+          <div class="lo-item">
+            <strong>LO1 · Cây bao trùm nhỏ nhất (MST)</strong>
+            Hiểu tính chất lát cắt, chạy tay &amp; cài đặt được <strong>Prim</strong> (hoặc Kruskal — chỉ cần thành thạo 1 trong 2).
+          </div>
+          <div class="lo-item">
+            <strong>LO2 · Đường đi ngắn nhất (Dijkstra)</strong>
+            Hiểu điều kiện trọng số không âm, phép <code>relax</code>, chạy tay bảng <code>distTo[] / edgeTo[]</code> và đánh giá <code>O(E log V)</code>.
+          </div>
+          <div class="lo-item">
+            <strong>LO3 · Vận dụng bài toán thực tế</strong>
+            Mô hình hóa đỉnh/cạnh/trọng số và chọn Prim hoặc Dijkstra giải bài toán nối mạng / tìm đường tối ưu.
+          </div>
+        </div>
       </section>
 
       <section id="u1" class="unit-section">
@@ -243,6 +257,38 @@
             <ul>
               <li><strong>4.3.7 (Maximum Spanning Tree):</strong> Đổi dấu toàn bộ trọng số (<code>w &rarr; -w</code>) rồi chạy Prim/Kruskal như bình thường (hoặc trong Kruskal: sort cạnh giảm dần; trong Prim: dùng Max-Heap!).</li>
               <li><strong>4.4.11 (Bộ nhớ danh sách kề có trọng số):</strong> Tuyến tính <strong><code>&Theta;(V + E)</code></strong> (~<code>56 + 40V + 72E</code> bytes cho đồ thị có hướng — mỗi cung lưu đối tượng <code>DirectedEdge</code> gồm <code>v, w, weight</code> và 1 node trong Bag).</li>
+            </ul>
+          </div>
+        </article>
+
+        <h3>Tầng 2 · Ghi chú trình bày Trace <code>tinyEWG / tinyEWD</code> (4.3.6, 4.3.18, 4.4.4, 4.4.13)</h3>
+        <div class="callout callout-essay">
+          <div class="callout-title">✍️ Cách trình bày vết chạy Dijkstra &amp; Prim trên giấy đạt tối đa điểm</div>
+          <ul style="margin:0; padding-left:1.15rem; font-size:0.88rem;">
+            <li>Lập bảng gồm các cột = tên các đỉnh (<code>0..V-1</code> hoặc <code>A..H</code>), mỗi hàng là <strong>1 bước chốt đỉnh nhỏ nhất</strong> từ PQ, ghi rõ cặp <code>distTo / edgeTo</code> được cập nhật (kiểu <code>18 (F)</code> hoặc gạch chân giá trị mới đổi sau khi relax).</li>
+            <li>Cuối bảng nhớ viết thêm 1 dòng kết luận tập cạnh của MST (đủ <code>V - 1</code> cạnh + tổng trọng số) hoặc đường đi + tổng độ dài tới đỉnh đích.</li>
+          </ul>
+        </div>
+
+        <h3>Tầng 3 · Bài dấu <code>*</code> chọn lọc (Săn điểm 9–10 phần Nâng cao)</h3>
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsamst-ex-star" aria-label="Xong bài sao MST Dijkstra" />
+              <strong>4.3.14* (Xóa 1 cạnh khỏi MST O(E)), 4.3.15* (Thêm 1 cạnh O(V)) &amp; 4.4.7*–8* (Đường ngắn thứ 2 &amp; Đường kính)</strong>
+              <span class="badge badge-warn">Bài * Săn 9–10</span>
+            </div>
+          </div>
+          <div class="ex-body">Cập nhật nhanh MST khi bớt/thêm 1 cạnh mà không chạy lại Prim từ đầu; tìm đường ngắn nhất thứ hai (4.4.7*) và đường kính đồ thị có hướng (4.4.8*).</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-mst-star" data-label-closed="✅ Xem ý tưởng ăn điểm 9–10" data-label-open="Ẩn lời giải">✅ Xem ý tưởng ăn điểm 9–10</button>
+          </div>
+          <div id="sol-mst-star" class="reveal-content">
+            <ul>
+              <li><strong>4.3.14* (Xóa 1 cạnh thuộc MST cũ → sửa trong <code>O(E)</code>):</strong> Nếu cạnh xóa không nằm trong MST thì MST giữ nguyên. Nếu nằm trong MST, việc xóa làm cây tách thành 2 thành phần liên thông (đánh dấu 1 bên bằng DFS trong <code>O(V)</code>). Duyệt tất cả <code>E</code> cạnh còn lại: chọn cạnh <strong>nhỏ nhất nối giữa 2 bên</strong> (theo tính chất lát cắt!) để hàn lại → mất <strong><code>O(E)</code></strong>!</li>
+              <li><strong>4.3.15* (Thêm 1 cạnh mới <code>e = (u, v)</code> vào G → sửa MST trong <code>O(V)</code>):</strong> Thêm <code>e</code> vào MST cũ tạo ra <strong>đúng 1 chu trình</strong> duy nhất. Chạy DFS/BFS trên cây MST (có <code>V - 1</code> cạnh nên mất <code>O(V)</code>) tìm đường đi từ <code>u</code> đến <code>v</code>; tìm <strong>cạnh lớn nhất</strong> trên chu trình đó rồi bỏ đi → tổng thời gian <strong><code>O(V)</code></strong>!</li>
+              <li><strong>4.4.7* (Đường đi ngắn nhất thứ 2 từ s tới t):</strong> Khác chút so với MST: chạy Dijkstra tìm đường ngắn nhất <code>P</code>. Để có đường ngắn nhất thứ 2 (khác ít nhất 1 cạnh): hoặc thử lần lượt xóa từng cạnh trên <code>P</code> rồi chạy lại Dijkstra; hoặc cải tiến Dijkstra lưu 2 giá trị tốt nhất <code>dist1[v], dist2[v]</code> cho mỗi đỉnh vào chung 1 Min-Heap!</li>
+              <li><strong>4.4.8* (Đường kính đồ thị trọng số &ge; 0):</strong> Chạy Dijkstra từ lần lượt <code>V</code> đỉnh nguồn <code>s = 0..V-1</code>, lấy giá trị lớn nhất trong tất cả các đường ngắn nhất tìm được → Thời gian <strong><code>O(V &times; E log V)</code></strong>.</li>
             </ul>
           </div>
         </article>

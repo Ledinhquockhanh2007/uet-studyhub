@@ -70,6 +70,16 @@
         <div class="hero-eyebrow">Chặng 1/5 (DSA_On_Thi) · Bám đúng giới hạn: Insert, Search, Xử lý xung đột &amp; Chọn CTDL</div>
         <h1>Bảng Băm (Hash Tables) — Separate Chaining &amp; Linear Probing</h1>
         <p>Đánh đổi <strong>bộ nhớ để lấy tốc độ trung bình <code>O(1)</code></strong> cho <code>get/put</code>, nhưng mất khả năng truy vấn thứ tự (<code>min, max, rank, select</code>). Chỉ cần nắm chắc 2 cơ chế xử lý xung đột, tỷ lệ <code>N/M</code> và bảng so sánh với BST.</p>
+        <div class="lo-grid">
+          <div class="lo-item">
+            <strong>LO1 · Cơ chế xung đột &amp; tỷ lệ N/M</strong>
+            Biết cơ chế hoạt động của <strong>Separate Chaining</strong> và <strong>Linear Probing</strong> cùng tỷ lệ <code>N/M</code> cho hiệu năng tốt.
+          </div>
+          <div class="lo-item">
+            <strong>LO2 · Lựa chọn CTDL cho bài toán ứng dụng</strong>
+            Biết ưu nhược điểm của <strong>Bảng băm</strong> vs <strong>Cây tìm kiếm</strong> để chọn đúng cho bảng tra cứu của bài toán cụ thể.
+          </div>
+        </div>
       </section>
 
       <section id="u1" class="unit-section">
@@ -290,6 +300,52 @@
                 • <em>Cách 1 (HashMap đếm tần suất):</em> Đếm tần suất từng phần tử trong <code>B</code>, trừ đi tần suất trong <code>A</code>, gom các số còn dư &gt; 0 rồi sort kết quả → Thời gian <code>O(N + M + K log K)</code> (nhưng <code>K &le; 100</code> nên gần tuyến tính!).<br/>
                 • <em>Cách 2 (Sorting + 2 con trỏ):</em> Sort cả A và B mất <code>O(N log N + M log M)</code>, rồi quét 2 con trỏ.<br/>
                 • <em>Cách 3 (Counting Sort với biên độ &le; 100):</em> Tìm <code>minB</code>, tạo mảng tần suất kích thước <code>101</code> (chỉ số <code>x - minB</code>) → Thời gian <strong><code>O(N + M)</code></strong>, bộ nhớ phụ <strong><code>O(1)</code></strong>!</li>
+            </ul>
+          </div>
+        </article>
+
+        <h3>Tầng 2 · Các bài thường còn lại (Chắc tay 8+)</h3>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsahash-ex-t2" aria-label="Xong Tầng 2 Tuần 11" />
+              <strong>3.4.9 (<code>delete</code> Separate Chaining), Bài 2a–b (Heap &amp; BST) &amp; Bài 6 (Running Median)</strong>
+            </div>
+          </div>
+          <div class="ex-body">Cài <code>delete(key)</code> cho Separate Chaining (3.4.9); chạy tay Max-Heap &amp; BST cho <code>1, 3, 10, 9, 6, 7, 4, 5, 2, 8</code> (Bài 2); tìm trung vị trực tuyến sau mỗi lần đọc (Bài 6).</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-hash-t2" data-label-closed="✅ Xem lời giải Tầng 2" data-label-open="Ẩn lời giải">✅ Xem lời giải Tầng 2</button>
+          </div>
+          <div id="sol-hash-t2" class="reveal-content">
+            <ul>
+              <li><strong>3.4.9 (<code>delete(key)</code> trong Separate Chaining):</strong> Tính <code>i = hash(key)</code>, nếu <code>st[i].contains(key)</code> thì giảm <code>N--</code> rồi gọi <code>st[i].delete(key)</code> (xóa nút tương ứng trong danh sách liên kết ở bucket <code>i</code>). Nếu <code>M &gt; INIT_CAPACITY &amp;&amp; N &le; 2*M</code> thì <code>resize(M / 2)</code> để giữ hệ số tải <code>~N/M</code>!</li>
+              <li><strong>Bài 2a (Max-Heap):</strong> Chèn <code>1, 3, 10, 9, 6, 7, 4, 5, 2, 8</code> thu heap gốc <code>10</code> (mảng <code>[10, 9, 7, 5, 8, 6, 4, 1, 2, 3]</code>). Gọi <code>delMax</code> 4 lần lấy ra lần lượt <code>10, 9, 8, 7</code>; heap còn 6 phần tử gốc <code>6</code> (mảng <code>[6, 5, 4, 1, 2, 3]</code>).</li>
+              <li><strong>Bài 2b (BST):</strong> Chèn 10 số trên (gốc <code>1</code> lệch phải <code>3 → 10</code>, trái của 10 là <code>9→6→4→2, 6→7, 4→5</code>). Xóa Hibbard <code>3, 5, 7, 9</code> lần lượt bằng <code>min(right)</code> hoặc con còn lại thu cây 6 nút gốc <code>1</code>, phải <code>10</code>, trái <code>10</code> là <code>6</code> (trái <code>4→2</code>, phải <code>8</code>).</li>
+              <li><strong>Bài 6 (Find the Running Median):</strong> Cách gọn &amp; chuẩn nhất (<code>O(N log N)</code>): dùng 2 Priority Queue — <strong>Max-Heap</strong> chứa nửa nhỏ, <strong>Min-Heap</strong> chứa nửa lớn (giữ chênh lệch kích thước <code>&le; 1</code>). Nếu dùng BST/TreeSet như gợi ý đề: ghép <code>(val, idx)</code> để tránh trùng khóa, giữ con trỏ trung vị (hoặc <code>select(N/2)</code> nếu cây lưu <code>size</code>).</li>
+            </ul>
+          </div>
+        </article>
+
+        <h3>Tầng 3 · Bài dấu <code>*</code> chọn lọc (Săn điểm 9–10)</h3>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsahash-ex-star" aria-label="Xong bài sao Hash" />
+              <strong>3.4.13*, 3.4.14* &amp; 3.4.15* · Kịch bản Linear Probing chậm về <code>O(N)</code></strong>
+              <span class="badge badge-warn">Bài * Săn 9–10</span>
+            </div>
+          </div>
+          <div class="ex-body">Phân tích tìm kiếm thành công (3.4.13*), không thành công (3.4.14*) trên 4 kịch bản bảng băm, và số phép so sánh xấu nhất khi chèn N khóa vào Linear Probing tự resize (3.4.15*).</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-hash-star" data-label-closed="✅ Xem giải thích 3.4.13*–15*" data-label-open="Ẩn lời giải">✅ Xem giải thích 3.4.13*–15*</button>
+          </div>
+          <div id="sol-hash-star" class="reveal-content">
+            <ul>
+              <li><strong>3.4.13* (Tìm kiếm thành công tuyến tính <code>&Theta;(N)</code>):</strong> Kịch bản <strong>(a)</strong> (tất cả khóa băm vào cùng 1 chỉ số &rarr; thành 1 cụm dài <code>N</code>, TB thăm <code>(N+1)/2</code>) và <strong>(c)</strong> (chỉ số chẵn vẫn chừa toàn bộ lẻ làm cụm tối đa dài 2? Sai, nếu băm toàn vào số chẵn và mảng đầy tới nửa thì có thể tạo cụm dài liên tiếp hoặc độ dài TB <code>O(1)</code> nếu đều!). Thực tế khi băm đều vào các ô chẵn (d), các ô lẻ luôn trống xen kẽ nên cụm dài tối đa là <strong>2</strong> &rArr; <code>O(1)</code>! Chỉ có <strong>(a)</strong> chắc chắn tuyến tính (kịch bản <em>c</em> tùy cách băm vào ô chẵn, nếu xấu nhất vào cùng 1 ô chẵn thì mới tuyến tính).</li>
+              <li><strong>3.4.14* (Tìm kiếm KHÔNG thành công, probe rơi đều):</strong> Chỉ kịch bản <strong>(a)</strong> mới cho độ dài cụm <code>N</code> nên kỳ vọng phải thăm qua nửa cụm là <strong><code>~N<sup>2</sup> / (2M) = &Theta;(N)</code></strong>; còn (b), (d) không có cụm dài hơn 2 nên chỉ tốn <code>O(1)</code>!</li>
+              <li><strong>3.4.15* (Chèn N khóa Linear Probing xấu nhất):</strong> Nếu mọi khóa băm vào đúng cùng 1 chỉ số, mỗi lần chèn khóa thứ <code>i</code> phải thăm <code>i</code> ô (và mỗi lần resize <code>2<sup>k</sup></code> cũng chèn lại tạo tổng <code>O(k<sup>2</sup>)</code>) &rArr; tổng số phép so sánh xấu nhất là <strong><code>&Theta;(N<sup>2</sup>)</code></strong> (~<code>N<sup>2</sup>/2</code>).</li>
             </ul>
           </div>
         </article>

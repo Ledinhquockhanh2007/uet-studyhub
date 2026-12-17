@@ -70,6 +70,20 @@
         <div class="hero-eyebrow">Chặng 2/5 (DSA_On_Thi) · Đồ thị vô hướng &amp; có hướng (ĐÃ BỎ phần Liên thông mạnh SCC)</div>
         <h1>Biểu Diễn Đồ Thị, DFS, BFS, Chu Trình &amp; Sắp Xếp Tô-pô</h1>
         <p>Tài liệu <code>DSA_On_Thi</code> nhấn mạnh: nắm chắc <strong>3 cách lưu đồ thị</strong> (cần chọn cách nào khi mô hình hóa bài toán ứng dụng!), phân biệt &amp; chạy tay <strong>DFS vs BFS</strong>, đếm thành phần liên thông, tìm chu trình có hướng và xếp Tô-pô.</p>
+        <div class="lo-grid">
+          <div class="lo-item">
+            <strong>LO1 · 3 cách cài đặt đồ thị</strong>
+            So sánh hay/dở (bộ nhớ, thời gian) của Danh sách cạnh, Ma trận kề, Danh sách kề để chọn đúng cho bài toán.
+          </div>
+          <div class="lo-item">
+            <strong>LO2 · DFS, BFS &amp; CC</strong>
+            Hiểu, phân biệt, <strong>chạy tay đúng mẫu chấm thi</strong> và tìm Thành phần liên thông (vô hướng).
+          </div>
+          <div class="lo-item">
+            <strong>LO3 · Chu trình &amp; Tô-pô</strong>
+            Kiểm tra chu trình đồ thị có hướng (<code>onStack[]</code>) và Sắp xếp Tô-pô trên DAG.
+          </div>
+        </div>
       </section>
 
       <section id="u1" class="unit-section">
@@ -156,6 +170,16 @@
         q.enqueue(w)</pre>
             <p style="font-size:0.88rem; margin:0;"><strong>Đặc sản độc quyền của BFS:</strong> Tìm được <strong>đường đi ngắn nhất theo số cạnh</strong> từ nguồn <code>s</code> trên đồ thị không trọng số! (DFS <strong>KHÔNG</strong> làm được việc này).</p>
           </div>
+        </div>
+
+        <div class="callout callout-essay" style="margin-top:0.95rem;">
+          <div class="callout-title">✍️ Mẫu Trình Bày "Lần bước DFS / BFS" Bắt Buộc Phải Thấy Trong Bài Kiểm Tra (Trang 8–9 PDF)</div>
+          <p style="margin:0 0 0.4rem; font-size:0.88rem;">Trong doc <code>4.1. Graphs</code>, khi đi thi vẽ tay DFS/BFS, giáo viên yêu cầu bài làm phải thể hiện rõ đủ <strong>3 thành phần</strong>:</p>
+          <ul style="margin:0; padding-left:1.15rem; font-size:0.88rem;">
+            <li><strong>1) Bảng/Vết theo dõi mảng <code>edgeTo[]</code> (và <code>distTo[]</code> nếu là BFS)</strong> qua từng bước hoặc sau khi kết thúc.</li>
+            <li><strong>2) Thứ tự các đỉnh được thăm:</strong> Ví dụ <code>0, 2, 1, 3, 5, 4</code>.</li>
+            <li><strong>3) Danh sách cạnh của cây duyệt (hoặc vẽ cây <code>edgeTo[]</code>):</strong> Ví dụ <code>0–2, 2–1, 2–3, 3–5, 3–4</code>.</li>
+          </ul>
         </div>
       </section>
 
@@ -254,6 +278,39 @@
               <li><strong>4.1.27 &amp; 4.2.18 (Bộ nhớ danh sách kề <code>V</code> đỉnh, <code>E</code> cạnh):</strong> Tỷ lệ tuyến tính <code>&Theta;(V + E)</code> (~<code>56 + 40V + 128E</code> bytes cho vô hướng và <code>~56 + 40V + 64E</code> bytes cho có hướng trong Java 64-bit).</li>
               <li><strong>4.2.9 (Kiểm tra một dãy đỉnh có phải thứ tự Tô-pô của DAG?):</strong> Tạo mảng <code>pos[v]</code> ghi vị trí của mỗi đỉnh trong dãy (kiểm đủ <code>V</code> đỉnh phân biệt), rồi duyệt mọi cạnh có hướng <code>u &rarr; v</code>: nếu tồn tại cạnh nào có <code>pos[u] &ge; pos[v]</code> thì trả về <code>false</code>; ngược lại <code>true</code>. Độ phức tạp <strong><code>O(V + E)</code></strong>!</li>
               <li><strong>4.2.12 (Transitive Closure của đường đi V đỉnh):</strong> <code>V(V - 1) / 2</code> cạnh (nếu không tính tự khuyên phản xạ) hoặc <code>V(V + 1)/2</code> (nếu tính cả self-loop).</li>
+            </ul>
+          </div>
+        </article>
+
+        <h3>Bộ bài luyện thêm cô gắn trong Doc (Rất nên làm nếu luyện thi Ứng dụng)</h3>
+        <div class="callout callout-def">
+          <div class="callout-title">7 bài Tô-pô &amp; Chu trình từ <code>4.1. Graphs</code> (Ý tưởng lõi để thi viết mã giả)</div>
+          <ul style="margin:0; padding-left:1.15rem; font-size:0.88rem;">
+            <li><strong>Course Schedule (LeetCode 207) &amp; Detect Cycle in Directed Graph (GFG):</strong> Dùng Kahn (đếm số đỉnh lấy ra <code>== V</code>) hoặc DFS 3 trạng thái (<code>0=chưa thăm, 1=onStack, 2=xong</code>).</li>
+            <li><strong>Validate Binary Tree Nodes (LC 1361):</strong> Cây nhị phân hợp lệ khi: có đúng 1 đỉnh gốc <code>inDegree == 0</code>, mọi đỉnh khác <code>inDegree == 1</code>, và DFS/BFS từ gốc đi hết đúng <code>n</code> đỉnh không chu trình.</li>
+            <li><strong>Find Eventual Safe States (LC 802):</strong> Đỉnh an toàn là đỉnh không đi tới được chu trình (hoặc đảo ngược cung rồi chạy Kahn từ các đỉnh <code>outDegree == 0</code>).</li>
+            <li><strong>Longest Cycle in a Graph (LC 2360) &amp; Detect Cycles in 2D Grid (LC 1559):</strong> Duyệt giữ thêm bước <code>step</code> hoặc truyền <code>parent</code> trên lưới tránh quay ngược ô vừa bước tới.</li>
+          </ul>
+        </div>
+
+        <h3>Tầng 3 · Bài dấu <code>*</code> chọn lọc (Săn điểm 9–10)</h3>
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsagraph-ex-star" aria-label="Xong bài sao Đồ thị" />
+              <strong>4.1.10* (Đỉnh xóa không mất liên thông), 4.1.18* (Chu vi / Girth) &amp; 4.2.10* (Thứ tự Tô-pô)</strong>
+              <span class="badge badge-warn">Bài * Săn 9–10</span>
+            </div>
+          </div>
+          <div class="ex-body">Tìm đỉnh an toàn để xóa trong đồ thị liên thông; tìm độ dài chu trình ngắn nhất (Girth); hỏi mọi thứ tự Tô-pô đều tìm được bằng DFS hay không?</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-graph-star" data-label-closed="✅ Xem ý tưởng ăn điểm 9–10" data-label-open="Ẩn lời giải">✅ Xem ý tưởng ăn điểm 9–10</button>
+          </div>
+          <div id="sol-graph-star" class="reveal-content">
+            <ul>
+              <li><strong>4.1.10*:</strong> Mọi đồ thị liên thông (có <code>&ge; 2</code> đỉnh) luôn có ít nhất 1 đỉnh mà mọi đỉnh kề đều đã được thăm trước khi nó kết thúc (chính là <strong>lá của cây DFS</strong>!). Xóa lá cây khung không làm đứt liên thông &rArr; chạy DFS trả về đỉnh hoàn tất đầu tiên!</li>
+              <li><strong>4.1.18* (Girth — Chu vi đồ thị):</strong> Chạy BFS từ <em>mỗi đỉnh</em> <code>s</code>. Nếu gặp cạnh <code>v–w</code> với <code>w != edgeTo[v]</code> và <code>w</code> đã thăm thì chu trình ngắn nhất qua <code>s</code> dài <code>distTo[v] + distTo[w] + 1</code>. Lấy min trên mọi <code>s</code> → Thời gian <strong><code>O(V(V + E))</code></strong>!</li>
+              <li><strong>4.2.10*:</strong> <strong>KHÔNG</strong> phải thứ tự Tô-pô nào cũng là kết quả của DFS Reverse Postorder? Khoan, cẩn thận! Thực tế với DAG bất kỳ <code>T = [v<sub>0</sub>, v<sub>1</sub>, ..., v<sub>V-1</sub>]</code>, nếu chạy vòng lặp ngoài của DFS theo đúng thứ tự ngược <code>v<sub>V-1</sub>, ..., v<sub>0</sub></code> thì <code>postorder</code> chính là <code>v<sub>V-1</sub>, ..., v<sub>0</sub></code> nên Reverse Postorder ra ĐÚNG <code>T</code>! Tức là <strong>MỌI thứ tự Tô-pô ĐỀU tìm được bằng DFS</strong> nếu chọn thứ tự duyệt đỉnh phù hợp!</li>
             </ul>
           </div>
         </article>
