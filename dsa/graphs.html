@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSA Chặng 2: Đồ thị (Biểu diễn, DFS, BFS, Chu trình, Tô-pô) | UET StudyHub</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="StudyHub" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="../assets/icon-192.png" />
+</head>
+<body class="theme-dsa">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="brand-link" href="../index.html">
+          <span class="brand-mark">DSA</span>
+          <span>Chặng 2 · Đồ Thị (Tuần 12–13)</span>
+        </a>
+        <div class="breadcrumb">
+          <span>›</span><a href="index.html">Lộ trình DSA</a>
+          <span>›</span><span>Đồ thị</span>
+        </div>
+      </div>
+      <nav class="top-nav">
+        <span class="progress-pill" data-progress-prefix="dsagraph-u" data-progress-total="4">
+          Đồ thị: <strong data-progress-text>0/4 (0%)</strong>
+        </span>
+        <a class="nav-pill" href="hash.html">← Chặng 1</a>
+        <a class="nav-pill" href="mst-dijkstra.html">Chặng 3 →</a>
+        <button class="btn-icon" data-theme-toggle type="button" aria-label="Đổi giao diện Sáng/Tối">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="lesson-shell">
+    <aside class="sidebar">
+      <div class="sidebar-title">Mục lục Chặng 2 (Bỏ SCC!)</div>
+      <ul class="toc-list">
+        <li class="toc-item active">
+          <input type="checkbox" class="toc-check" data-done-id="dsagraph-u1" aria-label="Xong Unit 1" />
+          <a href="#u1">1. 3 Cách Biểu Diễn Đồ Thị (So sánh hay/dở)</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="dsagraph-u2" aria-label="Xong Unit 2" />
+          <a href="#u2">2. DFS vs BFS &amp; Thành phần liên thông (CC)</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="dsagraph-u3" aria-label="Xong Unit 3" />
+          <a href="#u3">3. Đồ thị có hướng: Kiểm tra Chu trình &amp; Tô-pô</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="dsagraph-u4" aria-label="Xong Unit 4" />
+          <a href="#u4">4. Xưởng Duyệt Đồ Thị, Bẫy &amp; Đáp án BT 4.1–4.2</a>
+        </li>
+      </ul>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-title">Tài liệu gốc Tuần 12–13</div>
+      <div style="display:flex; flex-direction:column; gap:0.4rem;">
+        <a class="btn btn-sm" href="#local-doc" data-local-doc="DSA/BaiTapTuan12_13_14_15.pdf">📄 BT T12–15 (tr.1–11)</a>
+        <a class="btn btn-sm" href="#local-doc" data-local-doc="DSA/Cấu trúc dữ liệu giải thuật - Bài giảng  (1).docx">📘 Bài giảng (Đồ thị)</a>
+      </div>
+    </aside>
+
+    <main class="lesson-main">
+      <section class="hero">
+        <div class="hero-eyebrow">Chặng 2/5 (DSA_On_Thi) · Đồ thị vô hướng &amp; có hướng (ĐÃ BỎ phần Liên thông mạnh SCC)</div>
+        <h1>Biểu Diễn Đồ Thị, DFS, BFS, Chu Trình &amp; Sắp Xếp Tô-pô</h1>
+        <p>Tài liệu <code>DSA_On_Thi</code> nhấn mạnh: nắm chắc <strong>3 cách lưu đồ thị</strong> (cần chọn cách nào khi mô hình hóa bài toán ứng dụng!), phân biệt &amp; chạy tay <strong>DFS vs BFS</strong>, đếm thành phần liên thông, tìm chu trình có hướng và xếp Tô-pô.</p>
+      </section>
+
+      <section id="u1" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 1 · Câu mở đầu mọi bài toán ứng dụng</div>
+            <h2>So Sánh 3 Cách Biểu Diễn Đồ Thị (V đỉnh, E cạnh)</h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="dsagraph-u1">○ Đánh dấu đã xong</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cách biểu diễn</th>
+                <th>Bộ nhớ</th>
+                <th>Thêm cạnh <code>v-w</code></th>
+                <th>Kiểm tra có cạnh <code>v-w</code>?</th>
+                <th>Duyệt đỉnh kề <code>adj(v)</code></th>
+                <th>Khi nào nên dùng?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Danh sách cạnh (Edge list)</strong></td>
+                <td><code>O(E)</code></td>
+                <td><code>O(1)</code></td>
+                <td><code>O(E)</code></td>
+                <td><code>O(E)</code> (quét lại hết!)</td>
+                <td>Chỉ hợp thuật toán sắp xếp toàn bộ cạnh như <strong>Kruskal</strong>. Không dùng cho DFS/BFS!</td>
+              </tr>
+              <tr>
+                <td><strong>2. Ma trận kề (Adjacency Matrix)</strong></td>
+                <td><code>O(V<sup>2</sup>)</code></td>
+                <td><code>O(1)</code></td>
+                <td><strong><code>O(1)</code></strong></td>
+                <td><code>O(V)</code> (quét cả hàng!)</td>
+                <td>Đồ thị <strong>dày cạnh (dense)</strong> (<code>E &approx; V<sup>2</sup></code>) hoặc cần hỏi nhanh <code>hasEdge(v, w)</code> liên tục.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Danh sách kề (Adjacency List)</strong></td>
+                <td><strong><code>O(V + E)</code></strong></td>
+                <td><code>O(1)</code></td>
+                <td><code>O(deg(v))</code></td>
+                <td><strong><code>O(deg(v))</code></strong></td>
+                <td><strong>Mặc định tốt nhất</strong> cho đồ thị thưa thực tế; giúp DFS/BFS chạy <code>O(V + E)</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="u2" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 2 · DFS, BFS &amp; Thành phần liên thông</div>
+            <h2>Phân biệt DFS vs BFS &amp; Mã Giả Chuẩn Đi Thi</h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="dsagraph-u2">○ Đánh dấu đã xong</button>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3>DFS (Đệ quy / Stack) — Đi sâu hết nhánh</h3>
+<pre>DFS(G, v):
+  marked[v] &larr; true
+  for each w in G.adj(v):
+    if not marked[w]:
+      edgeTo[w] &larr; v
+      DFS(G, w)</pre>
+            <p style="font-size:0.88rem; margin:0;"><strong>Thành phần liên thông (CC):</strong> Vòng lặp <code>v = 0..V-1</code>: nếu <code>!marked[v]</code> thì tăng <code>count++</code> và gọi <code>DFS(G, v)</code> gán <code>id[u] = count</code> cho mọi đỉnh tới được.</p>
+          </div>
+          <div>
+            <h3>BFS (Queue FIFO) — Loang từng lớp</h3>
+<pre>BFS(G, s):
+  Queue q &larr; [s]; marked[s] &larr; true; distTo[s] &larr; 0
+  while q not empty:
+    v &larr; q.dequeue()
+    for each w in G.adj(v):
+      if not marked[w]:
+        marked[w] &larr; true
+        edgeTo[w] &larr; v; distTo[w] &larr; distTo[v] + 1
+        q.enqueue(w)</pre>
+            <p style="font-size:0.88rem; margin:0;"><strong>Đặc sản độc quyền của BFS:</strong> Tìm được <strong>đường đi ngắn nhất theo số cạnh</strong> từ nguồn <code>s</code> trên đồ thị không trọng số! (DFS <strong>KHÔNG</strong> làm được việc này).</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="u3" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 3 · Đồ thị có hướng (Digraph &amp; DAG)</div>
+            <h2>Kiểm tra Chu trình Có hướng &amp; Sắp xếp Tô-pô</h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="dsagraph-u3">○ Đánh dấu đã xong</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="callout callout-trap" style="margin:0;">
+            <div class="callout-title">1. Kiểm tra chu trình có hướng (BẮT BUỘC có <code>onStack[]</code>!)</div>
+            <p style="font-size:0.88rem;">Không thể chỉ kiểm tra <code>marked[w] == true</code> như đồ thị vô hướng (vì <code>0→1→2</code> và <code>0→2</code> chạm lại đỉnh 2 đã thăm nhưng KHÔNG phải chu trình!). Phải dùng mảng <code>onStack[]</code> (các đỉnh đang nằm trên đường đệ quy hiện tại): hễ gặp cung <code>v → w</code> mà <code>onStack[w] == true</code> thì <strong>có chu trình</strong>; trước khi thoát hàm <code>dfs(v)</code> phải gán <code>onStack[v] = false</code>.</p>
+          </div>
+          <div class="callout callout-formula" style="margin:0;">
+            <div class="callout-title">2. Sắp xếp Tô-pô (Chỉ tồn tại khi là DAG — không chu trình!)</div>
+            <ul style="margin:0; padding-left:1.1rem; font-size:0.88rem;">
+              <li><strong>Cách 1 (DFS Reverse Postorder):</strong> Chạy DFS trên toàn đồ thị; khi duyệt xong tất cả đỉnh kề của <code>v</code> mới đẩy <code>v</code> vào <code>Stack</code> (<code>postorder</code>), rồi pop ra theo thứ tự đảo ngược!</li>
+              <li><strong>Cách 2 (Kahn — Queue bậc vào = 0):</strong> Dễ làm tay khi thi! Tính <code>inDegree[v]</code>, đẩy các đỉnh bậc vào <code>= 0</code> vào Queue → lấy ra lần lượt và giảm bậc vào của các đỉnh kề đi 1. (Nếu đếm ra chưa đủ <code>V</code> đỉnh ⇒ có chu trình!).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="u4" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 4 · Xưởng Đồ Thị + Bài tập 4.1–4.2 cốt lõi</div>
+            <h2>Xưởng Duyệt Đồ Thị, Bẫy &amp; Lời Giải Chuẩn</h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="dsagraph-u4">○ Đánh dấu đã xong</button>
+        </div>
+
+        <div id="graphWorkbench" class="tree-workbench">
+          <div class="sim-header">
+            <div class="sim-title">🕸️ Xưởng Chạy Tay DFS, BFS, CC, Chu trình &amp; Tô-pô</div>
+          </div>
+          <div id="gwPresets" class="preset-row"></div>
+          <div class="grid-3" style="margin-bottom:0.65rem;">
+            <div>
+              <label for="gwV" style="font-size:0.8rem; font-weight:700;">Số đỉnh V (0..V-1):</label>
+              <input id="gwV" class="tree-input" type="number" value="6" min="2" max="12" style="width:100%;" />
+            </div>
+            <div>
+              <label for="gwStart" style="font-size:0.8rem; font-weight:700;">Đỉnh bắt đầu:</label>
+              <input id="gwStart" class="tree-input" type="number" value="0" min="0" max="11" style="width:100%;" />
+            </div>
+            <div style="display:flex; align-items:flex-end; padding-bottom:0.35rem;">
+              <label style="font-size:0.86rem; font-weight:600; cursor:pointer;">
+                <input id="gwDir" type="checkbox" /> Đồ thị CÓ HƯỚNG
+              </label>
+            </div>
+          </div>
+          <div class="tree-toolbar">
+            <input id="gwEdges" class="tree-input" type="text" value="0-2 0-1 0-5 1-2 2-3 2-4 3-4 3-5" aria-label="Danh sách cạnh" />
+            <button type="button" id="gwRunBtn" class="btn btn-primary btn-sm">Chạy thuật toán</button>
+          </div>
+          <div id="gwSvg" class="svg-inline-wrap"></div>
+          <div id="gwOut" class="callout callout-def" style="margin-top:0.65rem;"></div>
+        </div>
+
+        <div class="flip-grid">
+          <div class="flip-card">
+            <div class="flip-claim">Bẫy 1 (4.1.12): "Trên cây BFS gốc s, khoảng cách ngắn nhất từ đỉnh v tới w bằng hiệu <code>|distTo[v] - distTo[w]|</code>?"</div>
+            <button type="button" class="btn btn-sm" data-flip-btn>Lật xem lỗi sai &amp; cách sửa</button>
+            <div class="flip-answer"><strong>SAI!</strong> Nó chỉ cho biết mỗi đỉnh cách gốc bao nhiêu bước; thực tế với mọi cạnh <code>(v,w)</code> trong đồ thị vô hướng thì <code>|distTo[v] - distTo[w]| &le; 1</code>, còn 2 nút bất kỳ không phải gốc có thể cách nhau xa hơn qua tổ tiên chung gần nhất (<code>&le; distTo[v] + distTo[w]</code>).</div>
+          </div>
+          <div class="flip-card">
+            <div class="flip-claim">Bẫy 2: "Thứ tự Tô-pô của một DAG là duy nhất, chỉ cần in <code>DFS preorder</code> là ra."</div>
+            <button type="button" class="btn btn-sm" data-flip-btn>Lật xem lỗi sai &amp; cách sửa</button>
+            <div class="flip-answer"><strong>SAI KÉP!</strong> (1) Một DAG có thể có <strong>nhiều</strong> thứ tự Tô-pô khác nhau; (2) Phải lấy <strong>Reverse Postorder</strong> (đảo ngược thứ tự kết thúc), KHÔNG phải Preorder! (VD <code>0→1</code>, <code>2→1</code> nếu đi từ 0 vào 1 trước thì Preorder in 1 trước 2 là sai!).</div>
+          </div>
+        </div>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsagraph-ex-1" aria-label="Xong Bài 1-2 và 4.1-4.2" />
+              <strong>Tổng hợp Đáp án Bài 1–2 (Grid / ShortestReach) &amp; 4.1.1, 4.1.27, 4.2.1, 4.2.9, 4.2.12, 4.2.18</strong>
+              <span class="badge badge-danger">Core</span>
+            </div>
+          </div>
+          <div class="ex-body">Gồm bài ứng dụng DFS tìm vùng lớn nhất 8 hướng, BFS độ dài 6, số cạnh min/max của đồ thị và hàm kiểm tra thứ tự Tô-pô hợp lệ trong <code>O(V + E)</code>.</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-graph-core" data-label-closed="✅ Xem trọn bộ đáp án" data-label-open="Ẩn đáp án">✅ Xem trọn bộ đáp án</button>
+          </div>
+          <div id="sol-graph-core" class="reveal-content">
+            <ul>
+              <li><strong>Bài 1 (Connected Cells in a Grid):</strong> Mỗi ô <code>grid[r][c] == 1</code> là đỉnh, cạnh nối tới tối đa 8 ô xung quanh. Gọi <code>count_connected(r, c)</code> đánh dấu <code>visited[r][c] = true</code> rồi trả về <code>1 + tổng 8 ô lân cận hợp lệ == 1 chưa thăm</code>; lấy max trên toàn bảng (<code>O(R&times;C)</code>).</li>
+              <li><strong>Bài 2 (BFS Shortest Reach):</strong> Dùng BFS thường với mảng <code>dist[] = -1</code>; <code>dist[start] = 0</code>; mỗi lần mở rộng đỉnh <code>w</code> từ <code>v</code> gán <code>dist[w] = dist[v] + 6</code>.</li>
+              <li><strong>4.1.1 (Vô hướng không cạnh song song/tự khuyên):</strong> Max = <code>V(V - 1)/2</code>; Min không có đỉnh cô lập (mọi đỉnh bậc &ge; 1) = <code>&lceil;V / 2&rceil;</code> cạnh.</li>
+              <li><strong>4.2.1 (Có hướng không cạnh song song/tự khuyên):</strong> Max = <code>V(V - 1)</code>; Min không có đỉnh nào cô lập hoàn toàn = <code>&lceil;V / 2&rceil;</code> (nối từng cặp 2 đỉnh qua lại, hoặc vòng chu trình cần <code>V</code> cạnh nếu yêu cầu vừa có in-degree vừa có out-degree).</li>
+              <li><strong>4.1.27 &amp; 4.2.18 (Bộ nhớ danh sách kề <code>V</code> đỉnh, <code>E</code> cạnh):</strong> Tỷ lệ tuyến tính <code>&Theta;(V + E)</code> (~<code>56 + 40V + 128E</code> bytes cho vô hướng và <code>~56 + 40V + 64E</code> bytes cho có hướng trong Java 64-bit).</li>
+              <li><strong>4.2.9 (Kiểm tra một dãy đỉnh có phải thứ tự Tô-pô của DAG?):</strong> Tạo mảng <code>pos[v]</code> ghi vị trí của mỗi đỉnh trong dãy (kiểm đủ <code>V</code> đỉnh phân biệt), rồi duyệt mọi cạnh có hướng <code>u &rarr; v</code>: nếu tồn tại cạnh nào có <code>pos[u] &ge; pos[v]</code> thì trả về <code>false</code>; ngược lại <code>true</code>. Độ phức tạp <strong><code>O(V + E)</code></strong>!</li>
+              <li><strong>4.2.12 (Transitive Closure của đường đi V đỉnh):</strong> <code>V(V - 1) / 2</code> cạnh (nếu không tính tự khuyên phản xạ) hoặc <code>V(V + 1)/2</code> (nếu tính cả self-loop).</li>
+            </ul>
+          </div>
+        </article>
+
+        <div style="display:flex; justify-content:space-between; gap:0.75rem; flex-wrap:wrap; margin-top:1.5rem;">
+          <a class="btn" href="hash.html">← Chặng 1: Bảng Băm</a>
+          <a class="btn btn-primary" href="mst-dijkstra.html">Sang Chặng 3: MST (Prim) &amp; Dijkstra →</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script src="dsa-exam-engine.js"></script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSA Chặng 1: Bảng Băm (Hash Table) | UET StudyHub</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="StudyHub" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="../assets/icon-192.png" />
+</head>
+<body class="theme-dsa">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="brand-link" href="../index.html">
+          <span class="brand-mark">DSA</span>
+          <span>Chặng 1 · Bảng Băm (Tuần 11)</span>
+        </a>
+        <div class="breadcrumb">
+          <span>›</span><a href="index.html">Lộ trình DSA</a>
+          <span>›</span><span>Bảng Băm</span>
+        </div>
+      </div>
+      <nav class="top-nav">
+        <span class="progress-pill" data-progress-prefix="dsahash-u" data-progress-total="4">
+          Bảng băm: <strong data-progress-text>0/4 (0%)</strong>
+        </span>
+        <a class="nav-pill" href="index.html">Lộ trình</a>
+        <a class="nav-pill" href="graphs.html">Chặng 2: Đồ thị →</a>
+        <button class="btn-icon" data-theme-toggle type="button" aria-label="Đổi giao diện Sáng/Tối">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="lesson-shell">
+    <aside class="sidebar">
+      <div class="sidebar-title">Mục lục Chặng 1 (Hash Table)</div>
+      <ul class="toc-list">
+        <li class="toc-item active">
+          <input type="checkbox" class="toc-check" data-done-id="dsahash-u1" aria-label="Xong Unit 1" />
+          <a href="#u1">1. Hàm băm, Băm đồng dư &amp; Quy tắc <code>hashCode()</code></a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="dsahash-u2" aria-label="Xong Unit 2" />
+          <a href="#u2">2. Separate Chaining vs Linear Probing &amp; So với BST</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="dsahash-u3" aria-label="Xong Unit 3" />
+          <a href="#u3">3. Xưởng Bảng Băm &amp; 4 Thẻ Bẫy Sổ Sao Đỏ</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="dsahash-u4" aria-label="Xong Unit 4" />
+          <a href="#u4">4. Bài Tập Core &amp; Đáp Án Thật (COS226, Bài 3–5, 3.4.x)</a>
+        </li>
+      </ul>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-title">Tài liệu gốc Tuần 11</div>
+      <div style="display:flex; flex-direction:column; gap:0.4rem;">
+        <a class="btn btn-sm" href="#local-doc" data-local-doc="DSA/BaiTapTuan9_10_11.pdf">📄 BaiTapTuan9_10_11.pdf (tr.15–23)</a>
+        <a class="btn btn-sm" href="#local-doc" data-local-doc="DSA/Cấu trúc dữ liệu giải thuật - Bài giảng  (1).docx">📘 Bài giảng (mục Bảng băm)</a>
+      </div>
+    </aside>
+
+    <main class="lesson-main">
+      <section class="hero">
+        <div class="hero-eyebrow">Chặng 1/5 (DSA_On_Thi) · Bám đúng giới hạn: Insert, Search, Xử lý xung đột &amp; Chọn CTDL</div>
+        <h1>Bảng Băm (Hash Tables) — Separate Chaining &amp; Linear Probing</h1>
+        <p>Đánh đổi <strong>bộ nhớ để lấy tốc độ trung bình <code>O(1)</code></strong> cho <code>get/put</code>, nhưng mất khả năng truy vấn thứ tự (<code>min, max, rank, select</code>). Chỉ cần nắm chắc 2 cơ chế xử lý xung đột, tỷ lệ <code>N/M</code> và bảng so sánh với BST.</p>
+      </section>
+
+      <section id="u1" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 1 · Hàm băm &amp; Quy ước Java</div>
+            <h2>Băm Đồng Dư <code>(hashCode &amp; 0x7fffffff) % M</code></h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="dsahash-u1">○ Đánh dấu đã xong</button>
+        </div>
+
+        <ul>
+          <li><strong>Ý tưởng:</strong> Biến khóa bất kỳ thành chỉ số mảng <code>0 .. M-1</code>. Hai khóa khác nhau rơi vào cùng chỉ số gọi là <strong>xung đột (collision)</strong>.</li>
+          <li><strong>Quy tắc vàng của <code>hashCode()</code>:</strong> Bắt buộc nếu <code>x.equals(y)</code> là <code>true</code> thì <code>x.hashCode() == y.hashCode()</code>. (Nếu không thỏa, đi tìm khóa giống hệt sẽ rơi sai ngăn và báo không thấy!). Ngược lại hai khóa khác nhau hoàn toàn có thể trùng <code>hashCode()</code>.</li>
+          <li><strong>Chuyển từ <code>hashCode()</code> sang chỉ số mảng <code>0..M-1</code>:</strong><br/>
+          <code>hash(key) = (key.hashCode() &amp; 0x7fffffff) % M</code> (xóa bit dấu trước khi chia lấy dư để tránh ra số âm!), với <code>M</code> nên là <strong>số nguyên tố</strong> để phân phối đều.</li>
+        </ul>
+      </section>
+
+      <section id="u2" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 2 · 2 Cơ chế xử lý xung đột (Trọng tâm đề thi)</div>
+            <h2>Separate Chaining vs Linear Probing &amp; Khi nào chọn Hash vs BST?</h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="dsahash-u2">○ Đánh dấu đã xong</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tiêu chí</th>
+                <th>Separate Chaining (Nối kết chuỗi)</th>
+                <th>Linear Probing (Thăm dò tuyến tính — Open Addressing)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cấu trúc lưu trữ</strong></td>
+                <td>Mảng kích thước <code>M</code>, mỗi ô là đầu một <strong>danh sách liên kết</strong> chứa các cặp <code>(key, val)</code> có cùng giá trị băm.</td>
+                <td>Hai mảng song song <code>keys[M]</code> và <code>vals[M]</code> (không dùng danh sách liên kết); khóa nằm trực tiếp trong bảng!</td>
+              </tr>
+              <tr>
+                <td><strong>Khi đụng độ tại ô <code>i</code></strong></td>
+                <td>Duyệt danh sách tại ô <code>i</code>: trùng khóa thì cập nhật, không thì chèn vào đầu danh sách.</td>
+                <td>Thăm dò tuần tự <code>(i + 1) % M</code>, <code>(i + 2) % M</code>... tới khi gặp khóa trùng hoặc ô <code>null</code> thì đặt vào.</td>
+              </tr>
+              <tr>
+                <td><strong>Điều kiện kích thước <code>M</code> &amp; Hệ số tải <code>&alpha; = N/M</code></strong></td>
+                <td>Cho phép <code>N &gt; M</code>! Hiệu năng tối ưu nhất khi <strong><code>N / M</code> cỡ <code>1..5</code></strong> (trung bình mỗi chuỗi dài <code>~N/M</code>, vẫn <code>O(1)</code> nhưng tốn thêm con trỏ Node).</td>
+                <td>Bắt buộc <strong><code>M &gt; N</code></strong>! Phải resize tăng gấp đôi <code>M</code> khi bảng đầy nửa (<strong><code>N/M &le; 1/2</code></strong>) để tránh cụm dài (clustering). Tỷ lệ <code>&alpha; = 1/2</code> chỉ mất ~1.5 (trúng) / ~2.5 (trượt) phép thăm dò!</td>
+              </tr>
+              <tr>
+                <td><strong>Xấu nhất (băm trùng 1 chỗ)</strong></td>
+                <td><code>O(N)</code> (1 chuỗi dài N phần tử).</td>
+                <td><code>O(N)</code> (1 cụm dài liên tiếp N ô).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-formula">
+          <div class="callout-title">Câu hỏi "Chọn Bảng Băm hay BST?" (Luôn có trong đề DSA_On_Thi!)</div>
+          <ul style="margin:0; padding-left:1.15rem; font-size:0.9rem;">
+            <li><strong>Chọn Hash Table khi:</strong> Chỉ cần tra cứu / thêm / kiểm tra tồn tại (<code>get, put, contains</code>) với tốc độ TB <code>O(1)</code> nhanh nhất và có hàm băm tốt cho kiểu dữ liệu (số, chuỗi).</li>
+            <li><strong>Chọn BST (thay vì Hash) khi:</strong> Cần thao tác theo <strong>thứ tự</strong> (<code>min, max, floor, ceiling, rank, select</code>, duyệt tăng dần <code>keys()</code>, tìm theo khoảng <code>range</code>), hoặc cần bộ nhớ gọn hơn (hoặc lo ngại dữ liệu bị tấn công làm xung đột băm rơi về <code>O(N)</code>).</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="u3" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 3 · Thực hành chạy tay &amp; 4 Bẫy Sổ Sao Đỏ</div>
+            <h2>Xưởng Bảng Băm Tương Tác &amp; Thẻ Bẫy Hay Sai</h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="dsahash-u3">○ Đánh dấu đã xong</button>
+        </div>
+
+        <div id="hashWorkbench" class="tree-workbench">
+          <div class="sim-header">
+            <div class="sim-title">🔑 Xưởng Chạy Tay Hash Table (Separate Chaining &amp; Linear Probing)</div>
+          </div>
+          <div id="hwPresets" class="preset-row"></div>
+          <div class="grid-3" style="margin-bottom:0.65rem;">
+            <div>
+              <label for="hwMode" style="font-size:0.8rem; font-weight:700;">Cơ chế:</label>
+              <select id="hwMode" class="tree-input" style="width:100%;">
+                <option value="lp">Linear Probing (Thăm dò tuyến tính)</option>
+                <option value="sc">Separate Chaining (Nối kết chuỗi)</option>
+              </select>
+            </div>
+            <div>
+              <label for="hwFormula" style="font-size:0.8rem; font-weight:700;">Hàm băm:</label>
+              <select id="hwFormula" class="tree-input" style="width:100%;">
+                <option value="mod">k % M (cho số nguyên)</option>
+                <option value="11k">11*k % M (chữ cái A=1..Z=26)</option>
+              </select>
+            </div>
+            <div>
+              <label for="hwM" style="font-size:0.8rem; font-weight:700;">Kích thước M &amp; Resize:</label>
+              <div style="display:flex; gap:0.4rem; align-items:center;">
+                <input id="hwM" class="tree-input" type="number" value="17" min="2" max="64" style="width:76px; flex:0 0 auto;" />
+                <label style="font-size:0.82rem; display:flex; align-items:center; gap:0.25rem; cursor:pointer;">
+                  <input id="hwResize" type="checkbox" /> Nhân đôi khi đầy &ge;50%
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="tree-toolbar">
+            <input id="hwKeys" class="tree-input" type="text" value="3 13 6 7 23 16 33" aria-label="Dãy khóa chèn vào bảng băm" />
+            <button type="button" id="hwRunBtn" class="btn btn-primary btn-sm">Chạy bảng băm</button>
+          </div>
+          <div id="hwOut" style="margin-top:0.75rem;"></div>
+        </div>
+
+        <div class="flip-grid">
+          <div class="flip-card">
+            <div class="flip-claim">Bẫy 1 (Bài 3.4.5): "Hàm <code>public int hashCode() { return 17; }</code> là hàm băm không hợp lệ và làm chương trình chạy sai!"</div>
+            <button type="button" class="btn btn-sm" data-flip-btn>Lật xem lỗi sai &amp; cách sửa</button>
+            <div class="flip-answer"><strong>SAI! Nó VẪN HỢP LỆ</strong> vì mọi <code>x.equals(y)</code> đều có cùng mã băm <code>17 == 17</code>. Nhưng hậu quả là mọi khóa đổ chung vào đúng 1 ngăn → thời gian <code>get/put</code> thoái hóa từ <code>O(1)</code> xuống <strong><code>O(N)</code></strong>!</div>
+          </div>
+          <div class="flip-card">
+            <div class="flip-claim">Bẫy 2: "Xóa khóa ở giữa cụm Linear Probing chỉ cần gán <code>keys[i] = null</code> là xong."</div>
+            <button type="button" class="btn btn-sm" data-flip-btn>Lật xem lỗi sai &amp; cách sửa</button>
+            <div class="flip-answer"><strong>CHẾT NGAY!</strong> Nếu đặt <code>null</code> vào giữa cụm, lần sau tìm các khóa nằm phía sau ô vừa xóa sẽ gặp ô <code>null</code> và dừng sớm báo "Không tìm thấy". Phải dùng kỹ thuật <em>tombstone</em> hoặc <strong>rehash lại toàn bộ các phần tử liền sau tới khi gặp <code>null</code></strong>.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="u4" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 4 · Bài tập lọc chuẩn DSA_On_Thi (Bỏ bài dấu *)</div>
+            <h2>Bài Tập Trọng Tâm Tuần 11 &amp; Lời Giải Đối Chiếu</h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="dsahash-u4">○ Đánh dấu đã xong</button>
+        </div>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsahash-ex-cos" aria-label="Xong COS226 1a" />
+              <strong>COS226 Midterm f25, 1a · Bộ nhớ xấu nhất LinearProbingHashST (64-bit)</strong>
+              <span class="badge badge-danger">Hay thi tính bộ nhớ</span>
+            </div>
+          </div>
+          <div class="ex-body">Tính lượng bộ nhớ xấu nhất (không tính các đối tượng <code>String</code> của client) khi <code>keys[]</code> (<code>int[]</code>) và <code>vals[]</code> (<code>String[]</code>) tăng gấp đôi khi đầy &ge;1/2 và giảm nửa khi &le;1/8, theo mô hình 64-bit.</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-hash-cos" data-label-closed="✅ Xem phép tính chi tiết" data-label-open="Ẩn lời giải">✅ Xem phép tính chi tiết</button>
+          </div>
+          <div id="sol-hash-cos" class="reveal-content">
+            <p>Với số phần tử <code>n</code>, vì giảm một nửa khi <code>&le; 1/8</code> dung lượng, ngay trước khi co lại trong trường hợp <strong>xấu nhất</strong> thì kích thước mảng khai báo có thể lên tới <strong><code>M &approx; 8n</code></strong>:</p>
+            <ul>
+              <li><code>int[] keys</code> độ dài <code>8n</code>: <code>4 &times; 8n = 32n</code> bytes (+24B overhead).</li>
+              <li><code>String[] vals</code> (chứa tham chiếu 8-byte, không tính thân String): <code>8 &times; 8n = 64n</code> bytes (+24B overhead).</li>
+              <li>Tổng bộ nhớ xấu nhất: <code>32n + 64n</code> = <strong><code>~96n</code> bytes</strong> (hoặc <code>~96N</code>).</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsahash-ex-b3" aria-label="Xong Bài 3 Hash" />
+              <strong>Bài 3 (M = 17) · Chạy tay Linear Probing &amp; Separate Chaining (3, 13, 6, 7, 23, 16, 33)</strong>
+              <span class="badge badge-danger">Core</span>
+            </div>
+          </div>
+          <div class="ex-body">Chèn <code>3, 13, 6, 7, 23, 16, 33</code> với <code>M = 17</code>, rồi tìm <code>6, 33, 40</code> theo cả hai cách.</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-hash-b3" data-label-closed="✅ Xem bảng &amp; vết tìm kiếm thật" data-label-open="Ẩn lời giải">✅ Xem bảng &amp; vết tìm kiếm thật</button>
+          </div>
+          <div id="sol-hash-b3" class="reveal-content">
+            <div id="sol-hash-b3-mount"></div>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsahash-ex-341" aria-label="Xong 3.4.1, 3.4.10, 3.4.11" />
+              <strong>3.4.1 (SC M=5), 3.4.10 (LP M=16 &amp; M=10) &amp; 3.4.11 (LP Resize từ M=4)</strong>
+              <span class="badge badge-info">Chạy tay E A S Y Q U T I O N</span>
+            </div>
+          </div>
+          <div class="ex-body">Dùng hàm băm <code>11k % M</code> (với A=1 .. Z=26) cho dãy <code>E A S Y Q U T I O N</code>.</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-hash-sed" data-label-closed="✅ Xem toàn bộ bảng kết quả 3.4.1 / 10 / 11" data-label-open="Ẩn lời giải">✅ Xem toàn bộ bảng kết quả 3.4.1 / 10 / 11</button>
+          </div>
+          <div id="sol-hash-sed" class="reveal-content">
+            <h4>3.4.1 · Separate Chaining (M = 5)</h4>
+            <div id="sol-hash-341-mount"></div>
+            <h4 style="margin-top:0.85rem;">3.4.10 · Linear Probing (M = 16 và M = 10)</h4>
+            <div id="sol-hash-3410-mount"></div>
+            <h4 style="margin-top:0.85rem;">3.4.11 · Linear Probing tự Resize (từ M = 4 → 8 → 16 → 32)</h4>
+            <div id="sol-hash-3411-mount"></div>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsahash-ex-app" aria-label="Xong Bài 4 và 5" />
+              <strong>Bài 4 (Pairs hiệu K) &amp; Bài 5 (Missing Numbers 3 cách) · Dạng Ứng dụng Hash</strong>
+              <span class="badge badge-ok">Rất hợp dạng ứng dụng</span>
+            </div>
+          </div>
+          <div class="ex-body">Đếm số cặp số nguyên có hiệu <code>K</code> trong <code>O(N)</code> (Bài 4), và tìm các phần tử có trong B nhưng thiếu trong A theo 3 cách (Hash / Sort / Counting Sort) kèm phân tích độ phức tạp (Bài 5).</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-hash-app" data-label-closed="✅ Xem ý tưởng &amp; độ phức tạp" data-label-open="Ẩn lời giải">✅ Xem ý tưởng &amp; độ phức tạp</button>
+          </div>
+          <div id="sol-hash-app" class="reveal-content">
+            <ul>
+              <li><strong>Bài 4 (Pairs):</strong> Nạp toàn bộ mảng vào <code>HashSet</code> (<code>O(N)</code>). Duyệt mỗi số <code>x</code>: nếu <code>set.contains(x + K)</code> thì tăng biến đếm. Tổng thời gian <strong><code>O(N)</code></strong> TB, bộ nhớ phụ <strong><code>O(N)</code></strong>.</li>
+              <li><strong>Bài 5 (Missing Numbers):</strong><br/>
+                • <em>Cách 1 (HashMap đếm tần suất):</em> Đếm tần suất từng phần tử trong <code>B</code>, trừ đi tần suất trong <code>A</code>, gom các số còn dư &gt; 0 rồi sort kết quả → Thời gian <code>O(N + M + K log K)</code> (nhưng <code>K &le; 100</code> nên gần tuyến tính!).<br/>
+                • <em>Cách 2 (Sorting + 2 con trỏ):</em> Sort cả A và B mất <code>O(N log N + M log M)</code>, rồi quét 2 con trỏ.<br/>
+                • <em>Cách 3 (Counting Sort với biên độ &le; 100):</em> Tìm <code>minB</code>, tạo mảng tần suất kích thước <code>101</code> (chỉ số <code>x - minB</code>) → Thời gian <strong><code>O(N + M)</code></strong>, bộ nhớ phụ <strong><code>O(1)</code></strong>!</li>
+            </ul>
+          </div>
+        </article>
+
+        <div style="display:flex; justify-content:space-between; gap:0.75rem; flex-wrap:wrap; margin-top:1.5rem;">
+          <a class="btn" href="week-10.html">← Xem lại BST Tuần 10</a>
+          <a class="btn btn-primary" href="graphs.html">Sang Chặng 2: Đồ thị (DFS, BFS, Tô-pô) →</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script src="dsa-exam-engine.js"></script>
+</body>
+</html>

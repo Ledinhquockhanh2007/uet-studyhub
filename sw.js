@@ -1,4 +1,4 @@
-const CACHE_NAME = "uet-studyhub-v2";
+const CACHE_NAME = "uet-studyhub-v3";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -20,6 +20,11 @@ const PRECACHE_URLS = [
   "./dsa/index.html",
   "./dsa/week-10.html",
   "./dsa/week-10.js",
+  "./dsa/dsa-exam-engine.js",
+  "./dsa/hash.html",
+  "./dsa/graphs.html",
+  "./dsa/mst-dijkstra.html",
+  "./dsa/foundations-review.html",
   "./vldc2/index.html",
   "./xstk/index.html",
   "./xstk/handbook.html",

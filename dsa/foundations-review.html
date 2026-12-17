@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSA Chặng 4+5: Ôn Độ phức tạp, Heap, 5 Sort &amp; Bài Toán Ứng Dụng | UET StudyHub</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="StudyHub" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="../assets/icon-192.png" />
+</head>
+<body class="theme-dsa">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="brand-link" href="../index.html">
+          <span class="brand-mark">DSA</span>
+          <span>Chặng 4+5 · Ôn Nền tảng &amp; Ứng dụng</span>
+        </a>
+        <div class="breadcrumb">
+          <span>›</span><a href="index.html">Lộ trình DSA</a>
+          <span>›</span><span>Ôn tổng hợp</span>
+        </div>
+      </div>
+      <nav class="top-nav">
+        <span class="progress-pill" data-progress-prefix="dsarev-u" data-progress-total="4">
+          Tổng ôn: <strong data-progress-text>0/4 (0%)</strong>
+        </span>
+        <a class="nav-pill" href="mst-dijkstra.html">← Chặng 3</a>
+        <a class="nav-pill" href="index.html">Lộ trình DSA</a>
+        <button class="btn-icon" data-theme-toggle type="button" aria-label="Đổi giao diện Sáng/Tối">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="lesson-shell">
+    <aside class="sidebar">
+      <div class="sidebar-title">Mục lục Chặng 4+5</div>
+      <ul class="toc-list">
+        <li class="toc-item active">
+          <input type="checkbox" class="toc-check" data-done-id="dsarev-u1" aria-label="Xong Unit 1" />
+          <a href="#u1">1. Phân tích Độ phức tạp &amp; Bộ nhớ (64-bit)</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="dsarev-u2" aria-label="Xong Unit 2" />
+          <a href="#u2">2. Stack, Queue &amp; Binary Heap (Mảng 1-based)</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="dsarev-u3" aria-label="Xong Unit 3" />
+          <a href="#u3">3. Bảng So Sánh 5 Thuật Toán Sort</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="dsarev-u4" aria-label="Xong Unit 4" />
+          <a href="#u4">4. Khung 4 Bước Giải Ứng Dụng &amp; BT Tổng Hợp (COS226)</a>
+        </li>
+      </ul>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-title">Tài liệu ôn tổng hợp</div>
+      <div style="display:flex; flex-direction:column; gap:0.4rem;">
+        <a class="btn btn-sm" href="#local-doc" data-local-doc="DSA/DSA_On_Thi.docx">📋 DSA_On_Thi.docx</a>
+        <a class="btn btn-sm" href="#local-doc" data-local-doc="DSA/Bài tập ôn tập tổng hợp.docx">📝 Bài tập ôn tập tổng hợp</a>
+        <a class="btn btn-sm" href="https://portal.uet.vnu.edu.vn/courses/6718" target="_blank" rel="noreferrer">🌐 Portal Đề 2022–2024</a>
+      </div>
+    </aside>
+
+    <main class="lesson-main">
+      <section class="hero">
+        <div class="hero-eyebrow">Chặng 4+5 · Kho vũ khí trọn bộ cho Phần Cơ bản (Tuần 2–9) &amp; Phần Nâng cao / Ứng dụng</div>
+        <h1>Đếm Operation, Heap, Bảng Tổng Lực 5 Sort &amp; 4 Bước Giải Bài Toán Ứng Dụng</h1>
+        <p>Tóm gọn chính xác mọi ý trong <code>DSA_On_Thi</code> (đã cắt bỏ Shellsort &amp; Cây cân bằng) và giải mẫu toàn bộ dạng câu Đúng/Sai + Thiết kế cấu trúc dữ liệu COS226 từ <code>Bài tập ôn tập tổng hợp.docx</code>.</p>
+      </section>
+
+      <section id="u1" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 1 · Đếm phép toán &amp; Bộ nhớ</div>
+            <h2>Phân Tích Độ Phức Tạp Thời Gian &amp; Bộ Nhớ</h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="dsarev-u1">○ Đánh dấu đã xong</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="callout callout-def" style="margin:0;">
+            <div class="callout-title">Nhận diện nhanh quy luật vòng lặp → Order of Growth</div>
+            <ul style="margin:0; padding-left:1.1rem; font-size:0.88rem;">
+              <li>Vòng đơn <code>i = 0..N</code>: <strong><code>~N</code> (Tuyến tính)</strong>.</li>
+              <li>2 vòng lồng độc lập hoặc tam giác <code>j = i+1..N</code>: <code>&Sigma; = N(N-1)/2</code> &rArr; <strong><code>~&frac12;N<sup>2</sup></code> (Bậc hai)</strong>.</li>
+              <li>Chia đôi mỗi bước (<code>N /= 2</code>, Binary Search): <strong><code>~lg N</code> (Logarit)</strong>.</li>
+              <li>Vòng ngoài <code>O(N)</code> bọc chia đôi hoặc chia để trị (<code>T(N) = 2T(N/2) + N</code>): <strong><code>~N lg N</code></strong>.</li>
+              <li>Vòng ngoài nhân đôi <code>i = 1, 2, 4...&lt;N</code> bọc vòng trong chạy <code>i</code> lần: <code>1 + 2 + 4 + ... + N</code> = <strong><code>~2N</code> (Tuyến tính!)</strong> — <em>bẫy rất hay ra!</em></li>
+            </ul>
+          </div>
+          <div class="callout callout-formula" style="margin:0;">
+            <div class="callout-title">Mô hình Bộ nhớ Java 64-bit (Dùng tính bài như COS226)</div>
+            <ul style="margin:0; padding-left:1.1rem; font-size:0.88rem;">
+              <li><strong>Kiểu nguyên thủy:</strong> <code>boolean/byte</code> 1B · <code>char/short</code> 2B · <code>int/float</code> 4B · <code>long/double</code> 8B.</li>
+              <li><strong>Mảng <code>N</code> phần tử:</strong> <code>24B</code> + kích thước mỗi phần tử &times; <code>N</code> (VD <code>int[N] ~ 4N</code>, <code>double[N] ~ 8N</code>, <code>String[N]</code> chứa tham chiếu 8B nên <code>~8N</code>).</li>
+              <li><strong>Đối tượng / Node DSLK:</strong> <code>16B</code> header + <code>8B</code> inner class ref + các trường dữ liệu, làm tròn bội số 8B. (Node Stack gồm tham chiếu item + next = <strong>40 bytes/node</strong> &rarr; <code>~40N</code>).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="u2" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 2 · Stack, Queue &amp; Binary Heap</div>
+            <h2>Mảng Tự Co Giãn vs DSLK &amp; Binary Heap (Ưu tiên)</h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="dsarev-u2">○ Đánh dấu đã xong</button>
+        </div>
+
+        <ul>
+          <li><strong>Stack &amp; Queue (Mảng co giãn vs Danh sách liên kết):</strong>
+            <ul>
+              <li><em>Danh sách liên kết:</em> Mọi thao tác <code>push/pop/enqueue/dequeue</code> đều chắc chắn <strong><code>O(1)</code> worst-case</strong>, nhưng tốn bộ nhớ hơn (~<code>40N</code> bytes vì mỗi Node 40B) và kém thân thiện cache CPU.</li>
+              <li><em>Mảng tự co giãn (nhân 2 khi đầy, giảm nửa khi còn <strong>1/4</strong>):</em> Trung bình <strong><code>O(1)</code> amortized</strong> nhưng <strong>worst-case <code>O(N)</code></strong> đúng tại bước copy sang mảng mới! Bộ nhớ luôn chặt <code>8N .. 32N</code> bytes. *(Chú ý: giảm nửa ở <code>1/2</code> sẽ bị thrashing $O(N)$ nếu push-pop liên tiếp tại ranh giới!)*</li>
+            </ul>
+          </li>
+          <li><strong>Binary Heap (Cây nhị phân hoàn chỉnh lưu bằng mảng 1-based <code>pq[1..N]</code>):</strong>
+            <ul>
+              <li>Cha của <code>k</code> ở <code>k/2</code>; Hai con của <code>k</code> ở <code>2k</code> và <code>2k + 1</code>.</li>
+              <li><strong><code>insert</code>:</strong> Thêm vào cuối <code>pq[++N]</code> rồi <strong><code>swim(N)</code></strong> (đổi lên nếu lớn hơn cha) → <strong><code>O(log N)</code></strong> (~<code>&le; 1 + lg N</code> phép so sánh).</li>
+              <li><strong><code>delMax</code>:</strong> Đổi <code>pq[1] &harr; pq[N--]</code> rồi <strong><code>sink(1)</code></strong> (đổi xuống với con lớn hơn) → <strong><code>O(log N)</code></strong> (~<code>&le; 2 lg N</code> phép so sánh).</li>
+              <li><strong>Xây heap từ mảng N phần tử bất kỳ (Bottom-up <code>sink</code> từ <code>N/2</code> về <code>1</code>):</strong> Chỉ tốn <strong><code>O(N)</code></strong> (~<code>2N</code> phép so sánh), KHÔNG phải <code>O(N log N)</code>!</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section id="u3" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 3 · Bảng vàng bắt buộc nhớ từng ô</div>
+            <h2>Bảng Tổng Lực 5 Thuật Toán Sort (Bỏ Shellsort)</h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="dsarev-u3">○ Đánh dấu đã xong</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Thuật toán</th>
+                <th>Best</th>
+                <th>Average</th>
+                <th>Worst</th>
+                <th>Bộ nhớ phụ</th>
+                <th>In-place?</th>
+                <th>Stable?</th>
+                <th>Hành vi với dữ liệu đặc biệt (Trúng đề!)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Selection Sort</strong></td>
+                <td><code>N<sup>2</sup>/2</code></td>
+                <td><code>N<sup>2</sup>/2</code></td>
+                <td><code>N<sup>2</sup>/2</code></td>
+                <td><code>O(1)</code></td>
+                <td>✓ Có</td>
+                <td>❌ Không</td>
+                <td>Luôn đổi ít nhất (<strong>đúng N lần hoán đổi</strong>), bất chấp mảng đã sort vẫn chạy <code>O(N<sup>2</sup>)</code>!</td>
+              </tr>
+              <tr>
+                <td><strong>Insertion Sort</strong></td>
+                <td><strong><code>N - 1</code></strong></td>
+                <td><code>~N<sup>2</sup>/4</code></td>
+                <td><code>~N<sup>2</sup>/2</code></td>
+                <td><code>O(1)</code></td>
+                <td>✓ Có</td>
+                <td><strong>✓ Có</strong></td>
+                <td><strong>Vua mảng gần sắp xếp / ít nghịch thế</strong> (<code>O(N)</code> tuyến tính!); mảng sort ngược chạy <code>N<sup>2</sup>/2</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Mergesort</strong></td>
+                <td><code>&frac12; N lg N</code></td>
+                <td><code>N lg N</code></td>
+                <td><strong><code>N lg N</code></strong></td>
+                <td><strong><code>O(N)</code></strong></td>
+                <td>❌ Không</td>
+                <td><strong>✓ Có</strong></td>
+                <td>Đảm bảo <code>O(N lg N)</code> worst-case + <strong>ổn định</strong>; tốt để sort Danh sách liên kết (dùng <code>O(1)</code> phụ với bottom-up!).</td>
+              </tr>
+              <tr>
+                <td><strong>Quicksort (chuẩn / 3-way)</strong></td>
+                <td><code>N lg N</code></td>
+                <td><code>~1.39 N lg N</code></td>
+                <td><code>N<sup>2</sup>/2</code></td>
+                <td><code>O(lg N)</code> (stack)</td>
+                <td>✓ Có</td>
+                <td>❌ Không</td>
+                <td><strong>Mảng đã sort / sort ngược</strong> mà chọn pivot đầu không shuffle sẽ dính <strong>worst-case <code>O(N<sup>2</sup>)</code></strong>! Với <strong>ít key trùng nhau nhiều</strong>: Quick chuẩn dễ dính <code>O(N<sup>2</sup>)</code> nếu chia lệch → dùng <strong>3-way Quicksort</strong> đạt <code>O(N)</code>!</td>
+              </tr>
+              <tr>
+                <td><strong>Heapsort</strong></td>
+                <td><code>O(N)</code> / <code>N lg N</code></td>
+                <td><code>&le; 2 N lg N</code></td>
+                <td><strong><code>&le; 2 N lg N</code></strong></td>
+                <td><strong><code>O(1)</code></strong></td>
+                <td>✓ Có</td>
+                <td>❌ Không</td>
+                <td>Thuật toán <strong>DUY NHẤT</strong> đạt đồng thời <strong>In-place <code>O(1)</code> + Worst-case <code>O(N lg N)</code></strong> (nhưng thực tế chậm hơn Quick vì cache miss nhiều).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="u4" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 4 · Dạng Bài Toán Ứng Dụng &amp; Ôn tập COS226</div>
+            <h2>Khung 4 Bước Trình Bày &amp; Giải Chọn Lọc BT Tổng Hợp</h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="dsarev-u4">○ Đánh dấu đã xong</button>
+        </div>
+
+        <div class="callout callout-essay">
+          <div class="callout-title">Khung 4 Bước Chấm Điểm Tự Luận "Dạng Bài Toán Ứng Dụng" (Từ DSA_On_Thi)</div>
+          <ol style="margin:0; padding-left:1.2rem; font-size:0.9rem;">
+            <li><strong>Mô hình hóa bài toán:</strong> Đỉnh là gì? Cạnh là gì (nếu đồ thị)? Dùng CTDL nào lưu trữ (VD: danh sách kề, HashMap, Min-Heap)?</li>
+            <li><strong>Ý tưởng thuật toán:</strong> Đúng <strong>1–2 câu ngắn gọn</strong> (tránh viết lan man mất ý chính).</li>
+            <li><strong>Viết mã giả:</strong> Rõ nghĩa, kiểm tra đủ điều kiện biên/rỗng/không tồn tại.</li>
+            <li><strong>Đánh giá độ phức tạp:</strong> Phân loại rõ ràng Thời gian chạy &amp; Bộ nhớ (<code>O(1), O(log N), O(N), O(N log N), O(V+E)...</code>).</li>
+          </ol>
+        </div>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsarev-ex-tf" aria-label="Xong Đúng Sai COS226" />
+              <strong>COS226 Midterm f25 &amp; s25 · Câu hỏi Đúng/Sai (Đã lọc bỏ các ý Cây đỏ đen)</strong>
+              <span class="badge badge-danger">Trúng tủ lý thuyết</span>
+            </div>
+          </div>
+          <div class="ex-body">8 phát biểu Đúng/Sai cực sắc về Mergesort <code>2n</code>, tìm kiếm <code>3n</code>, sort mảng 4 giá trị, Heap độ sâu 2 vs 4, gộp 2 BST, gộp 2 DSLK, mảng co giãn 4x/1/3, và tráo bài RandomizedQueue.</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-rev-tf" data-label-closed="✅ Xem giải thích từng câu" data-label-open="Ẩn đáp án">✅ Xem giải thích từng câu</button>
+          </div>
+          <div id="sol-rev-tf" class="reveal-content">
+            <ul>
+              <li><strong>Mergesort <code>2n</code> luôn dùng <code>~2n lg n</code> phép so sánh (best &amp; worst): SAI</strong> — Best case (mảng đã sort) chỉ bằng một nửa worst case (<code>~n lg n</code>, hoặc tối ưu kiểm tra <code>a[mid] &le; a[mid+1]</code> chỉ mất <code>O(n)</code>!).</li>
+              <li><strong>Tìm 1 key trong mảng đã sort độ dài <code>3n</code> cần <code>&Omega;(lg n)</code> worst-case: ĐÚNG</strong> — Cận dưới cây quyết định là <code>&lceil;lg(3n+1)&rceil; = &Theta;(lg n)</code>.</li>
+              <li><strong>Sort mảng <code>n</code> phần tử chỉ gồm 4 giá trị khác nhau dùng <code>&le; 4n</code> phép so sánh worst-case: ĐÚNG</strong> — Chỉ cần <code>&le; 2</code> phép so sánh mỗi phần tử (kiểu 3-way partition 2 lượt hoặc phân nhánh cây nhị phân trên 4 giá trị &rarr; tối đa <code>2n</code> phép so sánh!).</li>
+              <li><strong>Max-Heap: <code>x</code> ở độ sâu 2, <code>y</code> ở độ sâu 4 &rArr; <code>x &ge; y</code>: SAI</strong> — Chỉ đúng nếu <code>x</code> là tổ tiên của <code>y</code>; hai nhánh khác nhau trong Heap không có quan hệ thứ tự!</li>
+              <li><strong>Gộp 2 BST mỗi cây <code>n</code> khóa phân biệt thành 1 BST dùng <code>&le; 2n</code> phép so sánh: ĐÚNG</strong> — Duyệt <code>inorder</code> hai BST thu 2 mảng tăng (<code>0</code> so sánh) &rarr; trộn 2 mảng (<code>&le; 2n</code> so sánh) &rarr; dựng lại BST cân bằng từ mảng đã sort (<code>0</code> so sánh!).</li>
+              <li><strong>Gộp 2 DSLK đơn đã sort độ dài <code>n</code> thành 1 DSLK sort: <code>&Theta;(n)</code> time, <code>&Theta;(1)</code> extra memory: ĐÚNG</strong> — Chỉ cần đổi con trỏ <code>next</code> nối trực tiếp các node cũ!</li>
+              <li><strong>Mảng <code>double</code> tăng gấp 4 khi đầy, giảm 1/2 khi còn 1/3 dung lượng &rArr; bộ nhớ xấu nhất <code>~24n</code>: ĐÚNG</strong> — Ngay trước khi co lại tại ngưỡng <code>n &le; M/3</code>, ta có <code>M &approx; 3n</code> &rArr; <code>8 bytes &times; 3n = ~24n</code>!</li>
+              <li><strong>Đẩy vào <code>RandomizedQueue</code> rồi lấy ra trộn mảng trong <code>&Theta;(n)</code> worst-case: ĐÚNG</strong> (nếu dùng mảng co giãn không rơi vào bước co giãn ở cuối thì amortized <code>O(n)</code>; tuy nhiên nếu đòi <em>strictly worst-case</em> đúng ở từng bước khi đang full, nhưng với cả quá trình tổng <code>2n</code> phép gọi tổng cộng resize là cấp số nhân <code>1+2+4+...+n ~ 2n</code> nên <strong>tổng thời gian cả chuỗi luôn là <code>&Theta;(n)</code> worst-case!</strong>).</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsarev-ex-design" aria-label="Xong 4 bài thiết kế COS226" />
+              <strong>4 Bài Thiết Kế CTDL/Thuật Toán (f25-6, f25-7 UniStack, f24-8 Núi, f24-9 Tournament)</strong>
+              <span class="badge badge-info">Nâng cao / Ứng dụng</span>
+            </div>
+          </div>
+          <div class="ex-body">Tìm số 1 đầu tiên <code>O(lg n)</code>; thiết kế <code>UniStack</code> <code>O(lg n)</code> mỗi thao tác; tìm trong mảng núi <code>O(n)</code> / <code>O(lg n)</code>; thiết kế <code>Tournament</code> hỗ trợ <code>insert, getScore, getLead</code>.</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-rev-design" data-label-closed="✅ Xem ý tưởng + CTDL chuẩn" data-label-open="Ẩn đáp án">✅ Xem ý tưởng + CTDL chuẩn</button>
+          </div>
+          <div id="sol-rev-design" class="reveal-content">
+            <ul>
+              <li><strong>COS226 f25-6 (Chỉ số số 1 đầu tiên trong mảng 0..0 1..1):</strong> Binary Search chuẩn: <code>lo=0, hi=n-1</code>; hễ <code>a[mid] == 1</code> ghi nhớ <code>ans = mid</code> rồi dịch trái <code>hi = mid - 1</code>; ngược lại <code>lo = mid + 1</code> (<code>O(lg n)</code>).</li>
+              <li><strong>COS226 f25-7 (<code>UniStack</code> O(log n) worst-case, O(n) memory):</strong> Dùng đồng thời: (1) <strong>BST cân bằng / TreeMap</strong> (<code>key: String &rarr; thứ tự đẩy id</code>) để giữ bản ghi hiện tại của chuỗi, hoặc kết hợp <strong>HashMap/BST + Danh sách liên kết đôi</strong>: khi <code>push(s)</code> tra BST thấy <code>s</code> đã có node <code>x</code> thì rút <code>x</code> khỏi DSLK đôi trong <code>O(1)</code> và đẩy <code>s</code> vào đầu DSLK đôi (gắn <code>id++</code>) — hoặc thậm chí dùng 2 BST (1 theo tên String để tra trùng <code>O(lg n)</code>, 1 theo timestamp <code>id</code> để lấy đỉnh mới nhất <code>max()/delMax()</code> trong <code>O(lg n)</code>)!</li>
+              <li><strong>COS226 f24-8 (Mảng núi: nửa đầu tăng chặt, nửa sau giảm chặt — tìm <code>x</code> trong <code>O(n)</code> không sửa mảng, hoặc <code>O(lg n)</code>):</strong> Hai con trỏ từ 2 đầu đi vào (dễ nhất trong <code>O(n)</code> không cần đụng thêm cấu trúc, hoặc tìm đỉnh bằng Binary Search rồi Binary Search từng nửa trong <code>O(lg n)</code>!).</li>
+              <li><strong>COS226 f24-9 (<code>Tournament</code>: <code>insert</code>, <code>getScore(player)</code>, <code>getLead()</code>):</strong> Dùng <strong>HashMap</strong> (hoặc TreeMap) ánh xạ <code>tên cầu thủ &rarr; điểm</code> (trả về <code>getScore</code> trong <code>O(1)</code>), và giữ 1 biến <strong><code>String leader</code> + <code>int maxScore</code></strong> (hoặc Max-Heap nếu có cập nhật giảm) cập nhật mỗi lần <code>insert</code> → <code>getLead()</code> chạy <strong><code>O(1)</code></strong>!</li>
+            </ul>
+          </div>
+        </article>
+
+        <div style="display:flex; justify-content:space-between; gap:0.75rem; flex-wrap:wrap; margin-top:1.5rem;">
+          <a class="btn" href="mst-dijkstra.html">← Chặng 3: Prim &amp; Dijkstra</a>
+          <a class="btn btn-primary" href="index.html">✓ Hoàn thành toàn bộ DSA theo DSA_On_Thi</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

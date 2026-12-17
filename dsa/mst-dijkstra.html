@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSA Chặng 3: MST (Prim) &amp; Đường đi ngắn nhất (Dijkstra) | UET StudyHub</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="StudyHub" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="../assets/icon-192.png" />
+</head>
+<body class="theme-dsa">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="brand-link" href="../index.html">
+          <span class="brand-mark">DSA</span>
+          <span>Chặng 3 · Prim &amp; Dijkstra (Tuần 14–15)</span>
+        </a>
+        <div class="breadcrumb">
+          <span>›</span><a href="index.html">Lộ trình DSA</a>
+          <span>›</span><span>MST &amp; Dijkstra</span>
+        </div>
+      </div>
+      <nav class="top-nav">
+        <span class="progress-pill" data-progress-prefix="dsamst-u" data-progress-total="4">
+          MST/SP: <strong data-progress-text>0/4 (0%)</strong>
+        </span>
+        <a class="nav-pill" href="graphs.html">← Chặng 2</a>
+        <a class="nav-pill" href="foundations-review.html">Chặng 4+5 →</a>
+        <button class="btn-icon" data-theme-toggle type="button" aria-label="Đổi giao diện Sáng/Tối">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="lesson-shell">
+    <aside class="sidebar">
+      <div class="sidebar-title">Mục lục Chặng 3 (Bỏ Bellman-Ford!)</div>
+      <ul class="toc-list">
+        <li class="toc-item active">
+          <input type="checkbox" class="toc-check" data-done-id="dsamst-u1" aria-label="Xong Unit 1" />
+          <a href="#u1">1. Lát cắt, MST Prim (Chính) &amp; Kruskal (Chạy tay)</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="dsamst-u2" aria-label="Xong Unit 2" />
+          <a href="#u2">2. Đường đi ngắn nhất: Dijkstra &amp; Cạnh âm</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="dsamst-u3" aria-label="Xong Unit 3" />
+          <a href="#u3">3. Xưởng MST + Dijkstra (Bài 1 tr.15) &amp; Bẫy</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="dsamst-u4" aria-label="Xong Unit 4" />
+          <a href="#u4">4. Đáp án Chuẩn BT 4.3 &amp; 4.4 (Đã kiểm định)</a>
+        </li>
+      </ul>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-title">Tài liệu gốc Tuần 14–15</div>
+      <div style="display:flex; flex-direction:column; gap:0.4rem;">
+        <a class="btn btn-sm" href="#local-doc" data-local-doc="DSA/BaiTapTuan12_13_14_15.pdf">📄 BT T12–15 (tr.12–27)</a>
+        <a class="btn btn-sm" href="#local-doc" data-local-doc="DSA/Cấu trúc dữ liệu giải thuật - Bài giảng  (1).docx">📘 Bài giảng (MST &amp; Dijkstra)</a>
+      </div>
+    </aside>
+
+    <main class="lesson-main">
+      <section class="hero">
+        <div class="hero-eyebrow">Chặng 3/5 (DSA_On_Thi) · Prim + Dijkstra dùng chung đúng 1 bộ khung Min-Heap!</div>
+        <h1>Cây Bao Trùm Nhỏ Nhất (Prim/Kruskal) &amp; Dijkstra</h1>
+        <p>Theo <code>DSA_On_Thi</code>, MST bạn được chọn 1 trong 2 (Prim hoặc Kruskal) — chọn <strong>Prim</strong> là lợi nhất vì mã giả Lazy Min-Heap của Prim giống 90% <strong>Dijkstra</strong>, học một nhớ hai và không phải đụng Union-Find! Đã cắt bỏ Bellman-Ford &amp; DAG SP.</p>
+      </section>
+
+      <section id="u1" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 1 · Tham lam &amp; Lát cắt</div>
+            <h2>Tính chất Lát cắt, Prim (Vũ khí chính) &amp; Kruskal</h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="dsamst-u1">○ Đánh dấu đã xong</button>
+        </div>
+
+        <div class="callout callout-intuition">
+          <div class="callout-title">Tính chất Lát cắt (Cut Property) — Gốc rễ của cả Prim &amp; Kruskal</div>
+          <p style="margin:0;">Chia tập đỉnh làm 2 phần bất kỳ <code>(A, V \ A)</code>. Trong tất cả các cạnh nối bắc qua hai bờ (crossing edges), cạnh có <strong>trọng số nhỏ nhất</strong> (khi phân biệt) bắt buộc nằm trong MST!</p>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3>Prim (Lazy Min-Heap — Chọn cài đặt &amp; viết mã giả!)</h3>
+<pre>PRIM(G, start):
+  marked[start] &larr; true
+  đẩy mọi cạnh kề từ start vào MinPQ
+  while pq not empty and |mst| &lt; V - 1:
+    e &larr; pq.delMin()   // cạnh v-w nhỏ nhất
+    if marked[v] and marked[w]: continue  // bỏ!
+    thêm e vào mst
+    x &larr; (đỉnh chưa marked trong v, w)
+    marked[x] &larr; true
+    đẩy mọi cạnh (x, y) mà !marked[y] vào pq</pre>
+            <p style="font-size:0.86rem; margin:0;">Độ phức tạp: Thời gian <strong><code>O(E log E)</code></strong> (Eager <code>O(E log V)</code>), Bộ nhớ <code>O(E)</code> (hoặc <code>O(V)</code> với Eager IndexMinPQ).</p>
+          </div>
+          <div>
+            <h3>Kruskal (Dùng chạy tay siêu nhanh trong 30 giây)</h3>
+            <ol style="font-size:0.9rem; margin-top:0.25rem; padding-left:1.15rem;">
+              <li>Liệt kê tất cả cạnh theo trọng số tăng dần.</li>
+              <li>Lần lượt chọn cạnh nhỏ nhất tiếp theo: nếu nó <strong>không tạo chu trình</strong> với các cạnh đã chọn thì nhặt vào MST; nếu tạo chu trình thì bỏ.</li>
+              <li>Dừng ngay khi gom đủ <strong><code>V - 1</code> cạnh</strong>!</li>
+            </ol>
+            <p style="font-size:0.86rem;">Thời gian: <code>O(E log E)</code> (chủ yếu do sort cạnh + kiểm tra chu trình bằng Union-Find).</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="u2" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 2 · Đường đi ngắn nhất từ 1 nguồn (Trọng số &ge; 0)</div>
+            <h2>Thuật Toán Dijkstra (Nhìn giống hệt Prim!)</h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="dsamst-u2">○ Đánh dấu đã xong</button>
+        </div>
+
+        <div class="grid-2">
+          <div>
+<pre>DIJKSTRA(G, s):
+  distTo[0..V-1] &larr; +&infin;; distTo[s] &larr; 0
+  pq.insert((0, s))
+  while pq not empty:
+    (d, u) &larr; pq.delMin()
+    if d &gt; distTo[u]: continue    // bản ghi cũ lỗi thời!
+    for each edge (u &rarr; v, weight w):
+      if distTo[u] + w &lt; distTo[v]:   // RELAX!
+        distTo[v] &larr; distTo[u] + w
+        edgeTo[v] &larr; u
+        pq.insert((distTo[v], v))</pre>
+          </div>
+          <div>
+            <div class="callout callout-def" style="margin:0 0 0.7rem;">
+              <div class="callout-title">So sánh nhanh 1 dòng giữa Prim và Dijkstra</div>
+              <p style="margin:0; font-size:0.88rem;"><strong>Prim</strong> chọn đỉnh gần <em>cả cây MST</em> nhất (xét <code>w(u, v)</code>); <strong>Dijkstra</strong> chọn đỉnh gần <em>đỉnh gốc <code>s</code></em> nhất (xét <code>distTo[u] + w(u, v)</code>)!</p>
+            </div>
+            <div class="callout callout-trap" style="margin:0;">
+              <div class="callout-title">Tại sao Dijkstra CẤM cạnh trọng số âm?</div>
+              <p style="margin:0; font-size:0.88rem;">Vì Dijkstra chốt vĩnh viễn đỉnh có <code>distTo</code> nhỏ nhất ngay khi rút khỏi Heap. Phản ví dụ 3 đỉnh: <code>A→B(2)</code>, <code>A→C(5)</code>, <code>C→B(-10)</code>: Dijkstra chốt <code>B=2</code> trước, sau đó đi qua <code>C</code> thấy đường <code>5 - 10 = -5</code> nhưng đã muộn!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="u3" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 3 · Xưởng Chạy Tay MST &amp; Dijkstra (Nạp sẵn Bài 1 tr.15)</div>
+            <h2>Xưởng Tính Prim, Kruskal, Dijkstra &amp; 3 Thẻ Bẫy Kinh Điển</h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="dsamst-u3">○ Đánh dấu đã xong</button>
+        </div>
+
+        <div id="mstDijkstraWorkbench" class="tree-workbench">
+          <div class="sim-header">
+            <div class="sim-title">🧭 Xưởng Prim, Kruskal &amp; Dijkstra Thật (Mặc định: Bài 1 trang 15 · A..H)</div>
+          </div>
+          <div class="grid-3" style="margin-bottom:0.65rem;">
+            <div>
+              <label for="mwVerts" style="font-size:0.8rem; font-weight:700;">Tập đỉnh:</label>
+              <input id="mwVerts" class="tree-input" type="text" value="A B C D E F G H" style="width:100%;" />
+            </div>
+            <div>
+              <label for="mwStart" style="font-size:0.8rem; font-weight:700;">Đỉnh gốc:</label>
+              <input id="mwStart" class="tree-input" type="text" value="A" style="width:100%;" />
+            </div>
+            <div>
+              <label for="mwTarget" style="font-size:0.8rem; font-weight:700;">Đỉnh đích (Dijkstra):</label>
+              <input id="mwTarget" class="tree-input" type="text" value="H" style="width:100%;" />
+            </div>
+          </div>
+          <div class="tree-toolbar">
+            <input id="mwEdges" class="tree-input" type="text" value="AB7 AC6 AD9 BC2 BE5 BF10 CD12 CG1 DG14 DH20 EF4 EH13 FG3 FH8 GH16" aria-label="Các cạnh có trọng số" />
+            <button type="button" id="mwRunBtn" class="btn btn-primary btn-sm">Tính Prim + Kruskal + Dijkstra</button>
+          </div>
+          <div id="mwOut" style="margin-top:0.75rem;"></div>
+        </div>
+
+        <div class="flip-grid">
+          <div class="flip-card">
+            <div class="flip-claim">Bẫy đối lập (4.3.1 vs 4.4.1): "Cộng thêm hằng số +10 vào TẤT CẢ mọi cạnh thì cả MST lẫn Cây đường đi ngắn nhất đều KHÔNG ĐỔI."</div>
+            <button type="button" class="btn btn-sm" data-flip-btn>Lật xem lỗi sai &amp; cách sửa</button>
+            <div class="flip-answer"><strong>MỘT NỬA SAI!</strong><br/>
+              • <strong>MST (4.3.1 — KHÔNG ĐỔI):</strong> Mọi cây bao trùm đều có đúng <code>V - 1</code> cạnh nên tổng trọng số cây nào cũng tăng thêm đúng <code>(V - 1) &times; 10</code>!<br/>
+              • <strong>Shortest Path (4.4.1 — CÓ THỂ ĐỔI!):</strong> Đường đi nhiều cạnh bị cộng nhiều lần <code>+10</code> hơn! (VD: đường <code>A→B(1)→C(1)</code> tổng = 2, ngắn hơn <code>A→C(5)</code>; cộng +10 thành <code>11+11=22 &gt; 15</code> → đảo chiều chọn!).</div>
+          </div>
+          <div class="flip-card">
+            <div class="flip-claim">Bẫy 2 (4.3.12): "Cạnh nhẹ nhất của mỗi chu trình chắc chắn nằm trong MST, còn cạnh nặng nhất của đồ thị không bao giờ nằm trong MST."</div>
+            <button type="button" class="btn btn-sm" data-flip-btn>Lật xem lỗi sai &amp; cách sửa</button>
+            <div class="flip-answer"><strong>SAI CẢ HAI VẾ!</strong><br/>
+              • Cạnh nặng nhất đồ thị <strong>VẪN NẰM TRONG MST</strong> nếu nó là cầu duy nhất nối 1 đỉnh cô lập ra phần còn lại!<br/>
+              • Cạnh nhẹ nhất của một chu trình vẫn có thể bị loại nếu còn nằm trên một chu trình khác? Khoan: trong 1 đồ thị trọng số phân biệt, cạnh nhỏ nhất toàn đồ thị chắc chắn ở MST, còn cạnh nhỏ nhất 1 chu trình bất kỳ (VD xét chu trình giữa <code>{1, 10, 11}</code> và đỉnh ngoài nối cạnh <code>0.5, 0.6</code>? VD tứ giác <code>A-B(1)-C(2)-D(3)-A(4)</code> + chéo <code>B-D(5)</code>: trong chu trình <code>B-C-D</code> cạnh nhẹ nhất là <code>2</code>, nhưng cạnh <code>1, 3</code> nối ra ngoài nhỏ hơn? Không, cạnh <code>2</code> vẫn được chọn; hãy kiểm <code>A-B(1), B-C(2), C-A(3)</code> và thêm <code>A-D(0.5), B-D(0.6)</code>: chu trình <code>A-B-C</code> có cạnh nhỏ nhất là <code>A-B(1)</code>, nhưng <code>A, B</code> đã nối qua <code>D</code> bằng <code>0.5</code> và <code>0.6</code> nên <code>A-B(1)</code> <strong>KHÔNG thuộc MST</strong>!).</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="u4" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 4 · Bài tập cốt lõi 4.3 &amp; 4.4</div>
+            <h2>Đáp án Bài 1 tr.15 (A..H) &amp; Câu Lý Thuyết Trọng Tâm</h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="dsamst-u4">○ Đánh dấu đã xong</button>
+        </div>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsamst-ex-b1" aria-label="Xong Bài 1 tr.15" />
+              <strong>Bài 1 tr.15 · Đồ thị A..H (15 cạnh): Prim, Kruskal &amp; Dijkstra (A → H)</strong>
+              <span class="badge badge-danger">Bài mẫu chuẩn thi viết!</span>
+            </div>
+          </div>
+          <div class="ex-body">Dựng đồ thị, tìm MST theo Prim &amp; Kruskal, và tìm đường đi ngắn nhất từ A tới H theo Dijkstra.</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-mst-b1" data-label-closed="✅ Xem đồ thị &amp; kết quả thật (Prim = 33, Dijkstra = 18)" data-label-open="Ẩn lời giải">✅ Xem đồ thị &amp; kết quả thật (Prim = 33, Dijkstra = 18)</button>
+          </div>
+          <div id="sol-mst-b1" class="reveal-content">
+            <div id="sol-mst-b1-mount"></div>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="dsamst-ex-lt" aria-label="Xong câu lý thuyết MST và Dijkstra" />
+              <strong>4.3.7 (Max Spanning Tree) &amp; 4.4.11 (Bộ nhớ EdgeWeightedDigraph)</strong>
+              <span class="badge badge-info">Core</span>
+            </div>
+          </div>
+          <div class="ex-body">Cách tìm cây bao trùm lớn nhất và công thức bộ nhớ của đồ thị có trọng số <code>V</code> đỉnh, <code>E</code> cung.</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-mst-lt" data-label-closed="✅ Xem đáp án ngắn" data-label-open="Ẩn đáp án">✅ Xem đáp án ngắn</button>
+          </div>
+          <div id="sol-mst-lt" class="reveal-content">
+            <ul>
+              <li><strong>4.3.7 (Maximum Spanning Tree):</strong> Đổi dấu toàn bộ trọng số (<code>w &rarr; -w</code>) rồi chạy Prim/Kruskal như bình thường (hoặc trong Kruskal: sort cạnh giảm dần; trong Prim: dùng Max-Heap!).</li>
+              <li><strong>4.4.11 (Bộ nhớ danh sách kề có trọng số):</strong> Tuyến tính <strong><code>&Theta;(V + E)</code></strong> (~<code>56 + 40V + 72E</code> bytes cho đồ thị có hướng — mỗi cung lưu đối tượng <code>DirectedEdge</code> gồm <code>v, w, weight</code> và 1 node trong Bag).</li>
+            </ul>
+          </div>
+        </article>
+
+        <div style="display:flex; justify-content:space-between; gap:0.75rem; flex-wrap:wrap; margin-top:1.5rem;">
+          <a class="btn" href="graphs.html">← Chặng 2: Đồ thị</a>
+          <a class="btn btn-primary" href="foundations-review.html">Sang Chặng 4+5: Tổng ôn Sort, Heap &amp; Bài toán Ứng dụng →</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../assets/app.js"></script>
+  <script src="dsa-exam-engine.js"></script>
+</body>
+</html>
