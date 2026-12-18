@@ -95,10 +95,18 @@
             <li><strong>IR3 (Bắc cầu):</strong> <code>{X &rarr; Y, Y &rarr; Z} &#8872; X &rarr; Z</code>. <em>(Chú ý: Giáo trình in nhầm thành X&rarr;Y ở trang 90 — sửa lại thành <code>X&rarr;Z</code>!)</em></li>
             <li><strong>IR4 (Tách):</strong> <code>{X &rarr; YZ} &#8872; X &rarr; Y</code>. · <strong>IR5 (Hợp):</strong> <code>{X &rarr; Y, X &rarr; Z} &#8872; X &rarr; YZ</code>. · <strong>IR6 (Giả bắc cầu):</strong> <code>{X &rarr; Y, WY &rarr; Z} &#8872; WX &rarr; Z</code>.</li>
           </ul>
+        <div class="callout callout-def">
+          <div class="callout-title">Ví dụ giải tay minh họa: Kiểm chứng một quy tắc Armstrong</div>
+          <p style="margin:0; font-size:0.9rem;">Cho <code>{X &rarr; Y, WY &rarr; Z}</code>, chứng minh <code>WX &rarr; Z</code> (IR6 - Giả bắc cầu):<br/>
+          1. Từ <code>X &rarr; Y</code>, dùng IR2 (Gia tăng thêm <code>W</code>): được <code>WX &rarr; WY</code>.<br/>
+          2. Ghép <code>WX &rarr; WY</code> với <code>WY &rarr; Z</code> qua IR3 (Bắc cầu): suy ra <code>WX &rarr; Z</code>! Đây cũng là lý do khi giải nhanh chỉ cần dùng bao đóng <code>(WX)⁺</code>.</p>
+        </div>
+
+        <div class="callout callout-formula">
+          <div class="callout-title">📝 Ghi chép ngắn gọn đủ ôn thi (Unit 1)</div>
+          <p style="margin:0; font-size:0.9rem;">FD là ràng buộc ngữ nghĩa (mọi trạng thái hợp lệ) nên mẫu dữ liệu <strong>chỉ bác bỏ</strong> được FD chứ <strong>không chứng minh</strong> được FD. Luật IR3 chuẩn là <code>{X&rarr;Y, Y&rarr;Z} &#8872; X&rarr;Z</code>.</p>
         </div>
       </section>
-
-      <section id="u2" class="unit-section">
         <div class="unit-header">
           <div>
             <div class="unit-kicker">Unit 2 · 3 Thuật toán cốt lõi phải làm trơn trên giấy</div>
@@ -120,10 +128,25 @@
             <div class="callout-title">3. Phủ tối thiểu (3 Bước)</div>
             <p style="font-size:0.88rem;"><strong>B1:</strong> Tách vế phải thành 1 thuộc tính.<br/><strong>B2:</strong> Với mỗi <code>X&rarr;A</code>, thử bỏ từng thuộc tính <code>B &isin; X</code>; nếu <code>(X&minus;B)⁺</code> vẫn chứa <code>A</code> thì bỏ <code>B</code>.<br/><strong>B3:</strong> Lần lượt xóa thử từng FD; nếu phần còn lại vẫn tính ra vế phải của nó thì xóa vĩnh viễn FD đó!</p>
           </div>
+        <div class="callout callout-def">
+          <div class="callout-title">Ví dụ giải tay từng bước: Bao đóng, Tìm MỌI Khóa &amp; Phủ Tối Thiểu</div>
+          <ol style="margin:0; padding-left:1.2rem; font-size:0.89rem;">
+            <li><strong>Tìm mọi khóa của <code>R(A,B,C,D,E)</code> với <code>F = {AB&rarr;C, CD&rarr;E, DE&rarr;B}</code>:</strong><br/>
+              • Phân nhóm L/M/R: <code>L = {A, D}</code> (không xuất hiện ở vế phải nào → bắt buộc nằm trong mọi khóa); <code>M = {B, C, E}</code>; <code>R = &empty;</code>.<br/>
+              • Tính <code>(AD)⁺ = {A, D} &ne; U</code> → ghép lần lượt 1 thuộc tính từ <code>M</code>:<br/>
+              • <code>(ABD)⁺ = ABD &rarr; C &rarr; E = U</code> (<strong>Khóa 1: ABD</strong>); <code>(ACD)⁺ = ACD &rarr; E &rarr; B = U</code> (<strong>Khóa 2: ACD</strong>); <code>(ADE)⁺ = ADE &rarr; B &rarr; C = U</code> (<strong>Khóa 3: ADE</strong>).</li>
+            <li><strong>Phủ tối thiểu 3 bước cho <code>F = {A&rarr;BC, B&rarr;C, A&rarr;B, AB&rarr;C}</code>:</strong><br/>
+              • <em>Bước 1 (Tách vế phải):</em> <code>{A&rarr;B, A&rarr;C, B&rarr;C, A&rarr;B, AB&rarr;C}</code> → bỏ trùng còn <code>{A&rarr;B, A&rarr;C, B&rarr;C, AB&rarr;C}</code>.<br/>
+              • <em>Bước 2 (Rút gọn vế trái):</em> Xét <code>AB&rarr;C</code>: thử bỏ <code>B</code>, tính <code>A⁺ = {A,B,C}</code> chứa <code>C</code> &rArr; thay <code>AB&rarr;C</code> bằng <code>A&rarr;C</code> (gộp trùng).<br/>
+              • <em>Bước 3 (Loại FD dư):</em> Bỏ thử <code>A&rarr;C</code>, từ <code>{A&rarr;B, B&rarr;C}</code> vẫn tính được <code>A⁺ = {A,B,C}</code> &rArr; <strong>Phủ tối thiểu: <code>G = {A&rarr;B, B&rarr;C}</code></strong>.</li>
+          </ol>
+        </div>
+
+        <div class="callout callout-formula">
+          <div class="callout-title">📝 Ghi chép ngắn gọn đủ ôn thi (Unit 2)</div>
+          <p style="margin:0; font-size:0.9rem;">Thuật toán tìm khóa L/M/R luôn bắt đầu bằng <code>L</code>; nếu <code>L⁺ = U</code> thì chỉ có duy nhất 1 khóa. Phủ tối thiểu bắt buộc đi đúng thứ tự: <strong>B1 tách VP &rarr; B2 rút gọn VT &rarr; B3 xóa FD dư</strong> (không đảo B2 và B3!).</p>
         </div>
       </section>
-
-      <section id="u3" class="unit-section">
         <div class="unit-header">
           <div>
             <div class="unit-kicker">Unit 3 · Bảng phân loại dạng chuẩn (Khóa chính 4.3 vs Tổng quát 4.4.1)</div>
@@ -179,16 +202,35 @@
             <div class="callout-title">Phạm vi dừng của Giáo trình</div>
             <p style="font-size:0.88rem; margin:0;">Đã hoàn thành trọn vẹn đến hết <strong>mục IV.2 Chương 4 (trang 114)</strong> — chính thức <strong>DỪNG trước IV.3 (4NF - Đa trị) &amp; IV.4 (5NF - Kết nối)</strong> theo đúng phạm vi học phần UET.IS2099!</p>
           </div>
+        <div class="callout callout-def">
+          <div class="callout-title">Ví dụ giải tay bắt buộc trước khi dùng công cụ: 2NF ẩn (Test P0) &amp; 3NF vs BCNF</div>
+          <ol style="margin:0; padding-left:1.2rem; font-size:0.89rem;">
+            <li><strong>Test case 2NF ẩn:</strong> Cho <code>R(A,B,C,D)</code> (giả sử 1NF nguyên tố) với <code>F = {A&rarr;C, C&rarr;A, AC&rarr;D}</code>.<br/>
+              • Phân nhóm L/M/R: <code>L = {B}</code>, <code>M = {A,C}</code>, <code>R = {D}</code>. Thử <code>B⁺ = {B}</code> → ghép <code>A, C</code> được <strong>2 khóa dự tuyển: <code>AB</code> và <code>BC</code></strong>.<br/>
+              • Thuộc tính khóa (prime) = <code>{A, B, C}</code>; thuộc tính <strong>không khóa</strong> = <code>{D}</code>.<br/>
+              • Kiểm tra bao đóng tập con thực sự của khóa <code>AB</code> và <code>BC</code>: <code>A⁺ = {A, C, D}</code> chứa <code>D</code>! Như vậy FD suy diễn <code>A &rarr; D</code> (tương tự <code>C &rarr; D</code>) là <strong>phụ thuộc bộ phận</strong> vào 1 phần của khóa (<code>AB</code> hoặc <code>BC</code>) &rArr; <strong>Vi phạm 2NF, kết quả đúng là <code>1NF</code>!</strong> (Nếu chỉ nhìn trực tiếp các FD ghi sẵn <code>AC&rarr;D</code> sẽ bị lừa tưởng đạt 2NF!).</li>
+            <li><strong>3NF Tổng hợp + Chase Lossless vs BCNF:</strong><br/>
+              • Với <code>R(A,B,C,D), F = {A&rarr;C, C&rarr;A, AC&rarr;D}</code>: Phủ tối thiểu <code>{A&rarr;C, C&rarr;A, A&rarr;D}</code> → Tách 3NF thu được <code>R1(A,C)</code>, <code>R2(A,D)</code>, và phải thêm bảng khóa <code>R3(A,B)</code> (vì không có bảng nào chứa siêu khóa của R) → <strong>Kết nối không mất tin (Chase/giao khóa) &amp; Bảo toàn FD</strong>.<br/>
+              • Ngược lại, <code>R(A,B,C), F = {AB&rarr;C, C&rarr;B}</code>: Khóa <code>AB, AC</code> (mọi thuộc tính đều là prime → đạt <strong>3NF</strong>), nhưng <code>C &rarr; B</code> có vế trái <code>C</code> không phải siêu khóa → vi phạm <strong>BCNF</strong>. Tách BCNF ra <code>R1(C,B), R2(A,C)</code> sẽ làm mất bảo toàn FD <code>AB &rarr; C</code>!</li>
+          </ol>
+        </div>
+
+        <div class="callout callout-formula">
+          <div class="callout-title">📝 Ghi chép ngắn gọn đủ ôn thi (Unit 3)</div>
+          <p style="margin:0; font-size:0.9rem;">Kiểm tra 2NF tổng quát phải xét <strong>bao đóng tập con thực sự</strong> của mọi khóa dự tuyển (không chỉ các FD gốc). Phân rã 3NF tổng hợp luôn bảo toàn cả FD lẫn tính nối không mất tin (nhớ giữ 1 bảng chứa khóa!). Chỉ dùng công cụ bên dưới để <strong>kiểm tra lại bài giải tay</strong>.</p>
         </div>
       </section>
-
-      <section id="u4" class="unit-section">
         <div class="unit-header">
           <div>
             <div class="unit-kicker">Unit 4 · Xưởng FD/Chuẩn hóa thật + Đáp án BT cuối Ch.4</div>
             <h2>Xưởng Chuẩn Hóa Tự Động &amp; Lời Giải BT Ch.4</h2>
           </div>
           <button type="button" class="unit-done-toggle" data-done-id="csdl6-u4">○ Đánh dấu đã xong</button>
+        </div>
+
+        <div class="callout callout-trap">
+          <div class="callout-title">Quy tắc sử dụng Xưởng Chuẩn Hóa</div>
+          <p style="margin:0; font-size:0.9rem;">Hãy tự tính tay bao đóng, khóa L/M/R, phủ tối thiểu 3 bước và ma trận Chase trên giấy trước, rồi mới dùng xưởng bên dưới (đã sửa lỗi kiểm tra 2NF suy diễn + bổ sung Chase Lossless Join tổng quát) để đối chiếu đáp án.</p>
         </div>
 
         <div id="fdWorkbench" class="tree-workbench">
@@ -205,6 +247,10 @@
               <label for="fdClosureInput" style="font-size:0.8rem; font-weight:700; display:block; margin-bottom:0.25rem;">Tập X cần tính X⁺ (để trống = vế trái FD đầu):</label>
               <input id="fdClosureInput" class="tree-input" type="text" value="A B" style="width:100%;" />
             </div>
+          </div>
+          <div style="margin-bottom:0.65rem;">
+            <label for="fdDecompInput" style="font-size:0.8rem; font-weight:700; display:block; margin-bottom:0.25rem;">Phân rã cần kiểm tra Lossless (Chase) &amp; Bảo toàn FD (tùy chọn, VD: <code>AC, AD, AB</code>):</label>
+            <input id="fdDecompInput" class="tree-input" type="text" value="" placeholder="VD: AC, AD, AB (để trống nếu chỉ muốn xem 3NF/BCNF tự động)" style="width:100%;" />
           </div>
           <div class="tree-toolbar">
             <input id="fdListInput" class="tree-input" type="text" value="AB->C, A->DE, B->F, F->GH, D->IJ" aria-label="Tập phụ thuộc hàm F" />

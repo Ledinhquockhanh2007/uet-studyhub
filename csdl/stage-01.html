@@ -120,9 +120,18 @@
             </tbody>
           </table>
         </div>
-      </section>
 
-      <section id="u2" class="unit-section">
+        <div class="callout callout-def">
+          <div class="callout-title">Ví dụ minh họa từng bước: Miniworld TRƯỜNG học trên 4 bảng</div>
+          <p style="margin:0; font-size:0.9rem;">1. <em>Tự mô tả:</em> Định nghĩa bảng <code>SINHVIEN(MaSV, HoTen)</code> lưu trong Catalog hệ thống, không nằm trong code Python.<br/>
+          2. <em>Nhiều khung nhìn:</em> Phòng Đào tạo thấy bảng điểm, Phòng Tài chính thấy học phí từ cùng 1 CSDL.</p>
+        </div>
+
+        <div class="callout callout-formula">
+          <div class="callout-title">📝 Ghi chép ngắn gọn đủ ôn thi (Unit 1)</div>
+          <p style="margin:0; font-size:0.9rem;">Hệ CSDL = Dữ liệu + Siêu dữ liệu + DBMS + Ứng dụng. 4 ưu điểm ăn điểm so với file: Tự mô tả, Độc lập chương trình–dữ liệu, Nhiều khung nhìn, Giao dịch ACID đa người dùng.</p>
+        </div>
+      </section>
         <div class="unit-header">
           <div>
             <div class="unit-kicker">Unit 2 · Khái niệm hay bị hỏi bẫy nhất Chương 1</div>
@@ -158,6 +167,18 @@
           <li><strong>DML (Data Manipulation Language):</strong> Thao tác dữ liệu (<code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>). Lưu ý: SQL là DML bậc cao (<em>phi thủ tục / theo tập hợp</em> — nói CẦN GÌ, không chỉ CÁCH LÀM TỪNG DÒNG).</li>
           <li><strong>Nhóm người:</strong> DBA (quản trị cấp quyền/hiệu năng), Database Designer (thiết kế lược đồ), End Users (<em>Naive</em> dùng form sẵn có như thu ngân; <em>Sophisticated</em> tự viết SQL phân tích như kỹ sư dữ liệu).</li>
         </ul>
+
+        <div class="callout callout-def">
+          <div class="callout-title">Ví dụ phân biệt Lược đồ vs Trạng thái &amp; Độc lập dữ liệu</div>
+          <p style="margin:0; font-size:0.9rem;">• <code>ALTER TABLE SINHVIEN ADD Email VARCHAR(100);</code> → sửa <strong>Lược đồ</strong> (DDL, đổi cả khung nhìn nếu cần).<br/>
+          • <code>INSERT INTO SINHVIEN VALUES (1, 'An');</code> → đổi <strong>Trạng thái</strong> (DML, lược đồ giữ nguyên).<br/>
+          • <code>CREATE INDEX idx_ten ON SINHVIEN(HoTen);</code> → đổi <strong>Mức Trong</strong>, code SQL mức khái niệm vẫn chạy y nguyên (<strong>Độc lập Vật lý</strong>).</p>
+        </div>
+
+        <div class="callout callout-formula">
+          <div class="callout-title">📝 Ghi chép ngắn gọn đủ ôn thi (Unit 2)</div>
+          <p style="margin:0; font-size:0.9rem;">Lược đồ (tĩnh) &ne; Trạng thái (động theo thời gian). 3 mức: Ngoài – Khái niệm – Trong. Độc lập Logic bảo vệ View ngoài khi sửa Khái niệm; Độc lập Vật lý bảo vệ Khái niệm khi tối ưu lưu trữ.</p>
+        </div>
       </section>
 
       <section id="u3" class="unit-section">

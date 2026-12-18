@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CSDL Chặng 2: Mô hình Quan hệ &amp; Ràng buộc ↔ LAB02 + LAB09 | UET StudyHub</title>
+  <title>CSDL Chặng 2: Mô hình Quan hệ, Ràng buộc &amp; DDL/DML ↔ LAB02 + LAB09 | UET StudyHub</title>
   <link rel="stylesheet" href="../assets/style.css" />
   <meta name="theme-color" content="#4f46e5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -26,8 +26,8 @@
         </div>
       </div>
       <nav class="top-nav">
-        <span class="progress-pill" data-progress-prefix="csdl2-u" data-progress-total="3">
-          Chặng 2: <strong data-progress-text>0/3 (0%)</strong>
+        <span class="progress-pill" data-progress-prefix="csdl2-u" data-progress-total="4">
+          Chặng 2: <strong data-progress-text>0/4 (0%)</strong>
         </span>
         <a class="nav-pill" href="stage-01.html">← Chặng 1</a>
         <a class="nav-pill" href="stage-03.html">Chặng 3 →</a>
@@ -42,69 +42,124 @@
       <ul class="toc-list">
         <li class="toc-item active">
           <input type="checkbox" class="toc-check" data-done-id="csdl2-u1" aria-label="Xong Unit 1" />
-          <a href="#u1">1. Quan hệ, Bậc, Lực lượng &amp; Hệ thống Khóa</a>
+          <a href="#u1">1. Quan hệ, Tập hợp vs Bag, NULL &amp; 5 Loại Khóa</a>
         </li>
         <li class="toc-item">
           <input type="checkbox" class="toc-check" data-done-id="csdl2-u2" aria-label="Xong Unit 2" />
-          <a href="#u2">2. 4 Ràng buộc + Mô phỏng Vi phạm &amp; ON DELETE</a>
+          <a href="#u2">2. 4 Ràng buộc Toàn vẹn &amp; Phép Cập nhật</a>
         </li>
         <li class="toc-item">
           <input type="checkbox" class="toc-check" data-done-id="csdl2-u3" aria-label="Xong Unit 3" />
-          <a href="#u3">3. Thực hành LAB02 (DDL), LAB09 (DML) &amp; Đáp án</a>
+          <a href="#u3">3. Bài giảng DDL MySQL 8 &amp; Đáp án đủ 24 cột LAB02</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="csdl2-u4" aria-label="Xong Unit 4" />
+          <a href="#u4">4. Bài giảng DML, Dữ liệu mẫu &amp; LAB09 (Bài 1, 3)</a>
         </li>
       </ul>
       <div class="sidebar-divider"></div>
       <div class="sidebar-title">Tài liệu gốc Chặng 2</div>
       <div style="display:flex; flex-direction:column; gap:0.4rem;">
         <a class="btn btn-sm" href="#local-doc" data-local-doc="Database/Nhap mon CSDL.pdf">📕 Nhập môn CSDL (3.1–3.3.1)</a>
-        <a class="btn btn-sm" href="#local-doc" data-local-doc="Database/LAB02.pdf">🧪 LAB02.pdf (DDL)</a>
+        <a class="btn btn-sm" href="#local-doc" data-local-doc="Database/LAB02.pdf">🧪 LAB02.pdf (DDL &amp; Sơ đồ tr.12)</a>
         <a class="btn btn-sm" href="#local-doc" data-local-doc="Database/LAB09.pdf">🧪 LAB09.pdf (DML &amp; FK)</a>
       </div>
     </aside>
 
     <main class="lesson-main">
       <section class="hero">
-        <div class="hero-eyebrow">Chặng 2/6 · Chương 3 (3.1–3.3.1) ↔ LAB02 &amp; LAB09 (MySQL 8.0+)</div>
-        <h1>Mô Hình Quan Hệ, Toàn Vẹn Tham Chiếu &amp; DDL/DML Thực Chiến</h1>
-        <p>Đưa lý thuyết Mô hình Quan hệ ghép thẳng với lệnh tạo bảng (<code>LAB02</code>) và thêm/sửa/xóa vi phạm khóa ngoài (<code>LAB09</code>). Sửa toàn bộ điểm lỗi thời của MySQL 5.5 sang chuẩn MySQL 8.</p>
+        <div class="hero-eyebrow">Chặng 2/6 · Chương 3 (3.1–3.3.1) ↔ LAB02 (24 cột đầy đủ) &amp; LAB09 (Bài 1, 3)</div>
+        <h1>Mô Hình Quan Hệ, Ràng Buộc &amp; Thực Hành DDL/DML MySQL 8.0+</h1>
+        <p>Kéo toàn bộ lý thuyết bảng, khóa, toàn vẹn tham chiếu ghép cặp trực tiếp với bài giảng DDL (<code>CREATE/ALTER/DROP TABLE</code>) và DML cơ bản (<code>INSERT/UPDATE/DELETE</code>). Riêng <strong>LAB09 Bài 2</strong> cần <code>JOIN</code> + <code>Subquery</code> nên được dời đúng chuẩn sang cuối Chặng 3.</p>
       </section>
 
+      <!-- ==================================================================
+           UNIT 1: RELATIONAL MODEL, SET SEMANTICS, NULL, 5 KEYS
+           ================================================================== -->
       <section id="u1" class="unit-section">
         <div class="unit-header">
           <div>
-            <div class="unit-kicker">Unit 1 · Từ vựng chuẩn của Mô hình Quan hệ</div>
-            <h2>Quan hệ, Bậc, Lực lượng &amp; Phân biệt 5 Loại Khóa</h2>
+            <div class="unit-kicker">Unit 1 · Từ vựng chuẩn &amp; Chốt bẫy lý thuyết</div>
+            <h2>Quan hệ Toán học vs Bảng SQL, Giá trị <code>NULL</code> &amp; Hệ 5 Loại Khóa</h2>
           </div>
           <button type="button" class="unit-done-toggle" data-done-id="csdl2-u1">○ Đánh dấu đã xong</button>
         </div>
 
+        <h3>1. Giảng giải bản chất &amp; 5 tính chất bắt buộc</h3>
         <div class="grid-2">
           <div class="callout callout-def" style="margin:0;">
-            <div class="callout-title">Toán học phía sau 1 bảng SQL</div>
+            <div class="callout-title">Quan hệ r(R) là một TẬP HỢP — Không có 2 bộ trùng nhau!</div>
             <ul style="margin:0; padding-left:1.1rem; font-size:0.9rem;">
-              <li><strong>Miền (Domain) D:</strong> Tập các giá trị nguyên tố hợp lệ.</li>
-              <li><strong>Lược đồ quan hệ R(A<sub>1</sub>, ..., A<sub>n</sub>):</strong> Tên quan hệ và danh sách <code>n</code> thuộc tính. <strong>Bậc (Degree)</strong> = số cột <code>n</code>.</li>
-              <li><strong>Quan hệ r(R):</strong> Tập con của tích Đề-các <code>D<sub>1</sub> &times; ... &times; D<sub>n</sub></code>. <strong>Lực lượng (Cardinality)</strong> = số dòng (bộ).</li>
-              <li><strong>4 tính chất bắt buộc của quan hệ:</strong> (1) Thứ tự các bộ không quan trọng; (2) Thứ tự các thuộc tính không quan trọng (vì gọi theo tên cột); (3) Giá trị mỗi ô phải <strong>nguyên tố (1NF)</strong>; (4) Cho phép giá trị <code>NULL</code> (chưa biết / không áp dụng / không có).</li>
+              <li><strong>Lược đồ quan hệ <code>R(A<sub>1</sub>, ..., A<sub>n</sub>)</code>:</strong> Khung gồm tên quan hệ và <code>n</code> thuộc tính (<strong>Bậc / Degree = n</strong>).</li>
+              <li><strong>Quan hệ <code>r(R) &sube; dom(A<sub>1</sub>) &times; ... &times; dom(A<sub>n</sub>)</code>:</strong> Mỗi dòng gọi là một <strong>bộ (tuple)</strong>; số bộ gọi là <strong>lực lượng (cardinality)</strong>.</li>
+              <li><strong>5 tính chất của quan hệ toán học:</strong>
+                <ol style="margin:0.2rem 0 0; padding-left:1.1rem;">
+                  <li><strong>Không có hai bộ trùng nhau hoàn toàn</strong> (vì <code>r</code> là một <em>tập hợp — set</em>, luôn tồn tại ít nhất một siêu khóa).</li>
+                  <li>Thứ tự các bộ không quan trọng.</li>
+                  <li>Thứ tự các thuộc tính không quan trọng (truy xuất theo tên cột).</li>
+                  <li>Mỗi giá trị ô phải <strong>nguyên tố (1NF)</strong> — không mảng, không lồng bảng.</li>
+                  <li>Các giá trị có thể mang <code>NULL</code> (chưa biết / không áp dụng / không có).</li>
+                </ol>
+              </li>
             </ul>
           </div>
-          <div class="callout callout-intuition" style="margin:0;">
-            <div class="callout-title">Tháp 5 loại Khóa (Hay bẫy trắc nghiệm nhất!)</div>
+          <div class="callout callout-trap" style="margin:0;">
+            <div class="callout-title">Phân biệt Mô hình Quan hệ Cổ điển vs SQL thực tế</div>
             <ul style="margin:0; padding-left:1.1rem; font-size:0.9rem;">
-              <li><strong>Siêu khóa (Superkey):</strong> Tập thuộc tính phân biệt duy nhất 2 bộ bất kỳ (có thể thừa cột!).</li>
-              <li><strong>Khóa / Khóa dự tuyển (Candidate Key):</strong> Siêu khóa <strong>tối thiểu</strong> — bỏ bớt bất kỳ 1 cột nào là mất tính duy nhất. <em>(Mọi khóa đều là siêu khóa, ngược lại KHÔNG đúng!)</em></li>
-              <li><strong>Khóa chính (Primary Key - PK):</strong> 1 khóa dự tuyển được chọn làm đại diện (gạch chân, cấm <code>NULL</code>).</li>
-              <li><strong>Khóa phụ / Khóa thay thế (Alternate Key):</strong> Các khóa dự tuyển còn lại (cài bằng <code>UNIQUE</code>).</li>
-              <li><strong>Khóa ngoài (Foreign Key - FK):</strong> Tập cột ở bảng R<sub>1</sub> tham chiếu tới PK (hoặc <code>UNIQUE</code>) của R<sub>2</sub> — có thể trỏ vào chính R<sub>1</sub> (<strong>tự tham chiếu</strong>, VD <code>MaNGS → MaNV</code>).</li>
+              <li><strong>Tập hợp vs Đa tập (Multiset/Bag):</strong> Bảng SQL thực tế <em>cho phép 2 dòng y hệt nhau</em> nếu bạn không khai báo <code>PRIMARY KEY</code> hoặc <code>UNIQUE</code>! Còn trong mô hình quan hệ toán học &amp; Đại số Quan hệ, mọi kết quả đều là tập hợp (không trùng dòng).</li>
+              <li><strong><code>NULL</code> trong mô hình quan hệ vs SQL (Logic 3 giá trị 3VL):</strong>
+                <br/>• Trong so sánh: mọi phép so với <code>NULL</code> (<code>x = NULL</code>, <code>x != NULL</code>) đều trả về <strong><code>UNKNOWN</code></strong> (chứ không phải <code>TRUE/FALSE</code>!) → <code>WHERE</code> chỉ giữ dòng <code>TRUE</code> (tức loại cả <code>FALSE</code> lẫn <code>UNKNOWN</code>).
+                <br/>• Nhưng khi gom nhóm (<code>GROUP BY</code>), <code>DISTINCT</code> hay <code>UNION</code>: SQL lại coi các giá trị <code>NULL</code> là giống nhau (gộp thành 1 nhóm)!
+                <br/>• Riêng ràng buộc <code>UNIQUE</code> trong MySQL: <strong>cho phép nhiều dòng cùng mang <code>NULL</code></strong>!</li>
             </ul>
           </div>
         </div>
+
+        <h3>2. Hệ 5 loại Khóa &amp; Ví dụ minh họa từng bước</h3>
+        <div class="callout callout-intuition">
+          <div class="callout-title">Ví dụ từng bước: Phân loại khóa cho <code>SINHVIEN(MaSV, CCCD, Email, HoTen, MaKhoa)</code></div>
+          <p style="margin:0 0 0.4rem; font-size:0.9rem;">Giả sử mọi sinh viên đều có duy nhất và bắt buộc có <code>MaSV</code>, <code>CCCD</code> và <code>Email</code>; còn <code>HoTen</code> có thể trùng.</p>
+          <ol style="margin:0; padding-left:1.15rem; font-size:0.89rem;">
+            <li><strong>Siêu khóa (Superkey):</strong> Bất kỳ tập thuộc tính nào phân biệt duy nhất mọi bộ, VD <code>{MaSV}</code>, <code>{MaSV, HoTen}</code>, <code>{CCCD, MaKhoa}</code>, <code>{MaSV, CCCD, Email, HoTen, MaKhoa}</code>.</li>
+            <li><strong>Khóa dự tuyển (Candidate Key):</strong> Siêu khóa <em>tối thiểu</em> (bỏ bất kỳ cột nào đi là mất tính duy nhất) → có 3 khóa dự tuyển: <code>{MaSV}</code>, <code>{CCCD}</code>, <code>{Email}</code>.</li>
+            <li><strong>Khóa chính (Primary Key — PK):</strong> Chọn 1 khóa dự tuyển làm đại diện (gạch chân, <code>PRIMARY KEY</code> tự động cấm <code>NULL</code>): chọn <strong><code>MaSV</code></strong>.</li>
+            <li><strong>Khóa phụ / Khóa thay thế (Alternate Key):</strong> Các khóa dự tuyển còn lại là <code>CCCD</code> và <code>Email</code>. Trong SQL chuẩn phải cài bằng <strong><code>UNIQUE NOT NULL</code></strong> — vì nếu chỉ viết <code>UNIQUE</code> thì vẫn chèn được <code>NULL</code>, làm mất tính chất khóa (không dùng để định danh duy nhất bộ được)!</li>
+            <li><strong>Khóa ngoài (Foreign Key — FK):</strong> <code>MaKhoa</code> trỏ tới <code>KHOA(MaKhoa)</code>. (Có thể tự tham chiếu vào chính bảng mình như <code>MaNGS &rarr; MaNV</code>).</li>
+          </ol>
+        </div>
+
+        <div class="callout callout-formula">
+          <div class="callout-title">📝 Ghi chép ngắn gọn đủ ôn thi (Unit 1)</div>
+          <p style="margin:0; font-size:0.9rem;">Quan hệ = Tập hợp (không bộ trùng, giá trị nguyên tố). <strong>Siêu khóa</strong> &sup; <strong>Khóa dự tuyển</strong> (tối thiểu) &rarr; chọn 1 làm <strong>PK</strong>, còn lại là <strong>Alternate Key (<code>UNIQUE NOT NULL</code>)</strong>. So sánh <code>NULL</code> trong SQL ra <code>UNKNOWN</code> (dùng <code>IS NULL</code>).</p>
+        </div>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="csdl-ex-c2-u1" aria-label="Xong BT Unit 1 Chặng 2" />
+              <strong>BT Ôn tập Ch.3 (Câu 1–5) · Phân biệt khóa, bảng SQL vs Quan hệ &amp; UNIQUE</strong>
+            </div>
+          </div>
+          <div class="ex-body">1) Vì sao tập hợp tất cả các thuộc tính <code>{A<sub>1</sub>, ..., A<sub>n</sub>}</code> luôn là một siêu khóa của quan hệ <code>R</code>? 2) Tại sao cài Alternate Key ở cột <code>CCCD</code> chỉ ghi <code>VARCHAR(12) UNIQUE</code> trong MySQL vẫn chưa đúng?</div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-c2-u1" data-label-closed="✅ Xem giải thích chi tiết" data-label-open="Ẩn đáp án">✅ Xem giải thích chi tiết</button>
+          </div>
+          <div id="sol-c2-u1" class="reveal-content">
+            <ul>
+              <li><strong>Câu 1:</strong> Vì quan hệ là một <em>tập hợp</em> nên không thể có 2 bộ trùng nhau trên cả <code>n</code> thuộc tính; do đó tập toàn bộ thuộc tính luôn phân biệt được 2 bộ bất kỳ (luôn là siêu khóa, dù thường không tối thiểu). Lưu ý: trên bảng SQL quên khai báo <code>PK/UNIQUE</code> thì có thể bị chèn 2 dòng y hệt nên điều này chỉ đúng với mô hình quan hệ chuẩn!</li>
+              <li><strong>Câu 2:</strong> Trong MySQL InnoDB, ràng buộc <code>UNIQUE</code> đơn thuần cho phép nhiều dòng cùng mang giá trị <code>NULL</code> (vì <code>NULL != NULL</code>). Một khóa thay thế hợp lệ phải định danh duy nhất mọi thực thể không thiếu sót nên bắt buộc phải khai báo <strong><code>UNIQUE NOT NULL</code></strong>.</li>
+            </ul>
+          </div>
+        </article>
       </section>
 
+      <!-- ==================================================================
+           UNIT 2: 4 CONSTRAINTS + UPDATE OPERATIONS + SIMULATOR
+           ================================================================== -->
       <section id="u2" class="unit-section">
         <div class="unit-header">
           <div>
-            <div class="unit-kicker">Unit 2 · 4 Ràng buộc &amp; Mô phỏng Tương tác</div>
+            <div class="unit-kicker">Unit 2 · 4 Ràng buộc, 3 Phép Cập nhật &amp; Mô phỏng</div>
             <h2>Toàn Vẹn Thực Thể, Tham Chiếu &amp; Hành Động <code>ON DELETE / UPDATE</code></h2>
           </div>
           <button type="button" class="unit-done-toggle" data-done-id="csdl2-u2">○ Đánh dấu đã xong</button>
@@ -114,34 +169,44 @@
           <table>
             <thead>
               <tr>
-                <th>Loại ràng buộc</th>
-                <th>Ý nghĩa</th>
-                <th>Phép cập nhật nào dễ làm vi phạm?</th>
+                <th>4 Ràng buộc cốt lõi</th>
+                <th>Quy tắc &amp; Ví dụ bước kiểm tra</th>
+                <th>Phép cập nhật dễ vi phạm</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>1. Ràng buộc miền</strong></td>
-                <td>Giá trị thuộc tính phải đúng kiểu và miền giá trị.</td>
+                <td>Giá trị ô <code>t[A<sub>i</sub>]</code> phải thuộc miền <code>dom(A<sub>i</sub>)</code> và thỏa <code>CHECK</code> (VD: <code>Luong &gt; 0</code>).</td>
                 <td><code>INSERT</code>, <code>UPDATE</code></td>
               </tr>
               <tr>
                 <td><strong>2. Ràng buộc khóa</strong></td>
-                <td>Không có 2 bộ trùng giá trị khóa dự tuyển.</td>
-                <td><code>INSERT</code>, <code>UPDATE</code></td>
+                <td>Không có 2 bộ trùng giá trị của bất kỳ khóa dự tuyển nào (<code>PK</code> và các <code>UNIQUE NOT NULL</code>).</td>
+                <td><code>INSERT</code>, <code>UPDATE</code> trên khóa</td>
               </tr>
               <tr>
                 <td><strong>3. Toàn vẹn thực thể (Entity Integrity)</strong></td>
-                <td>Không thành phần nào của <strong>Khóa chính (PK)</strong> được mang giá trị <code>NULL</code>.</td>
+                <td>Không thành phần nào của <strong>Khóa chính (PK)</strong> được phép mang giá trị <code>NULL</code> (kể cả 1 phần của PK ghép!).</td>
                 <td><code>INSERT</code>, <code>UPDATE</code> trên PK</td>
               </tr>
               <tr>
                 <td><strong>4. Toàn vẹn tham chiếu (Referential Integrity)</strong></td>
-                <td>Giá trị <strong>Khóa ngoài (FK)</strong> hoặc phải trùng với một PK đã tồn tại ở bảng tham chiếu, hoặc là <code>NULL</code> (nếu FK được phép null).</td>
-                <td><code>INSERT/UPDATE</code> bảng con (nhập FK ma); <code>DELETE/UPDATE PK</code> ở bảng cha (gây mồ côi bảng con!)</td>
+                <td>Giá trị <strong>Khóa ngoài (FK)</strong> ở bảng con hoặc trùng với một PK tồn tại ở bảng cha, hoặc <code>NULL</code> (nếu cột FK cho phép NULL).</td>
+                <td><code>INSERT/UPDATE</code> bảng con (nhập FK không tồn tại); <code>DELETE/UPDATE PK</code> ở bảng cha (gây mồ côi!)</td>
               </tr>
             </tbody>
           </table>
+        </div>
+
+        <div class="callout callout-intuition">
+          <div class="callout-title">4 Hành động xử lý khi <code>DELETE / UPDATE PK</code> ở bảng cha đụng độ FK bảng con</div>
+          <ul style="margin:0; padding-left:1.15rem; font-size:0.89rem;">
+            <li><strong><code>RESTRICT</code> (hoặc <code>NO ACTION</code> — mặc định MySQL):</strong> Từ chối lệnh xóa/sửa bảng cha ngay lập tức nếu còn dòng con đang trỏ tới.</li>
+            <li><strong><code>CASCADE</code>:</strong> Xóa/sửa dây chuyền toàn bộ các dòng bảng con đang trỏ tới nó (dùng nhiều cho thực thể yếu hoặc khóa thay đổi như <code>ON UPDATE CASCADE</code>).</li>
+            <li><strong><code>SET NULL</code>:</strong> Giữ nguyên dòng con nhưng gán cột FK bằng <code>NULL</code>. <em>Cấm dùng nếu cột FK có <code>NOT NULL</code> hoặc là một phần của <code>PRIMARY KEY</code>!</em></li>
+            <li><strong><code>SET DEFAULT</code>:</strong> Gán cột FK về giá trị mặc định <em>(Lưu ý: chuẩn SQL có, nhưng MySQL InnoDB không hỗ trợ <code>SET DEFAULT</code> thực thi khi khai báo FK!)</em>.</li>
+          </ul>
         </div>
 
         <div class="sim-card" id="constraintSim">
@@ -160,92 +225,325 @@
           <div id="csSimStatus"></div>
           <div id="csSimTables"></div>
         </div>
-      </section>
 
-      <section id="u3" class="unit-section">
-        <div class="unit-header">
-          <div>
-            <div class="unit-kicker">Unit 3 · Thực hành LAB02 + LAB09 chuẩn MySQL 8</div>
-            <h2>Code DDL/DML Chuẩn, Bẫy Hay Sai &amp; Đáp Án Bài Tập</h2>
-          </div>
-          <button type="button" class="unit-done-toggle" data-done-id="csdl2-u3">○ Đánh dấu đã xong</button>
-        </div>
-
-        <div class="callout callout-trap">
-          <div class="callout-title">Đính chính lỗi thời trong LAB02 cũ sang chuẩn MySQL 8.0+</div>
-          <ul style="margin:0; padding-left:1.15rem; font-size:0.9rem;">
-            <li><strong><code>CHECK</code> constraint:</strong> LAB02 viết theo MySQL 5.5 nói <code>CHECK</code> bị bỏ qua → <strong>SAI từ MySQL 8.0.16+</strong>, <code>CHECK</code> đã được thực thi nghiêm ngặt!</li>
-            <li><strong><code>ENGINE=InnoDB</code> &amp; <code>INT</code>:</strong> Không dùng <code>TYPE=InnoDB</code> hay <code>INT(11)</code> lỗi thời; viết gọn <code>INT</code> + <code>CHARACTER SET utf8mb4</code>.</li>
-            <li><strong>Lỗi 1452 / 1451 hay gặp khi làm LAB:</strong> Nhập dữ liệu bảng con trước bảng cha sẽ dính Error 1452; xóa dòng bảng cha đang được bảng con trỏ tới dính Error 1451 (trừ khi khai báo <code>ON DELETE CASCADE</code>).</li>
-          </ul>
+        <div class="callout callout-formula">
+          <div class="callout-title">📝 Ghi chép ngắn gọn đủ ôn thi (Unit 2)</div>
+          <p style="margin:0; font-size:0.9rem;">4 ràng buộc: Miền, Khóa, Toàn vẹn thực thể (<code>PK != NULL</code>), Toàn vẹn tham chiếu (<code>FK &isin; PK_cha &cup; {NULL}</code>). Sửa PK ở bảng cha = Xóa + Chèn nên cũng bị ràng buộc tham chiếu kiểm tra; FK thuộc PK bảng con không bao giờ được đặt <code>ON DELETE SET NULL</code>.</p>
         </div>
 
         <article class="ex-card">
           <div class="ex-header">
             <div class="ex-title-wrap">
-              <input type="checkbox" class="toc-check" data-done-id="csdl-ex-c2" aria-label="Xong LAB02 và LAB09" />
-              <strong>Bài tập LAB02 (My_Classicmodels 4 bảng + FK) &amp; LAB09 (DML + Update ProductLine)</strong>
-              <span class="badge badge-ok">Bắt buộc</span>
+              <input type="checkbox" class="toc-check" data-done-id="csdl-ex-c2-u2" aria-label="Xong BT Unit 2 Chặng 2" />
+              <strong>BT Tình huống Ràng buộc (Ch.3 Câu 10–13)</strong>
             </div>
           </div>
-          <div class="ex-body">Tạo 4 bảng <code>productlines</code>, <code>products</code>, <code>orders</code>, <code>orderdetails</code> (khóa chính ghép mức bảng!), thêm FK có <code>ON UPDATE CASCADE</code>; tạo <code>temp_orderdetails</code> từ tháng mới nhất; đổi <code>'Cars'</code> → <code>'Automobiles'</code>.</div>
+          <div class="ex-body">Xét bảng <code>CHITIET_HD(<u>MaHD</u>, <u>MaSP</u>, SoLuong)</code> với <code>MaHD</code> tham chiếu <code>HOADON(MaHD)</code>. Hỏi nếu khai báo <code>FOREIGN KEY (MaHD) REFERENCES HOADON(MaHD) ON DELETE SET NULL</code> thì hệ quản trị CSDL báo lỗi gì và vì sao?</div>
           <div class="ex-actions">
-            <button type="button" class="btn btn-sm" data-reveal-btn="sol-c2" data-label-closed="✅ Xem code SQL chuẩn MySQL 8" data-label-open="Ẩn đáp án">✅ Xem code SQL chuẩn MySQL 8</button>
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-c2-u2" data-label-closed="✅ Xem đáp án chi tiết" data-label-open="Ẩn đáp án">✅ Xem đáp án chi tiết</button>
+          </div>
+          <div id="sol-c2-u2" class="reveal-content">
+            <p><strong>Hệ thống từ chối / báo lỗi xung đột ràng buộc!</strong> Vì <code>MaHD</code> là một phần của <strong>Khóa chính ghép <code>(MaHD, MaSP)</code></strong> nên theo <em>Toàn vẹn thực thể</em> cột <code>MaHD</code> mặc định mang ràng buộc <code>NOT NULL</code>. Khai báo <code>ON DELETE SET NULL</code> mâu thuẫn trực tiếp với <code>NOT NULL</code>. Với chi tiết hóa đơn (thực thể yếu), phải dùng <strong><code>ON DELETE CASCADE</code></strong> hoặc <code>RESTRICT</code>.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================================================================
+           UNIT 3: COMPLETE DDL LECTURE + FULL 24-COLUMN LAB02
+           ================================================================== -->
+      <section id="u3" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 3 · Bài giảng DDL MySQL 8.0+ &amp; Sửa đủ 24 cột LAB02</div>
+            <h2>Kiểu Dữ Liệu, Ràng Buộc DDL (<code>CREATE / ALTER / DROP</code>) &amp; Đáp Án Đầy Đủ <code>LAB02</code></h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="csdl2-u3">○ Đánh dấu đã xong</button>
+        </div>
+
+        <h3>1. Giảng giải bản chất &amp; Bảng Kiểu dữ liệu MySQL 8 (từ <code>LAB02.pdf</code>)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nhóm</th>
+                <th>Kiểu dữ liệu hay dùng</th>
+                <th>Kích thước / Phạm vi &amp; Quy tắc chọn</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Số nguyên</strong></td>
+                <td><code>TINYINT</code> (1B), <code>SMALLINT</code> (2B), <code>MEDIUMINT</code> (3B), <code>INT</code> (4B), <code>BIGINT</code> (8B)</td>
+                <td>Thêm <code>UNSIGNED</code> nếu không âm (nhân đôi giới hạn dương). <code>BOOLEAN</code> thực chất là <code>TINYINT(1)</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Số thực / Tiền tệ</strong></td>
+                <td><code>FLOAT</code> (4B), <code>DOUBLE</code> (8B), <code>DECIMAL(p, s)</code></td>
+                <td><code>FLOAT/DOUBLE</code> là dấu phẩy động (xấp xỉ); <code>DECIMAL(10, 2)</code> lưu chính xác tuyệt đối cho tiền tệ (<code>p</code> tổng chữ số, <code>s</code> sau dấu phẩy).</td>
+              </tr>
+              <tr>
+                <td><strong>Chuỗi &amp; Nhị phân</strong></td>
+                <td><code>CHAR(n)</code>, <code>VARCHAR(n)</code>, <code>TEXT</code>, <code>MEDIUMTEXT</code>, <code>BLOB / MEDIUMBLOB</code></td>
+                <td><code>CHAR(n)</code> cố định (tới 255 ký tự); <code>VARCHAR(n)</code> độ dài biến thiên (0..65535); <code>MEDIUMTEXT</code> tới ~16.7 triệu ký tự; <code>MEDIUMBLOB</code> lưu ảnh/dữ liệu nhị phân tới 16MB.</td>
+              </tr>
+              <tr>
+                <td><strong>Ngày &amp; Giờ</strong></td>
+                <td><code>DATE</code>, <code>TIME</code>, <code>DATETIME</code>, <code>TIMESTAMP</code>, <code>YEAR</code></td>
+                <td><code>DATE</code>: <code>'YYYY-MM-DD'</code>; <code>DATETIME</code>: <code>'YYYY-MM-DD hh:mm:ss'</code> (tới năm 9999); <code>TIMESTAMP</code> (tới 2038 UTC) hỗ trợ <code>DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP</code>; <code>YEAR</code> trên MySQL 8 bắt buộc 4 chữ số.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2. Các từ khóa &amp; Cú pháp DDL bắt buộc thuộc</h3>
+        <div class="grid-2">
+          <div>
+<pre>-- 1. TẠO BẢNG (Kèm AUTO_INCREMENT, DEFAULT, CHECK, PK, FK)
+CREATE TABLE [IF NOT EXISTS] ten_bang (
+  id INT AUTO_INCREMENT,                 -- Tự tăng cho khóa chính INT
+  ma_phu VARCHAR(20) NOT NULL,
+  trang_thai VARCHAR(15) DEFAULT 'Open', -- Giá trị mặc định nếu bỏ trống
+  gia DOUBLE NOT NULL CHECK (gia &gt;= 0),  -- CHECK có hiệu lực từ MySQL 8.0.16!
+  CONSTRAINT pk_bang PRIMARY KEY (id),   -- Khóa chính mức bảng (bắt buộc khi PK ghép &ge;2 cột)
+  CONSTRAINT uq_maphu UNIQUE (ma_phu),   -- Kèm NOT NULL ở trên thành Alternate Key
+  CONSTRAINT fk_bang_cha FOREIGN KEY (cha_id) REFERENCES bang_cha(id)
+    ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB CHARACTER SET utf8mb4;</pre>
+          </div>
+          <div>
+<pre>-- 2. KIỂM TRA CẤU TRÚC BẢNG
+DESCRIBE ten_bang;            -- Xem cột, kiểu, Null, Key, Default
+SHOW CREATE TABLE ten_bang;   -- Xem lại nguyên văn câu lệnh CREATE TABLE đầy đủ
+
+-- 3. SỬA CẤU TRÚC BẢNG (ALTER TABLE)
+ALTER TABLE nhanvien ADD luong DECIMAL(15,2) NOT NULL DEFAULT 0;
+ALTER TABLE nhanvien MODIFY luong DOUBLE NOT NULL;
+ALTER TABLE nhanvien DROP COLUMN ghi_chu;
+ALTER TABLE nhanvien ADD CONSTRAINT fk_nv_dv FOREIGN KEY (maDV) REFERENCES donvi(maDV);
+ALTER TABLE nhanvien DROP FOREIGN KEY fk_nv_dv;
+
+-- 4. XÓA BẢNG
+DROP TABLE IF EXISTS bang_con, bang_cha; -- Nhớ xóa bảng con trước hoặc liệt kê đúng thứ tự!</pre>
+          </div>
+        </div>
+
+        <div class="callout callout-trap">
+          <div class="callout-title">Đính chính điểm lỗi thời trong <code>LAB02.pdf</code> cũ sang MySQL 8.0+ (Không làm mất thuộc tính!)</div>
+          <ul style="margin:0; padding-left:1.15rem; font-size:0.89rem;">
+            <li><strong>Độ rộng hiển thị <code>INT(11)</code>, <code>SMALLINT(6)</code>:</strong> Sơ đồ trang 12 <code>LAB02.pdf</code> viết theo Workbench/MySQL 5.5 có số <code>(11)</code> và <code>(6)</code> trong ngoặc — từ <strong>MySQL 8.0.17+</strong> phần độ rộng hiển thị của kiểu số nguyên đã bị đánh dấu <em>deprecated</em> (MySQL 8 vẫn bỏ qua nếu ghi, nên viết chuẩn hiện đại là <code>INT</code>, <code>SMALLINT</code>). Tuyệt đối <strong>giữ nguyên đủ tên cột và kiểu gốc</strong> (<code>DOUBLE</code>, <code>MEDIUMTEXT</code>, <code>MEDIUMBLOB</code>...).</li>
+            <li><strong><code>CHECK</code> constraint:</strong> Tài liệu LAB02 tr.5 ghi <em>"MySQL does not support CHECK"</em> → đã cũ, từ <strong>MySQL 8.0.16+</strong> <code>CHECK</code> hoạt động đầy đủ.</li>
+            <li><strong><code>ENGINE=InnoDB</code> &amp; <code>utf8mb4</code>:</strong> Thay <code>type=InnoDB</code> bằng <code>ENGINE=InnoDB</code>; thay <code>charset=utf8</code> bằng <code>utf8mb4</code> để không lỗi dấu tiếng Việt &amp; emoji.</li>
+            <li><strong>Lưu ý <code>AUTO_INCREMENT</code>:</strong> Chỉ <code>orders.orderNumber</code> đặt <code>AUTO_INCREMENT</code> (PK đơn kiểu INT). Bảng <code>orderdetails</code> cũng có cột <code>orderNumber INT</code> nhưng nằm trong PK ghép <code>(orderNumber, productCode)</code> kiêm FK trỏ về <code>orders</code> nên <strong>KHÔNG</strong> đặt <code>AUTO_INCREMENT</code>!</li>
+          </ul>
+        </div>
+
+        <div class="callout callout-formula">
+          <div class="callout-title">📝 Ghi chép ngắn gọn đủ ôn thi (Unit 3)</div>
+          <p style="margin:0; font-size:0.9rem;">Khóa chính ghép <code>&ge; 2</code> cột phải viết ở mức bảng: <code>PRIMARY KEY (c1, c2)</code>. Dùng <code>ALTER TABLE ... ADD CONSTRAINT tên FOREIGN KEY (...) REFERENCES cha(...) ON UPDATE CASCADE</code>. Dùng <code>INT / SMALLINT</code> (bỏ <code>(11)/(6)</code>), <code>ENGINE=InnoDB</code>, <code>utf8mb4</code>, <code>CHECK</code> chạy từ 8.0.16.</p>
+        </div>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="csdl-ex-c2" aria-label="Xong LAB02 đầy đủ 24 cột" />
+              <strong>LAB02 Bài 1 &amp; Bài 2 · Tạo CSDL <code>My_Classicmodels</code> (ĐẦY ĐỦ 4 bảng, 24/24 cột theo sơ đồ gốc tr.12)</strong>
+              <span class="badge badge-danger">Bắt buộc · Đã khôi phục 11 cột thiếu</span>
+            </div>
+          </div>
+          <div class="ex-body">
+            Tạo 4 bảng đúng sơ đồ <code>LAB02.pdf</code> trang 12:
+            <strong><code>productlines</code></strong> (4 cột: thêm <code>htmlDescription, image</code>),
+            <strong><code>products</code></strong> (8 cột: thêm <code>productScale, productVendor, productDescription, quantityInStock</code>),
+            <strong><code>orders</code></strong> (7 cột: thêm <code>requiredDate, shippedDate, comments, customerNumber</code>),
+            <strong><code>orderdetails</code></strong> (5 cột: thêm <code>orderLineNumber</code>), rồi thêm 3 ràng buộc khóa ngoài <code>ON UPDATE CASCADE</code>.
+          </div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-c2" data-label-closed="✅ Xem DDL chuẩn đủ 24 cột (MySQL 8.0+)" data-label-open="Ẩn đáp án">✅ Xem DDL chuẩn đủ 24 cột (MySQL 8.0+)</button>
           </div>
           <div id="sol-c2" class="reveal-content">
-<pre>-- LAB02: Khai báo khóa ghép (orderNumber, productCode) ở mức bảng + ON UPDATE CASCADE
-CREATE DATABASE IF NOT EXISTS My_Classicmodels CHARACTER SET utf8mb4;
+<pre>-- LAB02 Bài 1: Tạo DB My_Classicmodels với ĐẦY ĐỦ 24 thuộc tính theo sơ đồ trang 12 LAB02.pdf
+CREATE DATABASE IF NOT EXISTS My_Classicmodels
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE My_Classicmodels;
 
+-- 1. Bảng productlines (4 thuộc tính)
 CREATE TABLE productlines (
-  productLine VARCHAR(50) PRIMARY KEY,
-  textDescription VARCHAR(4000)
-) ENGINE=InnoDB;
+  productLine     VARCHAR(50)   NOT NULL,
+  textDescription VARCHAR(4000) DEFAULT NULL,
+  htmlDescription MEDIUMTEXT    DEFAULT NULL,
+  image           MEDIUMBLOB    DEFAULT NULL,
+  CONSTRAINT pk_productlines PRIMARY KEY (productLine)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+-- 2. Bảng products (8 thuộc tính)
 CREATE TABLE products (
-  productCode VARCHAR(15) PRIMARY KEY,
-  productName VARCHAR(70) NOT NULL,
-  productLine VARCHAR(50) NOT NULL,
-  buyPrice DECIMAL(10,2) NOT NULL CHECK (buyPrice >= 0)
-) ENGINE=InnoDB;
+  productCode        VARCHAR(15) NOT NULL,
+  productName        VARCHAR(70) NOT NULL,
+  productLine        VARCHAR(50) NOT NULL,
+  productScale       VARCHAR(10) NOT NULL,
+  productVendor      VARCHAR(50) NOT NULL,
+  productDescription TEXT        NOT NULL,
+  quantityInStock    SMALLINT    NOT NULL CHECK (quantityInStock &gt;= 0),
+  buyPrice           DOUBLE      NOT NULL CHECK (buyPrice &gt;= 0),
+  CONSTRAINT pk_products PRIMARY KEY (productCode)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+-- 3. Bảng orders (7 thuộc tính; PK orderNumber dùng AUTO_INCREMENT)
 CREATE TABLE orders (
-  orderNumber INT AUTO_INCREMENT PRIMARY KEY,
-  orderDate DATE NOT NULL,
-  status VARCHAR(15) NOT NULL
-) ENGINE=InnoDB;
+  orderNumber    INT         NOT NULL AUTO_INCREMENT,
+  orderDate      DATETIME    NOT NULL,
+  requiredDate   DATETIME    NOT NULL,
+  shippedDate    DATETIME    DEFAULT NULL,
+  status         VARCHAR(15) NOT NULL,
+  comments       TEXT        DEFAULT NULL,
+  customerNumber INT         NOT NULL,
+  CONSTRAINT pk_orders PRIMARY KEY (orderNumber)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+-- 4. Bảng orderdetails (5 thuộc tính; khóa ghép khai báo mức bảng)
 CREATE TABLE orderdetails (
-  orderNumber INT NOT NULL,
-  productCode VARCHAR(15) NOT NULL,
-  quantityOrdered INT NOT NULL,
-  priceEach DECIMAL(10,2) NOT NULL,
-  PRIMARY KEY (orderNumber, productCode)
-) ENGINE=InnoDB;
+  orderNumber     INT         NOT NULL,
+  productCode     VARCHAR(15) NOT NULL,
+  quantityOrdered INT         NOT NULL CHECK (quantityOrdered &gt; 0),
+  priceEach       DOUBLE      NOT NULL CHECK (priceEach &gt;= 0),
+  orderLineNumber SMALLINT    NOT NULL CHECK (orderLineNumber &gt;= 1),
+  CONSTRAINT pk_orderdetails PRIMARY KEY (orderNumber, productCode)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-ALTER TABLE products ADD CONSTRAINT fk_prod_line
-  FOREIGN KEY (productLine) REFERENCES productlines(productLine) ON UPDATE CASCADE;
-ALTER TABLE orderdetails ADD CONSTRAINT fk_od_order
-  FOREIGN KEY (orderNumber) REFERENCES orders(orderNumber) ON UPDATE CASCADE;
-ALTER TABLE orderdetails ADD CONSTRAINT fk_od_prod
-  FOREIGN KEY (productCode) REFERENCES products(productCode) ON UPDATE CASCADE;
+-- LAB02 Bài 2: Bổ sung 3 Khóa ngoài với ON UPDATE CASCADE
+ALTER TABLE products
+  ADD CONSTRAINT fk_products_productlines
+  FOREIGN KEY (productLine) REFERENCES productlines(productLine)
+  ON DELETE RESTRICT ON UPDATE CASCADE;
 
--- LAB09: Chèn tháng mới nhất vào temp_orderdetails &amp; cập nhật 'Cars' -> 'Automobiles'
-CREATE TABLE temp_orderdetails LIKE orderdetails;
-INSERT INTO temp_orderdetails
-SELECT od.* FROM orderdetails od
-JOIN orders o ON od.orderNumber = o.orderNumber
-WHERE YEAR(o.orderDate) = (SELECT YEAR(MAX(orderDate)) FROM orders)
-  AND MONTH(o.orderDate) = (SELECT MONTH(MAX(orderDate)) FROM orders);
+ALTER TABLE orderdetails
+  ADD CONSTRAINT fk_orderdetails_orders
+  FOREIGN KEY (orderNumber) REFERENCES orders(orderNumber)
+  ON DELETE RESTRICT ON UPDATE CASCADE;
 
--- Nếu FK trên products đặt ON UPDATE CASCADE thì đổi ở bảng cha tự lan sang bảng con:
-UPDATE productlines SET productLine = 'Automobiles' WHERE productLine = 'Cars';</pre>
+ALTER TABLE orderdetails
+  ADD CONSTRAINT fk_orderdetails_products
+  FOREIGN KEY (productCode) REFERENCES products(productCode)
+  ON DELETE RESTRICT ON UPDATE CASCADE;</pre>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================================================================
+           UNIT 4: DML LECTURE + SAMPLE DATA + LAB09 (EX 1 & BASIC EX 3)
+           ================================================================== -->
+      <section id="u4" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 4 · Bài giảng DML Cơ bản + Dữ liệu mẫu thực hành</div>
+            <h2>Lệnh <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> &amp; Thực Hành <code>LAB09</code> (Bài 1, 3)</h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="csdl2-u4">○ Đánh dấu đã xong</button>
+        </div>
+
+        <h3>1. Giảng giải bản chất &amp; Cú pháp DML cốt lõi</h3>
+        <div class="grid-2">
+          <div>
+<pre>-- INSERT: Luôn liệt kê rõ tên cột để tránh lệch thứ tự; chèn bảng CHA trước CON!
+INSERT INTO productlines (productLine, textDescription, htmlDescription, image)
+VALUES ('Ships', 'Mô hình tàu thủy cổ điển', NULL, NULL);
+
+-- Chèn nhiều dòng cùng lúc (dùng DEFAULT hoặc giá trị cụ thể):
+INSERT INTO orders (orderDate, requiredDate, shippedDate, status, comments, customerNumber)
+VALUES
+  ('2026-12-01 09:00:00', '2026-12-10 09:00:00', NULL, 'In Process', DEFAULT, 103),
+  ('2026-12-02 10:30:00', '2026-12-08 10:30:00', '2026-12-05 14:00:00', 'Shipped', NULL, 112);</pre>
+          </div>
+          <div>
+<pre>-- UPDATE: MẸO SỐNG CÒN — luôn chạy SELECT kiểm tra điều kiện WHERE trước khi sửa!
+SELECT * FROM products WHERE productCode = 'S10_1678';
+UPDATE products
+SET buyPrice = 52.50, quantityInStock = quantityInStock + 20
+WHERE productCode = 'S10_1678';
+
+-- DELETE: Quên WHERE sẽ XÓA SẠCH CẢ BẢNG! Phải xóa bảng CON trước bảng CHA (nếu RESTRICT)
+DELETE FROM orderdetails WHERE orderNumber = 1 AND productCode = 'S10_1678';</pre>
+          </div>
+        </div>
+
+        <h3>2. Dữ liệu mẫu nạp ngay vào <code>My_Classicmodels</code> để chạy thử</h3>
+        <div class="reveal-box">
+          <button type="button" class="btn btn-sm btn-primary" data-reveal-btn="sample-data-c2" data-label-closed="📋 Mở Script Dữ liệu mẫu (Chạy ngay sau LAB02)" data-label-open="Ẩn script dữ liệu mẫu">📋 Mở Script Dữ liệu mẫu (Chạy ngay sau LAB02)</button>
+          <div id="sample-data-c2" class="reveal-content">
+<pre>USE My_Classicmodels;
+
+INSERT INTO productlines (productLine, textDescription, htmlDescription, image) VALUES
+('Cars', 'Dòng xe hơi mô hình phổ thông', NULL, NULL),
+('Classic Cars', 'Xe cổ thập niên 1950–1970', NULL, NULL),
+('Motorcycles', 'Xe mô tô phân khối lớn', NULL, NULL),
+('Ships', 'Thuyền buồm và tàu biển', NULL, NULL);
+
+INSERT INTO products (productCode, productName, productLine, productScale, productVendor, productDescription, quantityInStock, buyPrice) VALUES
+('S10_1678', '1969 Harley Davidson Ultimate Chopper', 'Motorcycles', '1:10', 'Min Lin Diecast', 'Mô hình kim loại chi tiết cao', 7933, 48.81),
+('S10_1949', '1952 Alpine Renault 1300', 'Classic Cars', '1:10', 'Classic Metal Creations', 'Mở được cửa và nắp capo', 7305, 98.58),
+('S12_3380', '1968 Dodge Charger', 'Cars', '1:12', 'Welly Diecast Productions', 'Sơn tĩnh điện hai lớp', 9123, 75.16),
+('S18_3029', '1999 Yamaha Speed Boat', 'Ships', '1:18', 'Second Gear Diecast', 'Thân tàu bằng gỗ kết hợp hợp kim', 4259, 51.61);
+
+INSERT INTO orders (orderNumber, orderDate, requiredDate, shippedDate, status, comments, customerNumber) VALUES
+(10100, '2003-01-06 00:00:00', '2003-01-13 00:00:00', '2003-01-10 00:00:00', 'Shipped', NULL, 363),
+(10101, '2005-03-10 00:00:00', '2005-03-18 00:00:00', '2005-03-14 00:00:00', 'Shipped', 'Giao giờ hành chính', 128),
+(10102, '2005-05-01 00:00:00', '2005-05-10 00:00:00', NULL, 'In Process', NULL, 181);
+
+INSERT INTO orderdetails (orderNumber, productCode, quantityOrdered, priceEach, orderLineNumber) VALUES
+(10100, 'S10_1678', 30, 81.35, 1),
+(10100, 'S12_3380', 22, 110.00, 2),
+(10101, 'S10_1949', 45, 150.00, 1),
+(10102, 'S18_3029', 15, 72.50, 1);</pre>
+          </div>
+        </div>
+
+        <div class="callout callout-formula">
+          <div class="callout-title">📝 Ghi chép ngắn gọn đủ ôn thi (Unit 4)</div>
+          <p style="margin:0; font-size:0.9rem;">Chèn bảng <strong>Cha &rarr; Con</strong>; xóa bảng <strong>Con &rarr; Cha</strong>. Nhờ đã cài <code>ON UPDATE CASCADE</code> ở LAB02, khi sửa khóa chính ở bảng cha, MySQL tự cập nhật khóa ngoài bảng con! Quên <code>WHERE</code> ở <code>UPDATE/DELETE</code> là phá hủy toàn bảng.</p>
+        </div>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="csdl-ex-c2-lab9" aria-label="Xong LAB09 Bài 1 và 3" />
+              <strong>LAB09 · Chỉ làm Bài 1 (DML trên <code>My_Classicmodels</code>) &amp; Phần cơ bản Bài 3</strong>
+              <span class="badge badge-ok">Đúng tiên quyết</span>
+            </div>
+          </div>
+          <div class="ex-body">
+            • <strong>Bài 1:</strong> Thực hành thêm 1 sản phẩm thuộc dòng <code>'Cars'</code>, thêm 1 chi tiết đơn hàng, cập nhật số lượng tồn kho, và thử xóa dòng <code>'Ships'</code> ở <code>productlines</code> để quan sát lỗi <code>1451</code>.<br/>
+            • <strong>Bài 3 (phần khớp kiến thức hiện tại):</strong> Đổi <code>productLine</code> từ <code>'Cars'</code> thành <code>'Automobiles'</code> trên bảng cha <code>productlines</code>.<br/>
+            <em>Ghi chú lộ trình:</em> Phần thay thế chuỗi con trong <code>'Classic Cars'</code> bằng hàm <code>REPLACE()</code> sẽ mở rộng ở <strong>Chặng 3 Unit 3</strong>; còn <strong>LAB09 Bài 2</strong> (tạo <code>temp_orderdetails</code> từ tháng mới nhất) chuyển sang <strong>cuối Chặng 3</strong> sau khi bạn học xong <code>JOIN</code> + <code>Subquery</code>!
+          </div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-c2-lab9" data-label-closed="✅ Xem lời giải LAB09 Bài 1 &amp; Bài 3" data-label-open="Ẩn đáp án">✅ Xem lời giải LAB09 Bài 1 &amp; Bài 3</button>
+          </div>
+          <div id="sol-c2-lab9" class="reveal-content">
+<pre>-- Bài 1: Thực hành INSERT, UPDATE, DELETE &amp; thử vi phạm FK
+INSERT INTO products (productCode, productName, productLine, productScale, productVendor, productDescription, quantityInStock, buyPrice)
+VALUES ('S24_9999', '2026 Concept Roadster', 'Cars', '1:24', 'UET Diecast', 'Mẫu thử nghiệm', 50, 60.00);
+
+UPDATE products SET buyPrice = buyPrice * 1.1 WHERE productCode = 'S24_9999';
+
+-- Thử xóa 'Ships' khi vẫn còn 'S18_3029' tham chiếu -> MySQL chặn với Error 1451 (ON DELETE RESTRICT):
+DELETE FROM productlines WHERE productLine = 'Ships';
+-- Muốn xóa hợp lệ phải xóa (hoặc chuyển dòng) ở bảng con trước:
+DELETE FROM orderdetails WHERE productCode = 'S18_3029';
+DELETE FROM products WHERE productCode = 'S18_3029';
+DELETE FROM productlines WHERE productLine = 'Ships';
+
+-- Bài 3: Đổi 'Cars' -> 'Automobiles' ở bảng cha; nhờ ON UPDATE CASCADE ở LAB02, bảng products tự đổi theo!
+UPDATE productlines
+SET productLine = 'Automobiles'
+WHERE productLine = 'Cars';
+
+SELECT productCode, productName, productLine FROM products WHERE productCode IN ('S12_3380', 'S24_9999');</pre>
           </div>
         </article>
 
         <div style="display:flex; justify-content:space-between; gap:0.75rem; flex-wrap:wrap; margin-top:1.5rem;">
           <a class="btn" href="stage-01.html">← Chặng 1: Nền tảng</a>
-          <a class="btn btn-primary" href="stage-03.html">Sang Chặng 3: Đại số Quan hệ ↔ SQL (LAB03–08) →</a>
+          <a class="btn btn-primary" href="stage-03.html">Sang Chặng 3: Đại số Quan hệ ↔ SQL (Đủ LAB03–08 + LAB09 #2) →</a>
         </div>
       </section>
     </main>

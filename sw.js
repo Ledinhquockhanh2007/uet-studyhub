@@ -1,4 +1,4 @@
-const CACHE_NAME = "uet-studyhub-v4";
+const CACHE_NAME = "uet-studyhub-v5";
 const PRECACHE_URLS = [
   "./",
   "./index.html",

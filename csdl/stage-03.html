@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CSDL Chặng 3: Đại số Quan hệ ↔ MySQL 8 (LAB03–08) | UET StudyHub</title>
+  <title>CSDL Chặng 3: Đại số Quan hệ ↔ MySQL 8 (Đủ 6 Unit &amp; 28 Câu LAB03–08) | UET StudyHub</title>
   <link rel="stylesheet" href="../assets/style.css" />
   <meta name="theme-color" content="#4f46e5" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -26,8 +26,8 @@
         </div>
       </div>
       <nav class="top-nav">
-        <span class="progress-pill" data-progress-prefix="csdl3-u" data-progress-total="4">
-          Chặng 3: <strong data-progress-text>0/4 (0%)</strong>
+        <span class="progress-pill" data-progress-prefix="csdl3-u" data-progress-total="6">
+          Chặng 3: <strong data-progress-text>0/6 (0%)</strong>
         </span>
         <a class="nav-pill" href="stage-02.html">← Chặng 2</a>
         <a class="nav-pill" href="stage-04.html">Chặng 4 →</a>
@@ -38,23 +38,31 @@
 
   <div class="lesson-shell">
     <aside class="sidebar">
-      <div class="sidebar-title">Mục lục Chặng 3 (Trọng tâm SQL &amp; ĐSQH)</div>
+      <div class="sidebar-title">Mục lục Chặng 3 (6 Unit Song Song)</div>
       <ul class="toc-list">
         <li class="toc-item active">
           <input type="checkbox" class="toc-check" data-done-id="csdl3-u1" aria-label="Xong Unit 1" />
-          <a href="#u1">1. Các phép toán ĐSQH cơ bản (σ, π, ρ, ∪, ∩, −, ×)</a>
+          <a href="#u1">1. SELECT cơ bản (σ, π) ↔ LAB03 (5 câu)</a>
         </li>
         <li class="toc-item">
           <input type="checkbox" class="toc-check" data-done-id="csdl3-u2" aria-label="Xong Unit 2" />
-          <a href="#u2">2. Join, Outer Join, Gom nhóm ℱ &amp; Phép chia ÷</a>
+          <a href="#u2">2. Điều kiện nâng cao, Tập hợp ↔ LAB04 (4 câu)</a>
         </li>
         <li class="toc-item">
           <input type="checkbox" class="toc-check" data-done-id="csdl3-u3" aria-label="Xong Unit 3" />
-          <a href="#u3">3. Bảng Dịch ĐSQH ↔ MySQL 8 &amp; Lỗi LAB06</a>
+          <a href="#u3">3. Hàm Chuỗi, IF, Ngày giờ ↔ LAB05 (5 câu)</a>
         </li>
         <li class="toc-item">
           <input type="checkbox" class="toc-check" data-done-id="csdl3-u4" aria-label="Xong Unit 4" />
-          <a href="#u4">4. Đáp án BT Ch.3 (CONGTY, THƯ VIỆN) &amp; LAB03–08</a>
+          <a href="#u4">4. Kết nối JOIN (⋈, ⟕, ⟗) ↔ LAB07 (Câu 1–2)</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="csdl3-u5" aria-label="Xong Unit 5" />
+          <a href="#u5">5. Gom nhóm ℱ, GROUP BY ↔ LAB06 (5) + LAB07 (3–5)</a>
+        </li>
+        <li class="toc-item">
+          <input type="checkbox" class="toc-check" data-done-id="csdl3-u6" aria-label="Xong Unit 6" />
+          <a href="#u6">6. Subquery, Phép chia ÷ ↔ LAB08, LAB09 #2 &amp; BT Ch.3</a>
         </li>
       </ul>
       <div class="sidebar-divider"></div>
@@ -72,138 +80,617 @@
 
     <main class="lesson-main">
       <section class="hero">
-        <div class="hero-eyebrow">Chặng 3/6 · Trọng tâm ăn điểm số 1 (Chiếm 6 bài Lab: LAB03–08)</div>
-        <h1>Đại Số Quan Hệ ↔ SQL MySQL 8.0+ (Chọn, Kết Nối, Gom Nhóm &amp; Phép Chia)</h1>
-        <p>Thay vì viết SQL mò mẫm, bạn học đúng 1 mạch <strong>ĐSQH (trên giấy) ↔ SQL (trên máy)</strong>: Từ lọc đơn bảng (<code>LAB03–05</code>) → kết nối <code>JOIN</code> (<code>LAB07</code>) → gom nhóm <code>GROUP BY</code> (<code>LAB06</code>) → truy vấn lồng &amp; phép chia <code>NOT EXISTS</code> (<code>LAB08</code>).</p>
+        <div class="hero-eyebrow">Chặng 3/6 · Giảng song song ĐSQH ↔ MySQL 8.0+ &amp; Trọn bộ 28/28 câu LAB03–08</div>
+        <h1>Đại Số Quan Hệ &amp; Truy Vấn SQL Từ Cơ Bản Đến Nâng Cao</h1>
+        <p>Mỗi Unit học trọn vẹn lý thuyết ĐSQH + cú pháp SQL tương ứng rồi mới giao đúng phần bài tập khớp kiến thức tiên quyết (đặc biệt tách riêng <strong>LAB07 câu 4–5 &amp; câu 3</strong> sang sau khi học <code>GROUP BY</code>, và chuyển <strong>LAB09 Bài 2</strong> vào cuối Unit 6).</p>
+        <div class="reveal-box" style="margin-bottom:0;">
+          <button type="button" class="btn btn-sm btn-primary" data-reveal-btn="schema-cm" data-label-closed="🗺️ Xem Sơ đồ 8 bảng Classicmodels (Tra cột để viết LAB03–09)" data-label-open="Ẩn sơ đồ Classicmodels">🗺️ Xem Sơ đồ 8 bảng Classicmodels (Tra cột để viết LAB03–09)</button>
+          <div id="schema-cm" class="reveal-content">
+<pre>offices(<u>officeCode</u>, city, phone, addressLine1, addressLine2, state, country, postalCode, territory)
+employees(<u>employeeNumber</u>, lastName, firstName, extension, email, officeCode→offices, reportsTo→employees, jobTitle)
+customers(<u>customerNumber</u>, customerName, contactLastName, contactFirstName, phone, addressLine1, addressLine2, city, state, postalCode, country, salesRepEmployeeNumber→employees, creditLimit)
+payments(<u>customerNumber→customers, checkNumber</u>, paymentDate, amount)
+orders(<u>orderNumber</u>, orderDate, requiredDate, shippedDate, status, comments, customerNumber→customers)
+orderdetails(<u>orderNumber→orders, productCode→products</u>, quantityOrdered, priceEach, orderLineNumber)
+products(<u>productCode</u>, productName, productLine→productlines, productScale, productVendor, productDescription, quantityInStock, buyPrice, MSRP)
+productlines(<u>productLine</u>, textDescription, htmlDescription, image)</pre>
+          </div>
+        </div>
       </section>
 
+      <!-- ==================================================================
+           UNIT 1: BASIC SELECT, DISTINCT, WHERE, IS NULL, LIMIT <-> LAB03
+           ================================================================== -->
       <section id="u1" class="unit-section">
         <div class="unit-header">
           <div>
-            <div class="unit-kicker">Unit 1 · Nhóm phép toán một ngôi &amp; tập hợp</div>
-            <h2>Phép Chọn <code>&sigma;</code>, Phép Chiếu <code>&pi;</code>, Đổi tên <code>&rho;</code> &amp; <code>&cup;, &cap;, &minus;, &times;</code></h2>
+            <div class="unit-kicker">Unit 1 · Đơn bảng cơ bản (LAB03)</div>
+            <h2>Phép Chọn <code>&sigma;</code>, Phép Chiếu <code>&pi;</code> &harr; <code>SELECT [DISTINCT] ... WHERE ... LIMIT</code></h2>
           </div>
           <button type="button" class="unit-done-toggle" data-done-id="csdl3-u1">○ Đánh dấu đã xong</button>
+        </div>
+
+        <h3>1. Giảng giải bản chất &amp; Đối chiếu ĐSQH &harr; SQL</h3>
+        <ul>
+          <li><strong>Phép chọn <code>&sigma;<sub>p</sub>(R)</code>:</strong> Lọc <em>dòng</em> thỏa mãn vị từ <code>p</code> (có tính giao hoán: <code>&sigma;<sub>p</sub>(&sigma;<sub>q</sub>(R)) = &sigma;<sub>q</sub>(&sigma;<sub>p</sub>(R)) = &sigma;<sub>p &and; q</sub>(R)</code>). Tương ứng mệnh đề <code>WHERE p</code> trong SQL.</li>
+          <li><strong>Phép chiếu <code>&pi;<sub>A1, A2</sub>(R)</code>:</strong> Giữ lại các <em>cột</em> chỉ định và <strong>tự động khử dòng trùng</strong> (ngữ nghĩa tập hợp — không giao hoán!). Trong SQL, muốn tương đương đúng ngữ nghĩa tập hợp của <code>&pi;</code> bắt buộc phải viết <strong><code>SELECT DISTINCT</code></strong> (nếu thiếu <code>DISTINCT</code>, SQL trả về đa tập <em>bag</em> vẫn giữ nguyên các dòng trùng!).</li>
+          <li><strong>Kiểm tra <code>NULL</code>:</strong> Phép so sánh <code>reportsTo = NULL</code> luôn trả về <code>UNKNOWN</code> (vô hiệu trong <code>WHERE</code>!). Muốn lọc rỗng phải dùng <code>IS NULL</code> hoặc <code>IS NOT NULL</code>.</li>
+          <li><strong>Giới hạn dòng <code>LIMIT</code>:</strong> <code>LIMIT N</code> lấy <code>N</code> dòng đầu; <code>LIMIT S, N</code> bỏ <code>S</code> dòng đầu (đếm từ 0) rồi lấy <code>N</code> dòng.</li>
+        </ul>
+
+        <h3>2. Ví dụ minh họa &amp; Cú pháp cần nhớ</h3>
+        <div class="grid-2">
+          <div class="callout callout-intuition" style="margin:0;">
+            <div class="callout-title">Ví dụ từng bước</div>
+            <p style="margin:0; font-size:0.88rem;">Đề: <em>"Lấy danh sách không trùng các mã khách hàng đã từng đặt đơn hàng bị hủy, chỉ xem 5 mã đầu"</em>.<br/>
+            B1: Lọc đơn hủy <code>WHERE status = 'Cancelled'</code>.<br/>
+            B2: Chiếu khử trùng <code>SELECT DISTINCT customerNumber</code>.<br/>
+            B3: Cắt 5 dòng <code>LIMIT 5</code>.</p>
+          </div>
+          <div>
+<pre style="margin:0;">SELECT [DISTINCT] cot_1, cot_2
+FROM ten_bang
+WHERE dieu_kien_1 AND/OR NOT dieu_kien_2
+  AND cot_x IS [NOT] NULL
+LIMIT [offset,] count;</pre>
+          </div>
+        </div>
+
+        <div class="callout callout-formula">
+          <div class="callout-title">📝 Ghi chép ngắn gọn đủ ôn thi (Unit 1)</div>
+          <p style="margin:0; font-size:0.9rem;"><code>&pi;</code> trong ĐSQH = <strong><code>SELECT DISTINCT</code></strong> (loại trùng!). <code>&sigma;</code> giao hoán, <code>&pi;</code> không giao hoán. So <code>NULL</code> bắt buộc dùng <code>IS [NOT] NULL</code>. Ngày kiểu <code>DATETIME</code> muốn khớp cả ngày dùng <code>DATE(col) = 'YYYY-MM-DD'</code> hoặc <code>&gt;= ... AND &lt; ngày_hôm_sau</code>.</p>
+        </div>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="csdl-ex-lab03" aria-label="Xong đủ 5 câu LAB03" />
+              <strong>LAB03 · Toàn bộ 5 câu thực hành đơn bảng (1–5)</strong>
+              <span class="badge badge-ok">Đủ 5/5 câu</span>
+            </div>
+          </div>
+          <div class="ex-body">
+            1) Nhân viên chưa có người quản lý (<code>reportsTo</code> chưa xác định). ·
+            2) Danh sách <code>customerNumber</code> đã phát sinh giao dịch thanh toán (<code>payments</code>). ·
+            3) Đơn hàng đã giao đúng ngày 18/01/2003. ·
+            4) Đơn đặt trong tháng 4/2005 có trạng thái <code>'Shipped'</code>. ·
+            5) Sản phẩm thuộc dòng <code>'Classic Cars'</code>.
+          </div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-lab03" data-label-closed="✅ Xem lời giải chi tiết cả 5 câu LAB03" data-label-open="Ẩn lời giải">✅ Xem lời giải chi tiết cả 5 câu LAB03</button>
+          </div>
+          <div id="sol-lab03" class="reveal-content">
+<pre>-- LAB03 Câu 1: Nhân viên có reportsTo chưa xác định (bắt buộc IS NULL!)
+SELECT * FROM employees WHERE reportsTo IS NULL;
+
+-- LAB03 Câu 2: Khách hàng đã thanh toán (1 KH có thể trả nhiều lần -> phải DISTINCT để giống phép chiếu π!)
+SELECT DISTINCT customerNumber FROM payments;
+
+-- LAB03 Câu 3: Giao hàng ngày 18/01/2003 (Chú ý shippedDate là DATETIME nên dùng khoảng [00:00:00 .. ngày sau) hoặc DATE())
+SELECT * FROM orders WHERE DATE(shippedDate) = '2003-01-18';
+-- Hoặc tối ưu index hơn: WHERE shippedDate >= '2003-01-18 00:00:00' AND shippedDate < '2003-01-19 00:00:00';
+
+-- LAB03 Câu 4: Đặt trong tháng 4/2005 và trạng thái 'Shipped'
+SELECT * FROM orders
+WHERE orderDate >= '2005-04-01' AND orderDate < '2005-05-01' AND status = 'Shipped';
+
+-- LAB03 Câu 5: Sản phẩm thuộc dòng 'Classic Cars'
+SELECT * FROM products WHERE productLine = 'Classic Cars';</pre>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================================================================
+           UNIT 2: IN, BETWEEN, LIKE, ORDER BY, SET OPS <-> LAB04
+           ================================================================== -->
+      <section id="u2" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 2 · Điều kiện nâng cao &amp; Tập hợp (LAB04)</div>
+            <h2><code>IN</code>, <code>BETWEEN</code>, <code>LIKE</code>, Cột Suy Diễn, <code>ORDER BY</code> &amp; <code>&cup;, &cap;, &minus;</code></h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="csdl3-u2">○ Đánh dấu đã xong</button>
+        </div>
+
+        <h3>1. Giảng giải bản chất &amp; Cú pháp cần nhớ</h3>
+        <div class="grid-2">
+          <div>
+            <ul style="font-size:0.9rem; margin:0; padding-left:1.15rem;">
+              <li><strong><code>cot IN (v1, v2, ...)</code>:</strong> Rút gọn của <code>cot = v1 OR cot = v2 ...</code>. <em>(Cảnh báo: <code>x NOT IN (1, NULL)</code> luôn trả về <code>UNKNOWN</code> → kết quả rỗng! Nếu tập có khả năng chứa NULL, phải tránh <code>NOT IN</code>).</em></li>
+              <li><strong><code>cot BETWEEN a AND b</code>:</strong> Tính <strong>cả 2 đầu mút</strong> (<code>a &le; cot &le; b</code>). Bẫy: với cột <code>DATETIME</code>, <code>BETWEEN '2003-01-10' AND '2003-03-10'</code> chỉ chạy đến <code>2003-03-10 00:00:00</code> (dễ sót phần giờ trong ngày cuối nếu cột có lưu giờ!).</li>
+              <li><strong><code>LIKE</code>:</strong> <code>%</code> khớp chuỗi độ dài &ge; 0; <code>_</code> khớp đúng 1 ký tự. MySQL mặc định so khớp chuỗi không phân biệt hoa-thường theo collation <code>_ci</code>.</li>
+            </ul>
+          </div>
+          <div>
+            <ul style="font-size:0.9rem; margin:0; padding-left:1.15rem;">
+              <li><strong>Thuộc tính suy diễn &amp; <code>ORDER BY</code>:</strong> Viết phép tính ngay trong <code>SELECT</code> kèm <code>AS bí_danh</code>, rồi sắp xếp <code>ORDER BY cot1 DESC, cot2 ASC</code> (có thể sắp xếp theo bí danh hoặc số thứ tự cột).</li>
+              <li><strong>Phép toán tập hợp (<code>&cup;, &cap;, &minus;</code>):</strong> Đòi hỏi 2 nhánh <code>SELECT</code> <strong>tương thích hợp</strong> (cùng số cột &amp; kiểu tương thích). SQL: <code>UNION</code> (loại trùng = <code>&cup;</code>) vs <code>UNION ALL</code> (giữ trùng). Từ <strong>MySQL 8.0.31+</strong> đã hỗ trợ thẳng <code>INTERSECT</code> (<code>&cap;</code>) và <code>EXCEPT</code> (<code>&minus;</code>); tên cột lấy theo câu <code>SELECT</code> đầu tiên.</li>
+              <li><strong>Phép đổi tên <code>&rho;<sub>S(B1..Bn)</sub>(R)</code>:</strong> Đổi tên bảng/cột trong ĐSQH; tương đương dùng alias bảng &amp; <code>AS</code> trong SQL.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout callout-formula" style="margin-top:0.85rem;">
+          <div class="callout-title">📝 Ghi chép ngắn gọn đủ ôn thi (Unit 2)</div>
+          <p style="margin:0; font-size:0.9rem;">Tập hợp đầy đủ ĐSQH: <code>{&sigma;, &pi;, &cup;, &minus;, &times;}</code> (vì <code>R &cap; S = R &minus; (R &minus; S)</code>). Trong SQL: <code>BETWEEN</code> lấy cả 2 biên; <code>UNION</code> loại trùng còn <code>UNION ALL</code> giữ trùng và chạy nhanh hơn.</p>
+        </div>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="csdl-ex-lab04" aria-label="Xong đủ 4 câu LAB04" />
+              <strong>LAB04 · Toàn bộ 4 câu thực hành (1–4)</strong>
+              <span class="badge badge-ok">Đủ 4/4 câu</span>
+            </div>
+          </div>
+          <div class="ex-body">
+            1) Dùng <code>IN</code> (và viết cách 2 dùng <code>OR</code>) tìm khách hàng ở <code>'Nantes'</code> và <code>'Lyon'</code>. ·
+            2) Dùng <code>BETWEEN</code> (và cách 2 dùng <code>AND</code>) tìm đơn có <code>shippedDate</code> từ 10/01/2003 đến 10/03/2003. ·
+            3) Dùng <code>LIKE</code> tìm các dòng sản phẩm chứa chữ <code>'CARS'</code>. ·
+            4) Lấy 10 sản phẩm có <code>quantityInStock</code> lớn nhất.
+          </div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-lab04" data-label-closed="✅ Xem lời giải chi tiết cả 4 câu LAB04" data-label-open="Ẩn lời giải">✅ Xem lời giải chi tiết cả 4 câu LAB04</button>
+          </div>
+          <div id="sol-lab04" class="reveal-content">
+<pre>-- LAB04 Câu 1: Hai cách với IN và OR
+SELECT * FROM customers WHERE city IN ('Nantes', 'Lyon');
+SELECT * FROM customers WHERE city = 'Nantes' OR city = 'Lyon';
+
+-- LAB04 Câu 2: Hai cách với BETWEEN và AND
+SELECT * FROM orders WHERE shippedDate BETWEEN '2003-01-10 00:00:00' AND '2003-03-10 23:59:59';
+SELECT * FROM orders WHERE shippedDate &gt;= '2003-01-10' AND shippedDate &lt; '2003-03-11';
+
+-- LAB04 Câu 3: LIKE chứa từ 'CARS'
+SELECT * FROM productlines WHERE productLine LIKE '%CARS%';
+
+-- LAB04 Câu 4: 10 sản phẩm tồn kho nhiều nhất
+SELECT productCode, productName, quantityInStock
+FROM products
+ORDER BY quantityInStock DESC
+LIMIT 10;</pre>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================================================================
+           UNIT 3: FUNCTIONS (STRING, IF, DATE/TIME) <-> LAB05 + LAB09 #3
+           ================================================================== -->
+      <section id="u3" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 3 · Hàm Xử Lý Dữ Liệu MySQL 8 (LAB05 + Mở rộng LAB09 #3)</div>
+            <h2>Hàm Chuỗi, Điều Kiện <code>IF</code>, Ngày Giờ &amp; <code>LAST_INSERT_ID()</code></h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="csdl3-u3">○ Đánh dấu đã xong</button>
         </div>
 
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Phép toán</th>
-                <th>Ký hiệu &amp; Ví dụ</th>
-                <th>Tính chất &amp; Bẫy trắc nghiệm</th>
+                <th>Nhóm hàm</th>
+                <th>Cú pháp chuẩn trong MySQL 8</th>
+                <th>Lưu ý thực hành / Ví dụ mẫu</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Chọn (Select)</strong></td>
-                <td><code>&sigma;<sub>điều_kiện</sub>(R)</code></td>
-                <td>Lọc <strong>dòng</strong> (chiều ngang). <strong>Có tính giao hoán:</strong> <code>&sigma;<sub>p</sub>(&sigma;<sub>q</sub>(R)) = &sigma;<sub>q</sub>(&sigma;<sub>p</sub>(R)) = &sigma;<sub>p&and;q</sub>(R)</code>. Số cột giữ nguyên.</td>
+                <td><strong>Chuỗi (String)</strong></td>
+                <td><code>SUBSTRING(s, pos, len)</code> / <code>LEFT(s, len)</code><br/><code>CONCAT(s1, s2, ...)</code><br/><code>REPLACE(s, old, new)</code></td>
+                <td><code>pos</code> trong SQL <strong>đếm từ 1</strong> (khác Java/C từ 0!). Nếu bất kỳ đối số nào của <code>CONCAT</code> là <code>NULL</code> thì kết quả ra <code>NULL</code> (an toàn hơn dùng <code>CONCAT_WS</code>).</td>
               </tr>
               <tr>
-                <td><strong>Chiếu (Project)</strong></td>
-                <td><code>&pi;<sub>A, B</sub>(R)</code></td>
-                <td>Chọn <strong>cột</strong> (chiều dọc) và <strong>tự động loại bỏ dòng trùng</strong> (khác với <code>SELECT</code> thường trong SQL!). <strong>Không có tính giao hoán!</strong></td>
+                <td><strong>Điều kiện (Conditional)</strong></td>
+                <td><code>IF(cond, val_true, val_false)</code><br/><code>IFNULL(x, fallback)</code><br/><code>CASE WHEN ... THEN ... END</code></td>
+                <td><code>IF(shippedDate IS NULL, 'Chưa giao', 'Đã giao')</code>; chuẩn SQL tổng quát ưu tiên <code>CASE WHEN</code> khi có &ge; 3 nhánh.</td>
               </tr>
               <tr>
-                <td><strong>Đổi tên (Rename)</strong></td>
-                <td><code>&rho;<sub>S(B1..Bn)</sub>(R)</code></td>
-                <td>Đổi tên quan hệ/thuộc tính (bắt buộc phải dùng trước khi <code>SELF JOIN</code> hoặc <code>Natural Join</code>).</td>
+                <td><strong>Tự tăng vừa chèn</strong></td>
+                <td><code>LAST_INSERT_ID()</code></td>
+                <td>Trả về giá trị <code>AUTO_INCREMENT</code> vừa sinh ra của phiên kết nối hiện tại (rất hữu ích khi chèn bảng <code>orders</code> rồi lấy ID chèn tiếp <code>orderdetails</code>).</td>
               </tr>
               <tr>
-                <td><strong>Tập hợp <code>&cup;, &cap;, &minus;</code></strong></td>
-                <td><code>R &cup; S, R &cap; S, R &minus; S</code></td>
-                <td>Điều kiện bắt buộc: <strong>Tương thích hợp</strong> (cùng số cột <code>n</code> và từng cặp cột cùng miền giá trị).</td>
-              </tr>
-              <tr>
-                <td><strong>Tích Đề-các <code>&times;</code></strong></td>
-                <td><code>R &times; S</code></td>
-                <td>Ghép mọi cặp dòng: có <code>deg(R)+deg(S)</code> cột và <code>|R|&times;|S|</code> dòng.</td>
+                <td><strong>Thời gian (Date &amp; Time)</strong></td>
+                <td><code>DATEDIFF(d1, d2)</code><br/><code>ADDDATE(d, INTERVAL n DAY)</code><br/><code>EXTRACT(YEAR/MONTH FROM d)</code></td>
+                <td><strong>Chú ý chiều trừ:</strong> <code>DATEDIFF(d1, d2) = d1 - d2</code> (tính theo ngày)! Giao sớm hơn hạn nghĩa là <code>shippedDate &lt; requiredDate</code> hoặc <code>DATEDIFF(requiredDate, shippedDate) &gt; 0</code>.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
         <div class="callout callout-formula">
-          <div class="callout-title">Tập đầy đủ các phép ĐSQH (Hay hỏi lý thuyết!)</div>
-          <p style="margin:0;">Chỉ cần <strong>5 phép cơ bản</strong> <code>{&sigma;, &pi;, &cup;, &minus;, &times;}</code> là biểu diễn được MỌI phép còn lại:
-          <code>R &cap; S = R &minus; (R &minus; S)</code> · <code>R &bowtie;<sub>c</sub> S = &sigma;<sub>c</sub>(R &times; S)</code> · Phép chia <code>R &divide; S</code> cũng quy về <code>&pi;, &times;, &minus;</code>!</p>
-        </div>
-      </section>
-
-      <section id="u2" class="unit-section">
-        <div class="unit-header">
-          <div>
-            <div class="unit-kicker">Unit 2 · Kết nối, Gom nhóm &amp; Phép chia "với mọi"</div>
-            <h2><code>&bowtie;</code> Join, Outer Join, Hàm gộp <code>&#8497;</code> &amp; Phép chia <code>&divide;</code></h2>
-          </div>
-          <button type="button" class="unit-done-toggle" data-done-id="csdl3-u2">○ Đánh dấu đã xong</button>
+          <div class="callout-title">📝 Ghi chép ngắn gọn đủ ôn thi (Unit 3)</div>
+          <p style="margin:0; font-size:0.9rem;"><code>SUBSTRING(s, 1, 50)</code> bắt đầu từ 1; <code>DATEDIFF(a, b) = a - b</code>; lọc tháng/năm dùng <code>YEAR(col)</code> &amp; <code>MONTH(col)</code> hoặc <code>EXTRACT(MONTH FROM col)</code>; thay chuỗi con dùng <code>REPLACE(col, old, new)</code>.</p>
         </div>
 
-        <ul>
-          <li><strong><code>&theta;-join</code> &amp; <code>Equi-join</code>:</strong> Ghép dòng theo điều kiện; <code>n</code> bảng cần ít nhất <code>n - 1</code> điều kiện kết nối. Dòng có giá trị nối bằng <code>NULL</code> <strong>không bao giờ</strong> khớp trong Inner/Natural Join.</li>
-          <li><strong>Natural Join (<code>R * S</code>):</strong> Tự nối theo các cột <strong>trùng tên</strong> và giữ lại 1 bản sao cột đó. <em>Bẫy:</em> Nếu 2 bảng vô tình có 2 cột cùng tên khác nghĩa (như <code>Ten</code> của NV và <code>Ten</code> của Phòng) mà quên <code>&rho;</code> đổi tên → ra kết quả rỗng/sai!</li>
-          <li><strong>Outer Join (<code>&#x27d5;</code> Trái, <code>&#x27d6;</code> Phải, <code>&#x27d7;</code> Đầy đủ):</strong> Giữ lại cả dòng mồ côi không khớp và điền <code>NULL</code> vào phần thiếu.</li>
-          <li><strong>Gom nhóm &amp; Thống kê (<code><sub>&lt;cột_nhóm&gt;</sub> &#8497; <sub>&lt;hàm_tổng_hợp&gt;</sub> (R)</code>):</strong> Trả về 1 quan hệ mới gồm cột nhóm + kết quả <code>COUNT, SUM, AVG, MIN, MAX</code>. Nếu không có cột nhóm thì toàn bảng gộp thành <strong>đúng 1 dòng</strong>.</li>
-          <li><strong>Phép chia <code>R(Z) &divide; S(X)</code> (với <code>Y = Z &minus; X</code>):</strong> Tìm mọi giá trị <code>y &isin; Y</code> sao cho ghép với <strong>TẤT CẢ</strong> mọi <code>x &isin; S</code> đều xuất hiện trong <code>R</code>.<br/>
-          Công thức quy đổi: <code>T<sub>1</sub> &larr; &pi;<sub>Y</sub>(R)</code>; <code>T<sub>2</sub> &larr; &pi;<sub>Y</sub>((T<sub>1</sub> &times; S) &minus; R)</code> (những <code>y</code> bị thiếu ít nhất 1 <code>x</code>); Kết quả = <code>T<sub>1</sub> &minus; T<sub>2</sub></code>.</li>
-        </ul>
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="csdl-ex-lab05" aria-label="Xong đủ 5 câu LAB05" />
+              <strong>LAB05 · Toàn bộ 5 câu thực hành (1–5) &amp; Mở rộng LAB09 Bài 3 với <code>REPLACE()</code></strong>
+              <span class="badge badge-ok">Đủ 5/5 câu</span>
+            </div>
+          </div>
+          <div class="ex-body">
+            1) 50 ký tự đầu của <code>productDescription</code> đặt tên <code>'Title of products'</code>. ·
+            2) Mô tả nhân viên dạng <code>'Fullname, jobTitle'</code>. ·
+            3) Cập nhật <code>jobTitle = 'Sales Rep'</code> thành <code>'Sales Representative'</code>. ·
+            4) Lấy 5 đơn hàng giao sớm hơn hạn (<code>requiredDate</code>). ·
+            5) Đơn đặt tháng 5/2005 chưa có ngày giao (<code>shippedDate</code> là NULL). ·
+            <em>Mở rộng LAB09 #3:</em> Đổi toàn bộ chữ <code>'Cars'</code> trong <code>productLine</code> (kể cả <code>'Classic Cars'</code>) bằng <code>REPLACE()</code>.
+          </div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-lab05" data-label-closed="✅ Xem lời giải chi tiết cả 5 câu LAB05 + LAB09 #3" data-label-open="Ẩn lời giải">✅ Xem lời giải chi tiết cả 5 câu LAB05 + LAB09 #3</button>
+          </div>
+          <div id="sol-lab05" class="reveal-content">
+<pre>-- LAB05 Câu 1: 50 ký tự đầu (dùng SUBSTRING(..., 1, 50) hoặc LEFT(..., 50))
+SELECT SUBSTRING(productDescription, 1, 50) AS `Title of products` FROM products;
+
+-- LAB05 Câu 2: Ghép 'FirstName LastName, jobTitle'
+SELECT CONCAT(firstName, ' ', lastName, ', ', jobTitle) AS employeeDesc FROM employees;
+
+-- LAB05 Câu 3: Cập nhật chức danh
+UPDATE employees SET jobTitle = 'Sales Representative' WHERE jobTitle = 'Sales Rep';
+
+-- LAB05 Câu 4: 5 đơn giao sớm hơn ngày yêu cầu
+SELECT * FROM orders
+WHERE shippedDate IS NOT NULL AND DATEDIFF(requiredDate, shippedDate) &gt; 0
+LIMIT 5;
+
+-- LAB05 Câu 5: Đơn tháng 5/2005 chưa rõ ngày giao
+SELECT * FROM orders
+WHERE EXTRACT(YEAR FROM orderDate) = 2005
+  AND EXTRACT(MONTH FROM orderDate) = 5
+  AND shippedDate IS NULL;
+
+-- Mở rộng LAB09 Bài 3 dùng REPLACE() (nếu FK cài ON UPDATE CASCADE, sửa ở cha sẽ tự lan sang products!):
+UPDATE productlines
+SET productLine = REPLACE(productLine, 'Cars', 'Automobiles')
+WHERE productLine LIKE '%Cars%';</pre>
+          </div>
+        </article>
       </section>
 
-      <section id="u3" class="unit-section">
+      <!-- ==================================================================
+           UNIT 4: JOINS <-> LAB07 (EX 1 & 2 ONLY!)
+           ================================================================== -->
+      <section id="u4" class="unit-section">
         <div class="unit-header">
           <div>
-            <div class="unit-kicker">Unit 3 · Bảng dịch song song + Chuẩn hóa MySQL 8</div>
-            <h2>Bảng Dịch Tương Tác ĐSQH &harr; SQL &amp; Đính Chính LAB06</h2>
+            <div class="unit-kicker">Unit 4 · Kết nối nhiều bảng (Đúng tiên quyết: Chỉ giao LAB07 câu 1–2)</div>
+            <h2>Tích <code>&times;</code>, Kết nối <code>&bowtie;</code>, <code>&x27d5; LEFT JOIN</code>, <code>SELF JOIN</code> &amp; Mô phỏng <code>FULL OUTER JOIN</code></h2>
           </div>
-          <button type="button" class="unit-done-toggle" data-done-id="csdl3-u3">○ Đánh dấu đã xong</button>
+          <button type="button" class="unit-done-toggle" data-done-id="csdl3-u4">○ Đánh dấu đã xong</button>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3>1. Các phép nối song song ĐSQH &harr; SQL</h3>
+            <ul style="font-size:0.9rem; margin:0; padding-left:1.15rem;">
+              <li><strong><code>&theta;-join</code> &amp; <code>Equi-join</code> (<code>R &bowtie;<sub>c</sub> S = &sigma;<sub>c</sub>(R &times; S)</code>):</strong> Nối <code>k</code> bảng cần tối thiểu <code>k - 1</code> điều kiện nối (thiếu → nổ tích Đề-các!). Dòng có cột nối bằng <code>NULL</code> <strong>không bao giờ khớp</strong> trong Inner/Natural Join.</li>
+              <li><strong>Natural Join (<code>R * S</code>):</strong> Tự nối theo mọi cột <em>cùng tên</em> và gộp còn 1 cột. Khi thi SQL ưu tiên viết rõ <strong><code>INNER JOIN ... ON</code></strong> để tránh nối nhầm cột trùng tên khác nghĩa.</li>
+              <li><strong>Anti-Join bằng <code>LEFT JOIN</code> (<code>R &#x27d5; S</code>):</strong> Lấy mọi dòng bên trái + cột phải thành <code>NULL</code> nếu không khớp. Lọc <code>WHERE s.pk IS NULL</code> chính là phép trừ tìm những đối tượng <strong>"chưa từng phát sinh..."</strong>!</li>
+              <li><strong><code>SELF JOIN</code>:</strong> Nối một bảng với chính nó (ví dụ <code>employees.reportsTo = manager.employeeNumber</code>) — bắt buộc đặt 2 alias riêng (<code>e1</code>, <code>e2</code>).</li>
+            </ul>
+          </div>
+          <div class="callout callout-trap" style="margin:0;">
+            <div class="callout-title">2. Sửa lỗi P0: Mô phỏng <code>FULL OUTER JOIN</code> trong MySQL 8 không mất dòng trùng!</div>
+            <p style="font-size:0.87rem; margin:0 0 0.45rem;">MySQL chưa hỗ trợ từ khóa <code>FULL OUTER JOIN</code>. Nhiều tài liệu dạy viết <code>LEFT JOIN ... UNION ... RIGHT JOIN</code> là <strong>CHƯA CHUẨN</strong> vì <code>UNION</code> tự động khử mất các cặp dòng trùng hợp lệ vốn có trong kết quả <code>JOIN</code> (làm sai bội số multiset khi đếm/tính tổng!).</p>
+<pre style="margin:0;">-- Cách mô phỏng CHUẨN (bảo toàn 100% bội số dòng của R ⟗ S):
+SELECT r.*, s.*
+FROM R r LEFT JOIN S s ON r.A = s.A
+UNION ALL
+SELECT r.*, s.*
+FROM R r RIGHT JOIN S s ON r.A = s.A
+WHERE r.A IS NULL;  -- Chỉ lấy thêm dòng mồ côi bên phải chưa xuất hiện ở LEFT JOIN!</pre>
+          </div>
+        </div>
+
+        <div class="callout callout-formula" style="margin-top:0.85rem;">
+          <div class="callout-title">📝 Ghi chép ngắn gọn đủ ôn thi (Unit 4)</div>
+          <p style="margin:0; font-size:0.9rem;">Tìm A "không có" B: <code>SELECT a.* FROM A a LEFT JOIN B b ON ... WHERE b.pk IS NULL</code> (hoặc <code>&pi;_A - &pi;_A(A &bowtie; B)</code>). Mô phỏng <code>FULL OUTER JOIN</code> bắt buộc dùng <code>LEFT JOIN UNION ALL RIGHT JOIN WHERE left.key IS NULL</code>.</p>
+        </div>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="csdl-ex-lab07-12" aria-label="Xong LAB07 Câu 1-2" />
+              <strong>LAB07 · Câu 1 &amp; Câu 2 (JOIN thuần — đúng tiên quyết)</strong>
+              <span class="badge badge-ok">2/5 câu của LAB07</span>
+            </div>
+          </div>
+          <div class="ex-body">
+            1) Lấy thông tin các nhân viên và văn phòng (<code>offices</code>) nơi họ làm việc. ·
+            2) Lấy thông tin các sản phẩm (<code>products</code>) mà <strong>chưa có ai đặt mua</strong> (<code>orderdetails</code>).<br/>
+            <em>Lưu ý tiên quyết:</em> <strong>LAB07 Câu 3, 4, 5</strong> cần hàm <code>SUM / COUNT</code> và <code>GROUP BY</code> nên được xếp sau khi học Unit 5!
+          </div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-lab07-12" data-label-closed="✅ Xem lời giải LAB07 Câu 1 &amp; Câu 2" data-label-open="Ẩn lời giải">✅ Xem lời giải LAB07 Câu 1 &amp; Câu 2</button>
+          </div>
+          <div id="sol-lab07-12" class="reveal-content">
+<pre>-- LAB07 Câu 1: Nhân viên và văn phòng làm việc
+SELECT e.employeeNumber, CONCAT(e.firstName, ' ', e.lastName) AS fullName,
+       e.jobTitle, o.officeCode, o.city, o.country
+FROM employees e
+INNER JOIN offices o ON e.officeCode = o.officeCode;
+
+-- LAB07 Câu 2: Sản phẩm chưa từng được đặt (Anti-join bằng LEFT JOIN ... IS NULL)
+SELECT p.productCode, p.productName, p.productLine
+FROM products p
+LEFT JOIN orderdetails od ON p.productCode = od.productCode
+WHERE od.productCode IS NULL;</pre>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================================================================
+           UNIT 5: AGGREGATION & GROUP BY <-> LAB06 (5) + LAB07 (3-5)
+           ================================================================== -->
+      <section id="u5" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 5 · Gom nhóm &amp; Thống kê (LAB06 đủ 5 câu + LAB07 câu 3, 4, 5)</div>
+            <h2>Phép Gom Nhóm <code>&#8497;</code> &harr; <code>GROUP BY</code>, <code>HAVING</code> &amp; Đính Chính <code>LAB06</code></h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="csdl3-u5">○ Đánh dấu đã xong</button>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3>1. Lý thuyết &amp; Thứ tự thực thi logic 8 bước SQL</h3>
+            <ul style="font-size:0.9rem; margin:0; padding-left:1.15rem;">
+              <li><strong>ĐSQH: <code><sub>nhóm</sub> &#8497; <sub>hàm_gộp</sub> (R)</code>:</strong> Gom các dòng giống nhau trên tập thuộc tính <code>nhóm</code> (nếu không ghi thuộc tính nhóm thì toàn bảng gộp thành đúng 1 dòng). Các hàm chuẩn: <code>COUNT, SUM, AVG, MIN, MAX</code>.</li>
+              <li><strong>8 bước chạy ngầm của SQL:</strong> <code>1. FROM/JOIN</code> → <code>2. WHERE</code> (lọc dòng thô <em>trước</em> khi gom nhóm) → <code>3. GROUP BY</code> → <code>4. HAVING</code> (lọc nhóm <em>sau</em> khi tính hàm gộp!) → <code>5. SELECT</code> → <code>6. DISTINCT</code> → <code>7. ORDER BY</code> → <code>8. LIMIT</code>.</li>
+            </ul>
+          </div>
+          <div class="callout callout-trap" style="margin:0;">
+            <div class="callout-title">2. 3 Bẫy sống còn khi dùng <code>GROUP BY</code> trên MySQL 8</div>
+            <ol style="margin:0; padding-left:1.15rem; font-size:0.88rem;">
+              <li><strong><code>ONLY_FULL_GROUP_BY</code> (bật sẵn từ MySQL 5.7.5+ / 8.0):</strong> Mọi cột xuất hiện ở <code>SELECT</code> mà không nằm trong hàm gộp bắt buộc phải có mặt trong <code>GROUP BY</code> (trừ khi phụ thuộc hàm trực tiếp vào khóa của nhóm)!</li>
+              <li><strong><code>GROUP BY</code> không còn tự sort:</strong> Muốn sắp kết quả sau gom nhóm bắt buộc thêm <code>ORDER BY</code>.</li>
+              <li><strong>Lỗi sai ngay trong ví dụ trang 8 <code>LAB06_MYSQL.pdf</code>:</strong> Ví dụ cuối tài liệu LAB06 viết <code>SUM(priceEach) AS total</code> — <strong>SAI ngữ nghĩa</strong>, tổng tiền phải là <strong><code>SUM(quantityOrdered * priceEach)</code></strong>!</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="callout callout-formula" style="margin-top:0.85rem;">
+          <div class="callout-title">📝 Ghi chép ngắn gọn đủ ôn thi (Unit 5)</div>
+          <p style="margin:0; font-size:0.9rem;"><code>WHERE</code> lọc <em>từng dòng trước gom</em>; <code>HAVING</code> lọc <em>từng nhóm sau gom</em>. Lưu ý <code>COUNT(*)</code> đếm cả dòng có NULL, còn <code>COUNT(cột)</code> bỏ qua NULL! Khi đếm nhóm có thể rỗng sau <code>JOIN</code> (VD số sản phẩm từng dòng) phải dùng <code>LEFT JOIN</code> + <code>COUNT(p.productCode)</code>.</p>
+        </div>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="csdl-ex-lab06" aria-label="Xong đủ 5 câu LAB06" />
+              <strong>LAB06 · Toàn bộ 5 câu thực hành Gom nhóm &amp; Thống kê (1–5)</strong>
+              <span class="badge badge-ok">Đủ 5/5 câu</span>
+            </div>
+          </div>
+          <div class="ex-body">
+            1) Tên từng thành phố và số khách hàng ở thành phố đó. ·
+            2) Số đơn hàng trong tháng 3/2005; và số đơn hàng theo từng tháng của năm 2005. ·
+            3) 10 mã đơn hàng (<code>orderNumber</code>) có tổng giá trị cao nhất. ·
+            4) Dòng sản phẩm (<code>productLine</code>) và tổng <code>quantityInStock</code> của nhóm đó. ·
+            5) <code>customerNumber</code> và tổng số tiền khách đó đã thanh toán (<code>payments</code>).
+          </div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-lab06" data-label-closed="✅ Xem lời giải chi tiết cả 5 câu LAB06" data-label-open="Ẩn lời giải">✅ Xem lời giải chi tiết cả 5 câu LAB06</button>
+          </div>
+          <div id="sol-lab06" class="reveal-content">
+<pre>-- LAB06 Câu 1: Tên thành phố &amp; số lượng khách hàng
+SELECT city, COUNT(*) AS customerCount
+FROM customers
+GROUP BY city
+ORDER BY customerCount DESC;
+
+-- LAB06 Câu 2a: Tổng số đơn tháng 3/2005
+SELECT COUNT(*) AS marchOrders
+FROM orders
+WHERE YEAR(orderDate) = 2005 AND MONTH(orderDate) = 3;
+
+-- LAB06 Câu 2b: Số đơn hàng theo từng tháng trong năm 2005
+SELECT MONTH(orderDate) AS orderMonth, COUNT(*) AS orderCount
+FROM orders
+WHERE YEAR(orderDate) = 2005
+GROUP BY MONTH(orderDate)
+ORDER BY orderMonth;
+
+-- LAB06 Câu 3 (Đính chính quantityOrdered * priceEach): Top 10 đơn giá trị nhất
+SELECT orderNumber, SUM(quantityOrdered * priceEach) AS totalValue
+FROM orderdetails
+GROUP BY orderNumber
+ORDER BY totalValue DESC
+LIMIT 10;
+
+-- LAB06 Câu 4: Dòng sản phẩm và tổng tồn kho
+SELECT productLine, SUM(quantityInStock) AS totalStock
+FROM products
+GROUP BY productLine;
+
+-- LAB06 Câu 5: Mã khách hàng và tổng tiền đã thanh toán
+SELECT customerNumber, SUM(amount) AS totalPaid
+FROM payments
+GROUP BY customerNumber
+ORDER BY totalPaid DESC;</pre>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="csdl-ex-lab07-35" aria-label="Xong LAB07 Câu 3-5" />
+              <strong>LAB07 · Hoàn thành nốt Câu 3, Câu 4 &amp; Câu 5 (Kết hợp JOIN + GROUP BY)</strong>
+              <span class="badge badge-ok">3/5 câu còn lại của LAB07</span>
+            </div>
+          </div>
+          <div class="ex-body">
+            3) Thông tin đơn hàng tháng 3/2003 (<code>orderDate, requiredDate, status</code>) kèm tổng giá trị mỗi đơn. ·
+            4) Các dòng sản phẩm (<code>productlines</code>) và tổng số sản phẩm của dòng đó, sắp giảm dần theo số lượng. ·
+            5) Tên khách hàng và tổng số tiền họ đã mua (tính qua các đơn/chi tiết đơn hoặc <code>payments</code>).
+          </div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-lab07-35" data-label-closed="✅ Xem lời giải chi tiết LAB07 Câu 3, 4, 5" data-label-open="Ẩn lời giải">✅ Xem lời giải chi tiết LAB07 Câu 3, 4, 5</button>
+          </div>
+          <div id="sol-lab07-35" class="reveal-content">
+<pre>-- LAB07 Câu 3: Đơn hàng tháng 3/2003 &amp; tổng giá trị đơn
+-- Lưu ý ONLY_FULL_GROUP_BY: các cột orderDate, requiredDate, status phụ thuộc hàm vào PK o.orderNumber,
+-- nhưng liệt kê đủ trong GROUP BY đảm bảo chạy mọi cấu hình SQL_MODE!
+SELECT o.orderNumber, o.orderDate, o.requiredDate, o.status,
+       SUM(od.quantityOrdered * od.priceEach) AS totalValue
+FROM orders o
+INNER JOIN orderdetails od ON o.orderNumber = od.orderNumber
+WHERE o.orderDate &gt;= '2003-03-01' AND o.orderDate &lt; '2003-04-01'
+GROUP BY o.orderNumber, o.orderDate, o.requiredDate, o.status;
+
+-- LAB07 Câu 4: Dòng sản phẩm &amp; số lượng sản phẩm (dùng LEFT JOIN + COUNT(p.productCode) để dòng chưa có SP ra 0)
+SELECT pl.productLine, COUNT(p.productCode) AS totalProducts
+FROM productlines pl
+LEFT JOIN products p ON pl.productLine = p.productLine
+GROUP BY pl.productLine
+ORDER BY totalProducts DESC;
+
+-- LAB07 Câu 5: Tên khách hàng &amp; tổng giá trị đã mua (từ orders + orderdetails)
+SELECT c.customerNumber, c.customerName,
+       COALESCE(SUM(od.quantityOrdered * od.priceEach), 0) AS totalPurchased
+FROM customers c
+LEFT JOIN orders o ON c.customerNumber = o.customerNumber
+LEFT JOIN orderdetails od ON o.orderNumber = od.orderNumber
+GROUP BY c.customerNumber, c.customerName
+ORDER BY totalPurchased DESC;</pre>
+          </div>
+        </article>
+      </section>
+
+      <!-- ==================================================================
+           UNIT 6: SUBQUERY, DIVISION, TRANSLATOR <-> LAB08 (4) + LAB09 #2 + CH.3 RA
+           ================================================================== -->
+      <section id="u6" class="unit-section">
+        <div class="unit-header">
+          <div>
+            <div class="unit-kicker">Unit 6 · Truy vấn lồng, Phép chia &amp; Tổng hợp (LAB08 + LAB09 #2 + BT Ch.3)</div>
+            <h2>Subquery, Phép chia <code>&divide;</code> (<code>NOT EXISTS</code> kép) &amp; Toàn Bộ Truy Vấn Tổng Hợp</h2>
+          </div>
+          <button type="button" class="unit-done-toggle" data-done-id="csdl3-u6">○ Đánh dấu đã xong</button>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3>1. Subquery &amp; Khi nào chọn Subquery vs JOIN?</h3>
+            <ul style="font-size:0.9rem; margin:0; padding-left:1.15rem;">
+              <li><strong>Subquery không tương quan:</strong> Truy vấn con chạy độc lập 1 lần trước (VD <code>WHERE amount &gt; (SELECT AVG(amount) FROM payments)</code>).</li>
+              <li><strong>Subquery tương quan (Correlated):</strong> Truy vấn con tham chiếu tới cột của bảng ngoài (<code>WHERE EXISTS (...)</code>), đánh giá cho từng dòng bảng ngoài.</li>
+              <li><strong>3 vị trí đặt Subquery:</strong> Trong <code>WHERE</code> (<code>IN, EXISTS, &gt; ALL/ANY</code>), trong <code>SELECT</code> (phải trả về đúng 1 ô — scalar), và trong <code>FROM</code> (bảng dẫn xuất — bắt buộc đặt alias <code>AS t</code>!).</li>
+              <li><strong>Subquery vs JOIN:</strong> <code>JOIN</code> ghép bảng 1-N làm nhân bản dòng nếu không cẩn thận (nhiều khi cần <code>DISTINCT</code>), còn <code>WHERE col IN (...) / EXISTS (...)</code> giữ nguyên số dòng bảng ngoài không bị lặp!</li>
+            </ul>
+          </div>
+          <div class="callout callout-intuition" style="margin:0;">
+            <div class="callout-title">2. Phép chia <code>R(Z) &divide; S(X)</code> ("Tất cả mọi...")</div>
+            <p style="font-size:0.88rem; margin:0 0 0.45rem;">Cho <code>Y = Z &minus; X</code>. Tìm các phần tử <code>y &isin; Y</code> gắn với <strong>TẤT CẢ</strong> mọi <code>x &isin; S</code>:</p>
+            <div class="math-block" style="margin:0; font-size:0.82rem;">
+              T<sub>1</sub> &larr; &pi;<sub>Y</sub>(R)<br/>
+              T<sub>2</sub> &larr; &pi;<sub>Y</sub>((T<sub>1</sub> &times; S) &minus; R)  <small>(những y bị thiếu ít nhất 1 x)</small><br/>
+              R &divide; S = T<sub>1</sub> &minus; T<sub>2</sub>
+            </div>
+            <p style="font-size:0.85rem; margin:0.4rem 0 0;">Sang SQL viết bằng <strong><code>NOT EXISTS</code> kép</strong> hoặc <code>GROUP BY Y HAVING COUNT(DISTINCT X) = (SELECT COUNT(*) FROM S)</code>.</p>
+          </div>
         </div>
 
         <div class="sim-card" id="raSqlTranslator">
           <div class="sim-header">
-            <div class="sim-title">🔄 Bảng Dịch ĐSQH &harr; MySQL 8.0+ (Chọn dạng truy vấn)</div>
+            <div class="sim-title">🔄 Bảng Dịch ĐSQH &harr; MySQL 8.0+ (Đã cập nhật DISTINCT &amp; FULL OUTER JOIN)</div>
           </div>
           <div id="raSqlChips" class="preset-row"></div>
           <div id="raSqlView"></div>
         </div>
 
-        <div class="callout callout-trap">
-          <div class="callout-title">4 Bẫy SQL trong Slide/LAB cũ cần sửa theo MySQL 8.0+</div>
-          <ol style="margin:0; padding-left:1.2rem; font-size:0.9rem;">
-            <li><strong>Thứ tự thực thi logic 1 câu SQL (khác thứ tự gõ!):</strong> <code>FROM/JOIN</code> → <code>WHERE</code> → <code>GROUP BY</code> → <code>HAVING</code> → <code>SELECT</code> → <code>DISTINCT</code> → <code>ORDER BY</code> → <code>LIMIT</code>. Do đó <strong>KHÔNG được dùng alias ở <code>SELECT</code> trong <code>WHERE</code></strong>!</li>
-            <li><strong>Lỗi kinh điển ngay trong ví dụ <code>LAB06_MYSQL.pdf</code>:</strong> Tài liệu Lab viết <code>SUM(priceEach) AS total</code> để tính tổng tiền đơn hàng — <strong>SAI ngữ nghĩa</strong>, phải là <code>SUM(priceEach * quantityOrdered)</code>!</li>
-            <li><strong><code>GROUP BY</code> trong MySQL 8:</strong> Không còn tự sắp xếp tăng dần; muốn xếp thứ tự bắt buộc viết <code>ORDER BY</code>. Bật sẵn <code>ONLY_FULL_GROUP_BY</code>.</li>
-            <li><strong><code>FULL OUTER JOIN</code> &amp; Tập hợp:</strong> MySQL vẫn chưa có từ khóa <code>FULL OUTER JOIN</code> → dùng <code>LEFT JOIN ... UNION RIGHT JOIN ...</code>. Còn <code>INTERSECT / EXCEPT</code> mới có từ bản <strong>MySQL 8.0.31</strong>.</li>
-          </ol>
+        <div class="callout callout-formula">
+          <div class="callout-title">📝 Ghi chép ngắn gọn đủ ôn thi (Unit 6)</div>
+          <p style="margin:0; font-size:0.9rem;">Gặp từ khóa <em>"tất cả mọi..."</em> → dùng Phép chia <code>&divide;</code> trên giấy (<code>T<sub>1</sub> &minus; T<sub>2</sub></code>) và <code>NOT EXISTS</code> kép trên SQL. Subquery ở <code>FROM (...) AS alias</code> phải có alias; chèn dữ liệu từ tháng mới nhất dùng <code>INSERT INTO ... SELECT ... WHERE = (SELECT MAX(...))</code>.</p>
         </div>
-      </section>
 
-      <section id="u4" class="unit-section">
-        <div class="unit-header">
-          <div>
-            <div class="unit-kicker">Unit 4 · Toàn bộ Bài tập ĐSQH Ch.3 + LAB03–08</div>
-            <h2>Kho Bài Tập Trọng Tâm &amp; Lời Giải Đối Chiếu</h2>
+        <article class="ex-card">
+          <div class="ex-header">
+            <div class="ex-title-wrap">
+              <input type="checkbox" class="toc-check" data-done-id="csdl-ex-lab38" aria-label="Xong đủ LAB08 và LAB09 Bài 2" />
+              <strong>LAB08 (Đủ 4/4 câu Subquery vs JOIN) &amp; LAB09 Bài 2 (<code>temp_orderdetails</code> tháng mới nhất)</strong>
+              <span class="badge badge-danger">Tổng hợp SQL · 5 câu</span>
+            </div>
           </div>
-          <button type="button" class="unit-done-toggle" data-done-id="csdl3-u4">○ Đánh dấu đã xong</button>
-        </div>
+          <div class="ex-body">
+            • <strong>LAB08 Câu 1:</strong> Dùng Subquery liệt kê sản phẩm được đặt trong tháng 3/2005 (so sánh với <code>JOIN</code>).<br/>
+            • <strong>LAB08 Câu 2:</strong> Dùng Subquery xem các đơn hàng trong tháng gần nhất (<code>orders</code>).<br/>
+            • <strong>LAB08 Câu 3:</strong> Dùng Subquery hiển thị thông tin đơn hàng và tổng giá trị đơn (so sánh với <code>JOIN</code>).<br/>
+            • <strong>LAB08 Câu 4:</strong> Dùng Subquery lấy tên khách hàng và tổng tiền phải trả.<br/>
+            • <strong>LAB09 Bài 2 (Chuyển từ Chặng 2 sang đây):</strong> Tạo bảng <code>temp_orderdetails</code> rồi thêm chi tiết của các đơn thuộc tháng mới nhất vào đó.
+          </div>
+          <div class="ex-actions">
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-lab38" data-label-closed="✅ Xem lời giải trọn 5 câu (LAB08 1–4 + LAB09 #2)" data-label-open="Ẩn đáp án">✅ Xem lời giải trọn 5 câu (LAB08 1–4 + LAB09 #2)</button>
+          </div>
+          <div id="sol-lab38" class="reveal-content">
+<pre>-- LAB08 Câu 1: Sản phẩm được đặt trong tháng 3/2005 (Subquery giữ nguyên mỗi SP 1 dòng không cần DISTINCT!)
+SELECT productCode, productName
+FROM products
+WHERE productCode IN (
+  SELECT od.productCode FROM orderdetails od
+  WHERE od.orderNumber IN (
+    SELECT o.orderNumber FROM orders o
+    WHERE YEAR(o.orderDate) = 2005 AND MONTH(o.orderDate) = 3
+  )
+);
+-- So với JOIN: dùng JOIN dễ đọc hơn nhưng bắt buộc thêm SELECT DISTINCT nếu 1 SP nằm trong nhiều đơn:
+SELECT DISTINCT p.productCode, p.productName
+FROM products p
+JOIN orderdetails od ON p.productCode = od.productCode
+JOIN orders o ON od.orderNumber = o.orderNumber
+WHERE YEAR(o.orderDate) = 2005 AND MONTH(o.orderDate) = 3;
+
+-- LAB08 Câu 2: Đơn hàng trong tháng gần nhất
+SELECT * FROM orders
+WHERE YEAR(orderDate) = (SELECT YEAR(MAX(orderDate)) FROM orders)
+  AND MONTH(orderDate) = (SELECT MONTH(MAX(orderDate)) FROM orders);
+
+-- LAB08 Câu 3: Đơn hàng &amp; tổng giá trị bằng Subquery (ở SELECT hoặc Derived Table ở FROM)
+SELECT o.orderNumber, o.orderDate, o.status,
+       (SELECT COALESCE(SUM(od.quantityOrdered * od.priceEach), 0)
+        FROM orderdetails od WHERE od.orderNumber = o.orderNumber) AS totalValue
+FROM orders o;
+-- So với JOIN: JOIN + GROUP BY chạy một lượt thường tối ưu hơn trên bảng lớn nhưng phải liệt kê đủ cột GROUP BY.
+
+-- LAB08 Câu 4: Tên khách hàng &amp; tổng tiền phải trả (bằng Subquery tương quan ở SELECT)
+SELECT c.customerNumber, c.customerName,
+       (SELECT COALESCE(SUM(od.quantityOrdered * od.priceEach), 0)
+        FROM orders o JOIN orderdetails od ON o.orderNumber = od.orderNumber
+        WHERE o.customerNumber = c.customerNumber) AS totalToPay
+FROM customers c;
+
+-- LAB09 Bài 2 (Chuyển từ Chặng 2 sang đây sau khi đã vững JOIN + Subquery MAX):
+CREATE TABLE temp_orderdetails LIKE orderdetails;
+INSERT INTO temp_orderdetails
+SELECT od.*
+FROM orderdetails od
+JOIN orders o ON od.orderNumber = o.orderNumber
+WHERE YEAR(o.orderDate) = (SELECT YEAR(MAX(orderDate)) FROM orders)
+  AND MONTH(o.orderDate) = (SELECT MONTH(MAX(orderDate)) FROM orders);</pre>
+          </div>
+        </article>
 
         <article class="ex-card">
           <div class="ex-header">
             <div class="ex-title-wrap">
               <input type="checkbox" class="toc-check" data-done-id="csdl-ex-c3-ct" aria-label="Xong BT3 CONGTY" />
               <strong>BT3 Ch.3 (tr. 81–82) · 7 câu ĐSQH kinh điển trên CSDL CONGTY (a–g)</strong>
-              <span class="badge badge-danger">Rất hay ra thi!</span>
+              <span class="badge badge-danger">Rất hay ra thi giấy!</span>
             </div>
           </div>
-          <div class="ex-body">Từ 6 bảng <code>NHANVIEN, DONVI, DUAN, PHUTHUOC, NHANVIEN_DUAN, DONVI_DIADIEM</code>: làm từ câu lọc đơn vị Nghiên cứu (a), dự án tại Hà Nội (b), <strong>phép chia làm tất cả dự án phòng 5 (c)</strong>, câu hoặc (d), <code>&ge; 2</code> người phụ thuộc (e), không có phụ thuộc (f), quản lý có ít nhất 1 phụ thuộc (g).</div>
+          <div class="ex-body">Từ 6 bảng <code>NHANVIEN, DONVI, DUAN, PHUTHUOC, NHANVIEN_DUAN, DONVI_DIADIEM</code>: lọc đơn vị Nghiên cứu (a), dự án tại Hà Nội (b), <strong>phép chia làm tất cả dự án phòng 5 (c)</strong>, câu hoặc (d), <code>&ge; 2</code> người phụ thuộc (e), không có phụ thuộc (f), quản lý có ít nhất 1 phụ thuộc (g).</div>
           <div class="ex-actions">
-            <button type="button" class="btn btn-sm" data-reveal-btn="sol-c3-ct" data-label-closed="✅ Xem trọn bộ lời giải ĐSQH (a–g) + SQL câu c" data-label-open="Ẩn lời giải">✅ Xem trọn bộ lời giải ĐSQH (a–g) + SQL câu c</button>
+            <button type="button" class="btn btn-sm" data-reveal-btn="sol-c3-ct" data-label-closed="✅ Xem trọn bộ lời giải ĐSQH (a–g)" data-label-open="Ẩn lời giải">✅ Xem trọn bộ lời giải ĐSQH (a–g)</button>
           </div>
           <div id="sol-c3-ct" class="reveal-content">
 <pre>-- a) NV thuộc đơn vị Nghiên cứu:
 DV_NC ← σ_{TênĐV='Nghiên cứu'}(ĐƠNVỊ)
-KQ_a  ← π_{Họđệm, Tên, Địachỉ}(NHÂNVIÊN ⋈_{MãSốĐV = MãsốĐV} DV_NC)
+KQ_a  ← π_{Họđệm, Tên, Địachỉ}(NHÂNVIÊN ⋈_{Mã sốĐV = MãsốĐV} DV_NC)
 
 -- b) Dự án tại Hà Nội + thông tin NQL đơn vị kiểm soát:
 DA_HN ← σ_{ĐịađiểmDA='Hà nội'}(DỰÁN)
@@ -225,8 +712,8 @@ DEM  ← <sub>MãsốNV</sub> ℱ <sub>SL=COUNT(TênPT)</sub> (PHỤTHUỘC)
 KQ_e ← π_{Tên}(NHÂNVIÊN ⋈ σ_{SL>=2}(DEM))
 
 -- f) NV KHÔNG có người phụ thuộc:
-KQ_f ← π_{MãsốNV, Tên}(NHÂNVIÊN) − π_{MãsốNV, Tên}(NHÂNVIÊN ⋈ PHỤTHUỘC)
--- (hoặc dùng π_{MãsốNV}(NHÂNVIÊN) − π_{MãsốNV}(PHỤTHUỘC) rồi JOIN lại lấy Tên)
+NV_KOPT ← π_{Mã sốNV}(NHÂNVIÊN) − π_{MãsốNV}(PHỤTHUỘC)
+KQ_f    ← π_{Họđệm, Tên}(NV_KOPT ⋈ NHÂNVIÊN)
 
 -- g) Người quản lý có ít nhất 1 người phụ thuộc:
 NQL   ← π_{MãsốNQL}(ĐƠNVỊ)
@@ -258,50 +745,8 @@ KQ_g  ← π_{Tên}(NHÂNVIÊN ⋈_{Mã sốNV = MãsốNQL} (NQL ∩ CO_PT))</p
           </div>
         </article>
 
-        <article class="ex-card">
-          <div class="ex-header">
-            <div class="ex-title-wrap">
-              <input type="checkbox" class="toc-check" data-done-id="csdl-ex-lab38" aria-label="Xong LAB03-08" />
-              <strong>Trọn bộ SQL mẫu LAB03 → LAB08 (Mỗi Lab chọn lọc các câu dễ vấp nhất)</strong>
-              <span class="badge badge-ok">Thực hành MySQL 8</span>
-            </div>
-          </div>
-          <div class="ex-body">Gồm lọc <code>IS NULL</code> (LAB03), <code>IN/BETWEEN/LIKE/LIMIT</code> (LAB04–05), <code>GROUP BY/HAVING</code> sửa lỗi LAB06, <code>LEFT JOIN IS NULL</code> tìm món chưa ai đặt ở LAB07, và <code>Subquery</code> tháng gần nhất / đối chiếu <code>JOIN</code> ở LAB08.</div>
-          <div class="ex-actions">
-            <button type="button" class="btn btn-sm" data-reveal-btn="sol-lab38" data-label-closed="✅ Xem SQL mẫu chuẩn MySQL 8 (LAB03–08)" data-label-open="Ẩn đáp án">✅ Xem SQL mẫu chuẩn MySQL 8 (LAB03–08)</button>
-          </div>
-          <div id="sol-lab38" class="reveal-content">
-<pre>-- LAB03: NV chưa có người quản lý &amp; KH đã có giao dịch (loại trùng DISTINCT)
-SELECT * FROM employees WHERE reportsTo IS NULL;
-SELECT DISTINCT customerNumber FROM payments;
-
--- LAB04: BETWEEN vs AND; LIKE chứa 'CARS'
-SELECT * FROM customers WHERE city IN ('Nantes', 'Lyon');
-SELECT * FROM orders WHERE shippedDate BETWEEN '2003-01-10' AND '2003-03-10';
-SELECT * FROM productlines WHERE productLine LIKE '%CARS%';
-
--- LAB05: 5 đơn giao sớm hơn hạn &amp; đơn tháng 5/2005 chưa rõ ngày giao
-SELECT LEFT(productDescription, 50) AS `Title of products` FROM products;
-SELECT * FROM orders WHERE shippedDate &lt; requiredDate LIMIT 5;
-SELECT * FROM orders WHERE YEAR(orderDate)=2005 AND MONTH(orderDate)=5 AND shippedDate IS NULL;
-
--- LAB06 (Đính chính priceEach * quantityOrdered): Top 10 đơn giá trị cao nhất
-SELECT orderNumber, SUM(quantityOrdered * priceEach) AS totalValue
-FROM orderdetails GROUP BY orderNumber ORDER BY totalValue DESC LIMIT 10;
-
--- LAB07 Câu 2: Sản phẩm CHƯA TỪNG được đặt hàng (Anti-join bằng LEFT JOIN)
-SELECT p.productCode, p.productName FROM products p
-LEFT JOIN orderdetails od ON p.productCode = od.productCode
-WHERE od.productCode IS NULL;
-
--- LAB08 Câu 2: Đơn hàng thuộc tháng mới nhất (Subquery không tương quan)
-SELECT * FROM orders
-WHERE DATE_FORMAT(orderDate, '%Y-%m') = (SELECT DATE_FORMAT(MAX(orderDate), '%Y-%m') FROM orders);</pre>
-          </div>
-        </article>
-
         <div style="display:flex; justify-content:space-between; gap:0.75rem; flex-wrap:wrap; margin-top:1.5rem;">
-          <a class="btn" href="stage-02.html">← Chặng 2: Mô hình Quan hệ</a>
+          <a class="btn" href="stage-02.html">← Chặng 2: Mô hình Quan hệ &amp; DDL/DML</a>
           <a class="btn btn-primary" href="stage-04.html">Sang Chặng 4: Thiết kế ER &amp; EER →</a>
         </div>
       </section>
